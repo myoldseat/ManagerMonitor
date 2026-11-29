@@ -200,6 +200,18 @@ body.quake{animation:quake .6s cubic-bezier(.36,.07,.19,.97)}
 .odds-axis span:last-child{text-align:right}
 .odds-axis b{display:block;color:var(--paper);font-size:12px}
 .odds-foot{font-size:12px;color:var(--sky);margin-top:10px}
+.odds-race{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.odds-race:empty{display:none}
+.or{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.or .rk{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
+.or .nm{font-family:var(--display);font-weight:900;font-size:22px;line-height:1.05;margin-top:4px}
+.or .cl{font-size:12px;color:var(--sky)}
+.or .pr{font-family:var(--display);font-weight:900;font-size:30px;line-height:1;margin-top:8px}
+.or .pr small{font-family:var(--body);font-size:12px;font-weight:600;color:var(--sky);margin-left:6px}
+.or .pc{font-size:12px;color:var(--sky)}
+.or.me{border-color:var(--red);background:rgba(255,75,62,.1)}
+.or.me .nm,.or.me .pr{color:var(--red)}
+@media (max-width:560px){.odds-race{grid-template-columns:1fr 1fr}.or .nm{font-size:19px}}
 .why-btn{margin-top:14px;width:100%;background:transparent;border:1px solid var(--line);color:var(--paper);font:inherit;font-size:14px;font-weight:600;padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .why-btn:hover{border-color:var(--sky)}
 .why-btn .chev{transition:transform .2s}
@@ -1073,7 +1085,7 @@ footer a{color:var(--paper)}
   <span class="photo-note">AI-generated illustration</span>
   <div class="wrap">
     <div class="top">
-      <span><strong>Chelsea manager watch</strong> · @TheManagerMeter · <a href="/targets" style="color:#ffdd00;font-weight:600">Targets: Alex Scott →</a></span>
+      <span><strong>Chelsea manager watch</strong> · @TheManagerMeter · <a href="/targets" style="color:#ffdd00;font-weight:600">Targets: Alex Scott →</a> · <a href="/varsenal.html" style="color:#ff4b3e;font-weight:600">Varsenal →</a></span>
       <span id="updated"></span>
     </div>
     <div class="hero-text">
@@ -1117,6 +1129,7 @@ footer a{color:var(--paper)}
         <div class="odds-top"><h3>Sack odds</h3><span id="odds-mkt"></span></div>
         <div class="odds-now"><span class="price" id="odds-price"></span><span class="chip" id="odds-chip"></span></div>
         <svg class="odds-chart" id="odds-chart" role="img" aria-label="Sack odds over time: implied chance by date"></svg>
+        <div class="odds-race" id="odds-race"></div>
         <p class="odds-foot" id="odds-foot"></p>
       </div>
     </div>
@@ -1731,13 +1744,22 @@ const SITE = {
 
   /* Sack odds: next Premier League manager to leave. Add a line after each match, newest last. ev = short event label shown on the chart. */
   ODDS_MARKET: 'Next Premier League manager to leave',
-  ODDS_NOTE: 'William Hill on 26 Oct, best available price after that. Shorter odds = closer to the sack.',
+  ODDS_NOTE: 'William Hill on 26 Oct and 28 Nov, best available price in between. Favourites: William Hill, 28 Nov. Shorter odds = closer to the sack.',
+  /* Who's next: the top of the market today. me:true = Alonso. Set to [] to hide. */
+  ODDS_RACE_DATE: '28 Nov',
+  ODDS_RACE: [
+    { name:'Régis Le Bris', club:'Sunderland', odds:'3/1' },
+    { name:'Oliver Glasner', club:'Nottingham Forest', odds:'7/2' },
+    { name:'Matthias Jaissle', club:'Newcastle', odds:'9/2' },
+    { name:'Xabi Alonso', club:'Chelsea', odds:'5/1', me:true },
+  ],
   ODDS: [
     { date:'2026-10-26', odds:'50/1', label:'After Spurs', ev:'Spurs 0–2' },
     { date:'2026-11-07', odds:'80/1', label:'Before Sunderland' },
     { date:'2026-11-08', odds:'66/1', label:'After Sunderland', ev:'Sunderland 0–1' },
     { date:'2026-11-21', odds:'33/1', label:'After Leeds', ev:'Leeds 1–4' },
     { date:'2026-11-22', odds:'14/1', label:'Mutiny report', ev:'Mutiny report' },
+    { date:'2026-11-28', odds:'5/1', label:'After Forest', ev:'Forest 2–3' },
   ],
 
   /* on:false = switched off: ready to count, or an old incident that has faded. Flip to on:true to count it. */
@@ -2313,7 +2335,7 @@ Season ↓	Team	After 12	Points then	Finished	Final points
     { t:'LOST AT HOME TO SPURS. LOST AT HOME TO LEEDS.', c:'bad' },
     { t:'0.56 xG. NOT ONE BIG CHANCE.', c:'bad' },
     { t:'100TH HOME PREMIER LEAGUE DEFEAT', c:'bad' },
-    { t:'SACK ODDS: 66/1 TO 14/1 IN TWO WEEKS', c:'bad' },
+    { t:'SACK ODDS: 66/1 TO 5/1 IN THREE WEEKS', c:'bad' },
     { t:'SUNDERLAND 1–0 CHELSEA BEFORE THAT', c:'bad' },
     { t:'CLEARLAKE NOW IN FULL CONTROL', c:'' },
   ],
@@ -2547,6 +2569,9 @@ Season ↓	Team	After 12	Points then	Finished	Final points
       const rel = Math.round(Math.abs(ps[n-1]/ps[n-2] - 1)*100);
       chip.textContent = d==='up' ? `▲ Chance up ${rel}% · was ${ODDS[n-2].odds} (${dec(ODDS[n-2].odds)})` : d==='down' ? `▼ Chance down ${rel}% · was ${ODDS[n-2].odds} (${dec(ODDS[n-2].odds)})` : `No change`;
     } else chip.remove();
+    const RACE = SITE.ODDS_RACE || [];
+    const ord = k => k + (['th','st','nd','rd'][(k % 100 > 10 && k % 100 < 14) ? 0 : (k % 10 < 4 ? k % 10 : 0)]);
+    $('odds-race').innerHTML = RACE.map((o, i) => `<div class="or${o.me ? ' me' : ''}"><span class="rk">${ord(i+1)} favourite</span><span class="nm">${esc(o.name)}</span><span class="cl">${esc(o.club)}</span><span class="pr">${esc(o.odds)}<small>${dec(o.odds)}</small></span><span class="pc">${(prob(o.odds)*100).toFixed(0)}% implied</span></div>`).join('');
     $('odds-foot').textContent = `${(ps[n-1]*100).toFixed(1)}% implied chance · ${fmtD(last.date)} · ${SITE.ODDS_NOTE || ''}`;
     const svg = $('odds-chart');
     const t0 = new Date(ODDS[0].date + 'T12:00:00').getTime(), t1 = new Date(last.date + 'T12:00:00').getTime();
@@ -2575,7 +2600,7 @@ Season ↓	Team	After 12	Points then	Finished	Final points
         g += `<path class="seg ${dirOf(ps[i-1], ps[i])}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" style="--len:${len};transition-delay:${((i-1)*.35).toFixed(2)}s"/>`;
       }
       const col = d => d==='up' ? 'var(--red)' : d==='down' ? 'var(--green)' : 'var(--sky)';
-      let prevLx = -1e9, below = false;
+      let prevLx = -1e9, prevLy = 1e9, below = false;
       ps.forEach((p, i) => {
         const d = i ? dirOf(ps[i-1], p) : (n > 1 ? dirOf(p, ps[1]) : 'flat');
         const x = xs[i], y = Y(p);
@@ -2583,7 +2608,9 @@ Season ↓	Team	After 12	Points then	Finished	Final points
         if (i === n - 1) { g += `<text class="ol" x="${(x + 12).toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="start">${esc(ODDS[i].odds)}<tspan x="${(x + 12).toFixed(1)}" dy="15">${dec(ODDS[i].odds)}</tspan></text>`; return; }
         const close = x - prevLx < (small ? 46 : 64);
         if (small && close) return;
-        below = close ? !below : false; prevLx = x;
+        if (small && i > 0 && i < n - 2 && xs[i + 1] - x < 46) return;
+        if (close && y < prevLy - 10) { prevLx = x; prevLy = y; g += `<text class="ol" x="${(x + 10).toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="start">${esc(ODDS[i].odds)}<tspan dx="4">${dec(ODDS[i].odds)}</tspan></text>`; return; }
+        below = close ? !below : false; prevLx = x; prevLy = y;
         const anchor = i === 0 ? 'start' : 'middle', dx = i === 0 ? -6 : 0;
         const ly = below ? y + 22 : y - 12;
         g += `<text class="ol" x="${(x - dx).toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}">${esc(ODDS[i].odds)}${small ? '' : `<tspan dx="4">${dec(ODDS[i].odds)}</tspan>`}</text>`;
