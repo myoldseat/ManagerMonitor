@@ -234,7 +234,7 @@ section{padding:56px 0;border-top:1px solid var(--line)}
 
 /* Five days: match cards */
 .matches{display:grid;gap:16px}
-@media (min-width:820px){.matches{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.matches{grid-template-columns:repeat(3,minmax(0,1fr))}.matches .match{padding:18px}.matches .board .sc{font-size:50px;padding:4px 8px}.matches .board .team{font-size:20px}}
 .match{background:var(--blue-deep);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative;overflow:hidden}
 .match .when{font-size:14px;color:var(--sky);padding-right:70px}
 .match .board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin:16px 0 14px}
@@ -1508,8 +1508,8 @@ footer a{color:var(--paper)}
   <section id="five-days">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Leeds end a 27-year wait</h2>
-        <p>Spurs won at the Bridge. Now Leeds have too, for the first time since 1999. Before that, Charity FC at Sunderland. Three defeats in four league games, and the chances say it should have been worse.</p>
+        <h2>Three in a row</h2>
+        <p>Sunderland, Leeds, Forest. Three league defeats in a row for the first time under Alonso, and eight goals conceded in three games.</p>
       </div>
       <div class="matches" id="matches"></div>
     </div>
@@ -1577,10 +1577,10 @@ footer a{color:var(--paper)}
       <div class="callouts">
         <div class="panel">
           <h3>Living beyond their means</h3>
-          <p class="sub">Premier League goals vs expected goals, gameweek 8</p>
-          <div class="big">17 <small>goals from 9.94 xG</small></div>
-          <p>Only one side outscores its chances by more. Rebuild the table from xG and Chelsea drop from 5th to 14th. The finishing is papering over the performances.</p>
-          <p class="muted">Source: Squawka xG table, 26 Oct 2026.</p>
+          <p class="sub">Premier League goals vs expected goals, 12 games</p>
+          <div class="big">22 <small>goals from 16.1 xG</small></div>
+          <p>Six goals more than the chances were worth. At the other end it runs the other way: 23 conceded from 18.8 xG against. The finishing is papering over a defence that is worse than its numbers.</p>
+          <p class="muted">Source: match xG as used in Direction of travel (CrunchClash, Opta-based; Leeds from the Premier League, Forest from FotMob), to 27 Nov 2026.</p>
         </div>
         <div class="panel">
           <h3>We said it in March</h3>
@@ -1696,14 +1696,14 @@ const SITE = {
   VARSENAL: true,                  // shows every "Arsenal" as "Varsenal"; set false to turn off
   SACKED: false,
   SACKED_DATE: '',
-  LAST_UPDATED: '27 Nov 2026, after Forest (A)',
+  LAST_UPDATED: '1 Dec 2026',
   /* LIVE: shown as a red strip at the top while a game is on. Set to null after the final whistle. */
   LIVE: { text:'Full time: Nottingham Forest 3–2 Chelsea', note:'Off with his head', ft:true },
   /* HERO_X: a red X over the hero picture. */
   HERO_X: true,
-  PL_POSITION: '8th',
+  PL_POSITION: '11th',
   PL_POINTS: 16,
-  GAP_TO_TOP: 11,
+  GAP_TO_TOP: 13,
 
   VERDICT: '<b>Off with his head.</b> Forest 3, Chelsea 2, and both goals came from Emegha, who started on the bench. Two 36-year-olds in the spine, Caicedo at centre-back, and Fofana, two days after his podcast, gives away a penalty. Six days after Leeds. <b>23 conceded in 12 games</b>, the most by any Chelsea manager since 2004. <b>Enough.</b>',
 
@@ -1775,7 +1775,7 @@ const SITE = {
     { dir:'up',   pts:5,  what:'Not one big chance',                   ev:'0.56 xG against 2.51. Leeds had seven big chances, Chelsea none' },
     { dir:'up',   pts:5,  what:'100th home Premier League defeat',     ev:'Opta: the 4–1 was defeat number 100 in 658 home games' },
     { dir:'up',   pts:5,  what:'Out-run at home',                      ev:'Leeds covered 125.1 km, Chelsea 119.1 km' },
-    { dir:'up',   pts:5,  what:'Out of the top six',                   ev:'8th after Saturday. Leeds now above Chelsea' },
+    { dir:'up',   pts:5,  what:'Down to 11th',                         ev:'Page two of the table after gameweek 12. 13 points behind Varsenal' },
     { dir:'up',   pts:20, what:'Lost to the bottom club',              ev:'Sunderland 1–0 Chelsea, 8 Nov · Le Fée penalty' },
     { dir:'up',   pts:5,  what:'Substitutions changed nothing',        ev:'Colwill off at half-time, Caicedo to centre-back, four attackers on. Still 1–0.' },
     { on:false, dir:'up',   pts:5,  what:'Two penalty calls go against them',    ev:'Palmer not given, Colwill given against · Gillett and Hopton' },
@@ -1812,6 +1812,8 @@ const SITE = {
 
   /* Featured match cards (newest first) */
   FEATURED: [
+    { when:'Friday 27 November · Premier League · City Ground', home:'Forest', away:'Chelsea', score:'3–2',
+      events:[ ['5′','Forest ahead inside five minutes'], ['46′','Emegha on for Welbeck, 36, at half-time'], ['51′','Fofana gives away a penalty, two days after his podcast. Forest score it'], ['54′','Emegha pulls one back'], ['56′','Colwill on for Fofana'], ['72′','Forest make it 3–1'], ['85′','Palestra on'], ['89′','Emegha again, a header. Too late'] ] },
     { when:'Saturday 21 November · Premier League · Stamford Bridge', home:'Chelsea', away:'Leeds', score:'1–4',
       events:[ ['22′','Caicedo off injured. Henderson on'], ['24′','Emegha scores on his first league start'], ['27′','Okafor equalises inside three minutes'], ['53′','Rogers handball, given after a long VAR review. Calvert-Lewin scores the penalty'], ['59′','Okafor again'], ['64′','Welbeck on for Emegha'], ['90+1′','Aaronson makes it four. Leeds’ first win at the Bridge since 1999'] ] },
     { when:'Sunday 8 November · Premier League · Stadium of Light', home:'Sunderland', away:'Chelsea', score:'1–0',
@@ -1820,14 +1822,18 @@ const SITE = {
 
   /* gd is optional: leave it out and the column hides */
   TABLE: [
-    { pos:1, team:'Varsenal',        p:10, gd:'+10', pts:27 },
-    { pos:2, team:'Brighton',        p:10, gd:'+19', pts:22 },
-    { pos:3, team:'Manchester City', p:10, gd:'+8',  pts:21 },
-    { pos:4, team:'Liverpool',       p:10, gd:'+4',  pts:18 },
-    { pos:5, team:'Chelsea',         p:10, gd:'+3',  pts:16 },
-    { pos:6, team:'Everton',         p:10, gd:'+2',  pts:16 },
+    { pos:1,  team:'Varsenal',        p:12, gd:'+10', pts:29 },
+    { pos:2,  team:'Manchester City', p:12, gd:'+8',  pts:23 },
+    { pos:3,  team:'Brighton',        p:12, gd:'+16', pts:22 },
+    { pos:4,  team:'Liverpool',       p:12, gd:'+8',  pts:22 },
+    { pos:5,  team:'Bournemouth',     p:12, gd:'+5',  pts:21 },
+    { pos:9,  team:'Hull City',       p:12, gd:'+3',  pts:17 },
+    { pos:10, team:'Everton',         p:12, gd:'-2',  pts:17 },
+    { pos:11, team:'Chelsea',         p:12, gd:'-1',  pts:16 },
+    { pos:12, team:'Newcastle',       p:12, gd:'-2',  pts:16 },
+    { pos:13, team:'Aston Villa',     p:12, gd:'-3',  pts:15 },
   ],
-  TABLE_NOTE: 'After gameweek 10. After Saturday’s games in gameweek 11 Chelsea are 8th, with Leeds above them · the line marks 5th, a Champions League place if England keep their extra spot',
+  TABLE_NOTE: 'After gameweek 12 (Sky Sports, 29 Nov). Chelsea 11th, page two, 13 points behind Varsenal · the line marks 5th, a Champions League place if England keep their extra spot',
 
   FIXTURES: [
     { date:'2026-12-02', opp:'Crystal Palace',    venue:'H', comp:'Premier League' },
@@ -2109,7 +2115,7 @@ const SITE = {
       { code:'MUN', opp_elo:1852.0, hfa:45, opp:'Manchester United', venue:'H', score:'2–0', res:'W', poss:58, xg:3.01, xga:1.24, shape:'→ 4-2-3-1', back:'?', note:'United down to ten men from the 59th minute' },
       { code:'SUN', opp_elo:1719.0, hfa:49, opp:'Sunderland', venue:'A', score:'0–1', res:'L', poss:69, xg:0.66, xga:2.38, shape:'4-3-3', back:'4' },
       { code:'LEE', opp_elo:1812.0, hfa:50, opp:'Leeds', venue:'H', score:'1–4', res:'L', poss:57, xg:0.56, xga:2.51, shape:'4-2-3-1', back:'4' },
-      { code:'NFO', opp:'Forest', venue:'A', score:'2–3', res:'L', poss:65, xg:1.22, xga:1.45, shape:'4-2-3-1', back:'4' },   // opp_elo/hfa: add from ClubElo
+      { code:'NFO', opp_elo:1798.0, hfa:50, opp:'Forest', venue:'A', score:'2–3', res:'L', poss:65, xg:1.22, xga:1.45, shape:'4-2-3-1', back:'4' },
     ],
     // expected points are worked out from each game's xG (see the engine)
     // Goals conceded, league only, and the clubs that have conceded more (Opta / The Analyst, 21 Nov)
@@ -2182,7 +2188,7 @@ const SITE = {
       '2025/26': [['Maresca',19],['McFarlane',2,'c'],['Rosenior',13],['McFarlane',4,'c']],
       '2026/27': [['Alonso',12]],
     },
-    RAW: `2026/27 (so far)	E0	8/20	12	5	1	6	22	23	-1	2	16	1.33
+    RAW: `2026/27 (so far)	E0	11/20	12	5	1	6	22	23	-1	2	16	1.33
 2025/26	E0	10/20	38	14	10	14	58	52	+6	9	52	1.37
 2024/25	E0	4/20	38	20	9	9	64	43	+21	11	69	1.82
 2023/24	E0	6/20	38	18	9	11	77	63	+14	8	63	1.66
@@ -2278,28 +2284,28 @@ Season ↓	Team	After 12	Points then	Finished	Final points
 
   /* Shots on target faced (sot) and goals conceded (ga), per 90. me:true = Chelsea. label:true = always named */
   SIEGE: [
-    { team:'Varsenal', ga:0.56, sot:2.78, label:true },
-    { team:'Liverpool', ga:1.00, sot:3.00, label:true },
-    { team:'Bournemouth', ga:1.44, sot:3.22 },
-    { team:'Nottingham Forest', ga:1.33, sot:3.33 },
-    { team:'Tottenham', ga:1.11, sot:3.56 },
-    { team:'Brighton', ga:0.78, sot:3.56 },
-    { team:'Manchester City', ga:1.11, sot:3.78 },
-    { team:'Fulham', ga:1.22, sot:3.89 },
-    { team:'Brentford', ga:1.00, sot:4.00 },
-    { team:'Sunderland', ga:1.89, sot:3.89, label:true },
-    { team:'Coventry City', ga:1.78, sot:4.00 },
-    { team:'Everton', ga:1.12, sot:4.25 },
-    { team:'Leeds United', ga:0.89, sot:4.56 },
-    { team:'Manchester United', ga:1.67, sot:5.11, label:true },
-    { team:'Hull City', ga:1.11, sot:5.11 },
-    { team:'Ipswich Town', ga:2.00, sot:5.33 },
-    { team:'Newcastle', ga:1.75, sot:5.38 },
-    { team:'Aston Villa', ga:1.44, sot:5.33 },
-    { team:'Chelsea', ga:1.67, sot:5.89, me:true },
-    { team:'Crystal Palace', ga:2.33, sot:6.00, label:true },
+    { team:'Varsenal', ga:0.75, sot:2.83, label:true },
+    { team:'Bournemouth', ga:1.25, sot:3.00 },
+    { team:'Tottenham', ga:0.92, sot:3.25 },
+    { team:'Brighton', ga:0.83, sot:3.42 },
+    { team:'Nottingham Forest', ga:1.42, sot:3.58 },
+    { team:'Liverpool', ga:0.92, sot:3.67, label:true },
+    { team:'Manchester City', ga:1.33, sot:4.00 },
+    { team:'Fulham', ga:1.25, sot:4.08 },
+    { team:'Everton', ga:1.25, sot:4.17 },
+    { team:'Sunderland', ga:1.58, sot:4.17, label:true },
+    { team:'Brentford', ga:0.92, sot:4.17 },
+    { team:'Leeds United', ga:0.75, sot:4.17 },
+    { team:'Coventry City', ga:2.00, sot:4.50 },
+    { team:'Aston Villa', ga:1.58, sot:5.25 },
+    { team:'Newcastle', ga:1.50, sot:5.50 },
+    { team:'Hull City', ga:1.08, sot:5.58 },
+    { team:'Manchester United', ga:2.25, sot:5.67, label:true },
+    { team:'Ipswich Town', ga:2.00, sot:5.67 },
+    { team:'Chelsea', ga:1.92, sot:5.83, me:true },
+    { team:'Crystal Palace', ga:2.50, sot:6.25, label:true },
   ],
-  SIEGE_SOURCE: 'Premier League, before gameweek 10. Values read from a chart by MB, so approximate.',
+  SIEGE_SOURCE: 'Premier League, after gameweek 12 (12 games each). Values read from a chart, rounded to whole goals and shots over 12 games, so approximate.',
 
   GRAVEYARD: [
     { name:'Thomas Tuchel',      role:'Head coach',        dur:'20 months', how:'Sacked, September 2022' },
@@ -2336,6 +2342,7 @@ Season ↓	Team	After 12	Points then	Finished	Final points
     { t:'0.56 xG. NOT ONE BIG CHANCE.', c:'bad' },
     { t:'100TH HOME PREMIER LEAGUE DEFEAT', c:'bad' },
     { t:'SACK ODDS: 66/1 TO 5/1 IN THREE WEEKS', c:'bad' },
+    { t:'11TH. PAGE TWO. 13 POINTS OFF THE TOP', c:'bad' },
     { t:'SUNDERLAND 1–0 CHELSEA BEFORE THAT', c:'bad' },
     { t:'CLEARLAKE NOW IN FULL CONTROL', c:'' },
   ],
@@ -3513,7 +3520,7 @@ Season ↓	Team	After 12	Points then	Finished	Final points
     const drawSiege = () => {
       const W = Math.max(300, Math.round(box.getBoundingClientRect().width)), small = W < 560;
       const H = Math.round(W * (small ? 1.1 : .62)), m = { l: small ? 34 : 44, r: 12, t: 14, b: small ? 40 : 46 };
-      const gaMin = .4, gaMax = 2.4, sMin = 2.5, sMax = 6.2;
+      const gaMin = Math.min(.4, Math.min(...T.map(t => t.ga)) - .15), gaMax = Math.max(2.4, Math.max(...T.map(t => t.ga)) + .15), sMin = Math.min(2.5, Math.min(...T.map(t => t.sot)) - .3), sMax = Math.max(6.2, Math.max(...T.map(t => t.sot)) + .25);
       const X = v => m.l + (gaMax - v)/(gaMax - gaMin)*(W - m.l - m.r);
       const Y = v => m.t + (v - sMin)/(sMax - sMin)*(H - m.t - m.b);
       const avgGa = T.reduce((s,t) => s + t.ga, 0)/N, avgS = T.reduce((s,t) => s + t.sot, 0)/N;
