@@ -572,6 +572,17 @@ section{padding:56px 0;border-top:1px solid var(--line)}
 .dir-tip{position:absolute;pointer-events:none;background:var(--paper);color:var(--blue-ink);font-size:13px;line-height:1.35;padding:7px 10px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));z-index:2}
 .dir-tip b{display:block;font-size:14px}
 .dir-call{margin-top:14px;font-size:15px;line-height:1.45}
+.dir-wq{margin:14px 0 8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.dir-weights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+@media (max-width:640px){.dir-weights{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dir-weights button{all:unset;cursor:pointer;box-sizing:border-box;background:var(--blue-ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;transition:border-color .15s,background .15s}
+.dir-weights button:hover{border-color:rgba(169,189,255,.5)}
+.dir-weights button[aria-selected="true"]{border-color:var(--paper);background:rgba(255,255,255,.08)}
+.dir-weights button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.dir-weights .wn{font-weight:700;font-size:14px;color:var(--paper)}
+.dir-weights .ws{font-size:12px;color:var(--sky)}
+.dir-weights .wz{font-family:var(--display);font-weight:900;font-size:30px;line-height:1;margin-top:4px}
+.dir-weights .wl{font-size:12px;font-weight:600}
 .dir-call b{color:var(--amber)}
 .dir-table{overflow-x:auto;margin-top:16px}
 .dir-table table{font-size:14px}
@@ -1434,12 +1445,12 @@ footer a{color:var(--paper)}
       </div>
       <div class="dir-grid">
         <div class="panel">
-          <p class="dir-eyebrow">The verdict after <span id="dir-n"></span> league games</p>
+          <p class="dir-eyebrow">The Inheritance Index after <span id="dir-n"></span> league games</p>
           <div class="dir-word" id="dir-word"></div>
           <p class="dir-say" id="dir-say"></p>
           <div class="dir-meter" id="dir-meter" aria-label="Where Alonso sits between negative and positive"></div>
           <div class="dir-keys">
-            <span><i style="background:var(--paper)"></i>Performance (30% points, 70% xPts)</span>
+            <span><i style="background:var(--paper)"></i>Inheritance Index (70% xG, 30% results)</span>
             <span><i style="border:2px dashed rgba(245,247,255,.7)"></i>Results only</span>
           </div>
         </div>
@@ -1448,11 +1459,9 @@ footer a{color:var(--paper)}
       <div class="panel dir-chart">
         <div class="dir-head">
           <div><h3>Position after each game</h3><p class="sub">Above the middle band: better than the inherited squad. Below: worse. Tap a dot for the match.</p></div>
-          <div class="f10-tabs" id="dir-tabs" role="tablist">
-            <button type="button" role="tab" data-s="perf" aria-selected="true">Performance</button>
-            <button type="button" role="tab" data-s="res" aria-selected="false">Results</button>
-          </div>
         </div>
+        <p class="dir-wq">Change the weighting. Does the verdict change?</p>
+        <div class="dir-weights" id="dir-weights" role="tablist" aria-label="Weighting between xG and results"></div>
         <div class="dir-path" id="dir-path"><div class="dir-tip" id="dir-tip" hidden></div></div>
         <p class="dir-call" id="dir-call"></p>
         <div class="dir-table">
@@ -2159,7 +2168,7 @@ const SITE = {
       ['2026-11-21','Xabi Alonso','Leeds','H','1–4',0.56,2.51],
     ],
     // xG difference in every league game, per manager, oldest first
-    games:{"Graham Potter": [0.4, 1.38, -0.78, -0.53, 0.34, -0.95, -1.84, -0.89, 1.13, 0.1, -1.19, 1.8, 1.15, 0.42, 0.71, 0.14, 0.96, -0.39, 0.87, -0.99, 0.49, 1.3], "Frank Lampard": [0.39, -2.08, 0.77, -1.01, -0.07, -0.21, -0.08, -3.29, 0.31], "Mauricio Pochettino": [0.73, -0.15, 1.98, 1.6, 0.25, 0.14, 0.78, 1.15, 0.95, -0.42, 3.16, 0.29, -1.12, 1.03, -1.97, -0.16, 2.41, 0.45, 1.63, -1.06, 1.31, -2.82, 0.18, 0.82, -0.52, -0.31, 0.89, 2.04, 1.58, -0.82, 2.02, -1.5, 1.09, 0.46, 2.34, -0.37, 0.22, -0.84], "Enzo Maresca": [-0.2, 0.06, 1.82, -0.72, 1.43, 1.94, 0.63, -0.81, -0.31, -1.04, -0.51, 1.11, 0.49, 3.65, -0.52, 0.58, 0.33, -0.37, 0.12, 0.06, 1.43, 1.67, -1.23, 0.54, -1.63, 0.05, 1.73, 1.33, -0.22, 0.12, 0.08, 1.26, 0.35, 0.12, 2.14, -0.56, 0.87, -0.12, 0.83, 2.44, 0.96, 0.39, -1.05, -0.12, -0.95, 0.12, -0.37, 2.67, 3.19, 0.81, -0.23, -1.07, -0.75, 1.0, -1.22, -0.36, -1.32], "Liam Rosenior": [0.06, 0.26, 1.57, 2.17, 2.23, 1.3, -0.24, 1.94, 0.84, -0.22, -1.26, 0.89, -1.85], "Xabi Alonso": [0.93, 1.66, -1.5, -0.79, -1.39, -0.28, 1.04, -0.27, 1.77, -1.72,-1.95]},
+    games:{"Graham Potter": [0.4, 1.38, -0.78, -0.53, 0.34, -0.95, -1.84, -0.89, 1.13, 0.1, -1.19, 1.8, 1.15, 0.42, 0.71, 0.14, 0.96, -0.39, 0.87, -0.99, 0.49, 1.3], "Frank Lampard": [0.39, -2.08, 0.77, -1.01, -0.07, -0.21, -0.08, -3.29, 0.31], "Mauricio Pochettino": [0.73, -0.15, 1.98, 1.6, 0.25, 0.14, 0.78, 1.15, 0.95, -0.42, 3.16, 0.29, -1.12, 1.03, -1.97, -0.16, 2.41, 0.45, 1.63, -1.06, 1.31, -2.82, 0.18, 0.82, -0.52, -0.31, 0.89, 2.04, 1.58, -0.82, 2.02, -1.5, 1.09, 0.46, 2.34, -0.37, 0.22, -0.84], "Enzo Maresca": [-0.2, 0.06, 1.82, -0.72, 1.43, 1.94, 0.63, -0.81, -0.31, -1.04, -0.51, 1.11, 0.49, 3.65, -0.52, 0.58, 0.33, -0.37, 0.12, 0.06, 1.43, 1.67, -1.23, 0.54, -1.63, 0.05, 1.73, 1.33, -0.22, 0.12, 0.08, 1.26, 0.35, 0.12, 2.14, -0.56, 0.87, -0.12, 0.83, 2.44, 0.96, 0.39, -1.05, -0.12, -0.95, 0.12, -0.37, 2.67, 3.19, 0.81, -0.23, -1.07, -0.75, 1.0, -1.22, -0.36, -1.32], "Liam Rosenior": [0.06, 0.26, 1.57, 2.17, 2.23, 1.3, -0.24, 1.94, 0.84, -0.22, -1.26, 0.89, -1.85], "Xabi Alonso": [0.93, 1.66, -1.5, -0.79, -1.39, -0.28, 1.04, -0.27, 1.77, -1.72, -1.95, -0.23]},
     thresholds:[1.0,1.2,1.3,1.5], threshold:1.3,
   },
 
@@ -3347,6 +3356,14 @@ Season ↓	Team	After 12	Points then	Finished	Final points
       return out;
     };
     const SP = series('gapP'), SR = series('gapR'), lastP = SP[n-1], lastR = SR[n-1];
+    const WEIGHTS = [
+      { id:'xg',   name:'xG only',           sub:'100% xG',               blend:0 },
+      { id:'perf', name:'Inheritance Index', sub:'70% xG · 30% results',  blend:DR.BLEND },
+      { id:'even', name:'Even',              sub:'50% xG · 50% results',  blend:.5 },
+      { id:'res',  name:'Results only',      sub:'100% results',          blend:1 },
+    ];
+    const SER = {}, GAPS = {};
+    WEIGHTS.forEach(w => { GAPS[w.id] = G.map(g => w.blend*g.pts + (1-w.blend)*g.xp - g.E); G.forEach((g,i) => g['gw_' + w.id] = GAPS[w.id][i]); SER[w.id] = w.id === 'perf' ? SP : w.id === 'res' ? SR : series('gw_' + w.id); });
     const ZONES = [
       { lo:-Infinity, hi:-2, name:'Negative',         c:'var(--red)',  fill:'rgba(255,75,62,.22)' },
       { lo:-2, hi:-1,        name:'Leaning negative', c:'#ff8a3d',     fill:'rgba(255,138,61,.12)' },
@@ -3391,17 +3408,17 @@ Season ↓	Team	After 12	Points then	Finished	Final points
     let focus = 'perf';
     const drawPath = () => {
       const box = $('dir-path'), tip = $('dir-tip'), W = Math.max(300, Math.round(box.getBoundingClientRect().width)), small = W < 560;
-      const H = Math.round(W*(small ? .95 : .5)), m = { l: small ? 30 : 40, r: small ? 56 : 70, t:12, b:44 }, lo = -3, hi = 3;
+      const H = Math.round(W*(small ? .95 : .5)), m = { l: small ? 30 : 40, r: small ? 56 : 70, t:12, b: small ? 62 : 44 }, lo = -3, hi = 3;
       const X = t => m.l + (t-0.5)/n*(W-m.l-m.r), Y = z => m.t + (hi - Math.max(lo, Math.min(hi, z)))/(hi-lo)*(H-m.t-m.b);
       let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Alonso's position after each league game">`;
       ZONES.forEach(Z => { const a = Y(Math.min(hi,Z.hi)), b = Y(Math.max(lo,Z.lo)); g += `<rect x="${m.l}" y="${a}" width="${W-m.l-m.r}" height="${b-a}" fill="${Z.fill}"/>`;
         if (!small || !Z.name.startsWith('Leaning')) g += `<text class="zl" x="${m.l+8}" y="${(a+b)/2+4}" fill="${Z.c}" opacity=".85">${Z.name}</text>`; });
       [-2,-1,1,2].forEach(z => g += `<text class="tick" x="${m.l-6}" y="${Y(z)+4}" text-anchor="end">${z > 0 ? '+' : ''}${z}</text>`);
       g += `<line class="zero" x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}"/><text class="tick" x="${m.l-6}" y="${Y(0)+4}" text-anchor="end">0</text>`;
-      G.forEach((gm,i) => g += `<text class="opp" x="${X(i+1)}" y="${H-m.b+18}" text-anchor="middle">${esc(gm.code)}</text><text class="res" x="${X(i+1)}" y="${H-m.b+33}" text-anchor="middle" style="fill:${gm.res === 'W' ? 'var(--green)' : gm.res === 'D' ? 'var(--amber)' : 'var(--red)'}">${esc(gm.score)}</text>`);
-      const line = (S, cls) => `<path class="ln ${cls}" d="${S.map((p,i) => (i ? 'L' : 'M') + X(i+1).toFixed(1) + ' ' + Y(p.z).toFixed(1)).join(' ')}" opacity="${focus === cls ? 1 : .55}"/>`;
-      g += line(SR, 'res') + line(SP, 'perf');
-      const S = focus === 'perf' ? SP : SR, key = focus === 'perf' ? 'gapP' : 'gapR';
+      G.forEach((gm,i) => { const dy = small && i % 2 ? 26 : 0; g += `<text class="opp" x="${X(i+1)}" y="${H-m.b+18+dy}" text-anchor="middle">${esc(gm.code)}</text><text class="res" x="${X(i+1)}" y="${H-m.b+31+dy}" text-anchor="middle" style="fill:${gm.res === 'W' ? 'var(--green)' : gm.res === 'D' ? 'var(--amber)' : 'var(--red)'}">${esc(gm.score)}</text>`; });
+      const line = (S, cls, op) => `<path class="ln ${cls}" d="${S.map((p,i) => (i ? 'L' : 'M') + X(i+1).toFixed(1) + ' ' + Y(p.z).toFixed(1)).join(' ')}" opacity="${op}"/>`;
+      const S = SER[focus];
+      g += (focus === 'res' ? line(SR, 'perf', 1) : line(SR, 'res', .55) + line(S, 'perf', 1));
       S.forEach((p,i) => g += `<circle class="pt" data-i="${i}" cx="${X(i+1)}" cy="${Y(p.z)}" r="${small ? 6 : 7}" fill="${zoneOf(p.z).c}" tabindex="0"><title>${esc(G[i].opp)}</title></circle>`);
       const last = S[n-1];
       g += `<text class="end" x="${X(n)+12}" y="${Y(last.z)+5}" fill="${zoneOf(last.z).c}">${last.z > 0 ? '+' : ''}${last.z.toFixed(1)}</text>`;
@@ -3410,22 +3427,23 @@ Season ↓	Team	After 12	Points then	Finished	Final points
       box.querySelectorAll('.pt').forEach(d => {
         const i = +d.dataset.i, gm = G[i], p = S[i];
         const show = () => { const bb = d.getBoundingClientRect(), pb = box.getBoundingClientRect();
-          tip.innerHTML = `<b>${esc(gm.opp)} (${gm.venue}) ${esc(gm.score)}</b>Expected ${gm.E.toFixed(2)} · got ${gm.pts}${focus === 'perf' ? ` · xPts ${gm.xp.toFixed(2)}` : ''}<br>Gap ${sg(gm[key])} · position ${p.z > 0 ? '+' : ''}${p.z.toFixed(1)}`;
+          tip.innerHTML = `<b>${esc(gm.opp)} (${gm.venue}) ${esc(gm.score)}</b>Expected ${gm.E.toFixed(2)} · got ${gm.pts}${focus !== 'res' ? ` · xPts ${gm.xp.toFixed(2)}` : ''}<br>Gap ${sg(GAPS[focus][i])} · position ${p.z > 0 ? '+' : ''}${p.z.toFixed(1)}`;
           tip.style.left = Math.min(pb.width-90, Math.max(90, bb.left + bb.width/2 - pb.left)) + 'px'; tip.style.top = (bb.top - pb.top) + 'px'; tip.hidden = false; };
         d.addEventListener('mouseenter', show); d.addEventListener('focus', show); d.addEventListener('click', show);
         d.addEventListener('mouseleave', () => tip.hidden = true); d.addEventListener('blur', () => tip.hidden = true);
       });
       const peak = S.reduce((a,p) => p.z > a.z ? p : a), low = S.reduce((a,p) => p.z < a.z ? p : a);
       let since = n; while (since > 0 && Math.abs(S[since-1].z) < 1) since--; since += 1;
-      $('dir-call').innerHTML = focus === 'perf'
+      $('dir-call').innerHTML = focus !== 'res'
         ? (Math.abs(last.z) >= 1
-          ? `Performance peaked after <b>${esc(G[peak.t-1].opp)}</b>${peak.z >= 1 ? ', briefly leaning positive' : ''}. After <b>${esc(G[n-1].opp)}</b> it has left the middle band and is now <b>${last.z < 0 ? 'leaning negative' : 'leaning positive'}</b>. ${last.z < 0 ? '<b>The wrong way, and no sign of the lift a new manager is supposed to bring.</b>' : ''}`
+          ? `Performance peaked after <b>${esc(G[peak.t-1].opp)}</b>${peak.z >= 1 ? ', briefly leaning positive' : ''}. ${(() => { let o = n-1; while (o > 0 && Math.abs(S[o-1].z) >= 1 && Math.sign(S[o-1].z) === Math.sign(last.z)) o--; return o === n-1 ? `After <b>${esc(G[n-1].opp)}</b> it has left the middle band and is now` : `It left the middle band after <b>${esc(G[o].opp)}</b>, and after <b>${esc(G[n-1].opp)}</b> it is still`; })()} <b>${last.z < 0 ? 'leaning negative' : 'leaning positive'}</b>. ${last.z < 0 ? '<b>The wrong way, and no sign of the lift a new manager is supposed to bring.</b>' : ''}`
           : `Performance peaked after <b>${esc(G[peak.t-1].opp)}</b>${peak.z >= 1 ? ', briefly leaning positive,' : ''} and has stayed in the middle band since game ${since}, ending on the ${last.z < 0 ? 'negative' : 'positive'} side. ${last.z < 0 ? '<b>No sign yet of the lift a new manager is supposed to bring.</b>' : ''}`)
         : `Results swing harder: up after <b>${esc(G[peak.t-1].opp)}</b>, down after <b>${esc(G[low.t-1].opp)}</b>. Wins in games Chelsea were expected to win would move this line up fastest.`;
     };
-    document.querySelectorAll('#dir-tabs button').forEach(b => b.addEventListener('click', () => {
+    $('dir-weights').innerHTML = WEIGHTS.map(w => { const z = SER[w.id][n-1].z, Z = zoneOf(z); return `<button type="button" role="tab" data-s="${w.id}" aria-selected="${w.id === focus}"><span class="wn">${esc(w.name)}</span><span class="ws">${esc(w.sub)}</span><span class="wz" style="color:${Z.c}">${z > 0 ? '+' : z < 0 ? '−' : ''}${Math.abs(z).toFixed(1)}</span><span class="wl" style="color:${Z.c}">${esc(Z.name)}</span></button>`; }).join('');
+    document.querySelectorAll('#dir-weights button').forEach(b => b.addEventListener('click', () => {
       focus = b.dataset.s;
-      document.querySelectorAll('#dir-tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+      document.querySelectorAll('#dir-weights button').forEach(x => x.setAttribute('aria-selected', x === b));
       drawPath();
     }));
     drawMeter(); drawPath();
