@@ -1705,7 +1705,7 @@ const SITE = {
   VARSENAL: true,                  // shows every "Arsenal" as "Varsenal"; set false to turn off
   SACKED: false,
   SACKED_DATE: '',
-  LAST_UPDATED: '1 Dec 2026',
+  LAST_UPDATED: '1 Dec 2026, sack odds',
   /* LIVE: shown as a red strip at the top while a game is on. Set to null after the final whistle. */
   LIVE: { text:'Full time: Nottingham Forest 3–2 Chelsea', note:'Off with his head', ft:true },
   /* HERO_X: a red X over the hero picture. */
@@ -1753,14 +1753,14 @@ const SITE = {
 
   /* Sack odds: next Premier League manager to leave. Add a line after each match, newest last. ev = short event label shown on the chart. */
   ODDS_MARKET: 'Next Premier League manager to leave',
-  ODDS_NOTE: 'William Hill on 26 Oct and 28 Nov, best available price in between. Favourites: William Hill, 28 Nov. Shorter odds = closer to the sack.',
+  ODDS_NOTE: 'William Hill on 26 Oct, 28 Nov and 1 Dec, best available price in between. Favourites: William Hill, 1 Dec. Shorter odds = closer to the sack.',
   /* Who's next: the top of the market today. me:true = Alonso. Set to [] to hide. */
-  ODDS_RACE_DATE: '28 Nov',
+  ODDS_RACE_DATE: '1 Dec',
   ODDS_RACE: [
-    { name:'Régis Le Bris', club:'Sunderland', odds:'3/1' },
+    { name:'Régis Le Bris', club:'Sunderland', odds:'5/2' },
     { name:'Oliver Glasner', club:'Nottingham Forest', odds:'7/2' },
-    { name:'Matthias Jaissle', club:'Newcastle', odds:'9/2' },
-    { name:'Xabi Alonso', club:'Chelsea', odds:'5/1', me:true },
+    { name:'Xabi Alonso', club:'Chelsea', odds:'4/1', me:true },
+    { name:'Matthias Jaissle', club:'Newcastle', odds:'6/1' },
   ],
   ODDS: [
     { date:'2026-10-26', odds:'50/1', label:'After Spurs', ev:'Spurs 0–2' },
@@ -1769,6 +1769,7 @@ const SITE = {
     { date:'2026-11-21', odds:'33/1', label:'After Leeds', ev:'Leeds 1–4' },
     { date:'2026-11-22', odds:'14/1', label:'Mutiny report', ev:'Mutiny report' },
     { date:'2026-11-28', odds:'5/1', label:'After Forest', ev:'Forest 2–3' },
+    { date:'2026-12-01', odds:'4/1', label:'After gameweek 12', ev:'Round ends' },
   ],
 
   /* on:false = switched off: ready to count, or an old incident that has faded. Flip to on:true to count it. */
@@ -2350,7 +2351,7 @@ Season ↓	Team	After 12	Points then	Finished	Final points
     { t:'LOST AT HOME TO SPURS. LOST AT HOME TO LEEDS.', c:'bad' },
     { t:'0.56 xG. NOT ONE BIG CHANCE.', c:'bad' },
     { t:'100TH HOME PREMIER LEAGUE DEFEAT', c:'bad' },
-    { t:'SACK ODDS: 66/1 TO 5/1 IN THREE WEEKS', c:'bad' },
+    { t:'SACK ODDS: 66/1 TO 4/1 IN THREE WEEKS', c:'bad' },
     { t:'11TH. PAGE TWO. 13 POINTS OFF THE TOP', c:'bad' },
     { t:'SUNDERLAND 1–0 CHELSEA BEFORE THAT', c:'bad' },
     { t:'CLEARLAKE NOW IN FULL CONTROL', c:'' },
