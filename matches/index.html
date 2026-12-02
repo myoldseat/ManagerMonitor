@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match reports · Has Xabi Alonso been sacked yet?</title>
+<meta name="description" content="Every Premier League game under Xabi Alonso, with match reports: the team he picked, the team he should have picked, and what happened.">
+<link rel="canonical" href="https://hasxabialonsobeensackedyet.com/matches/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hasxabialonsobeensackedyet.com/matches/">
+<meta property="og:title" content="Match reports · Has Xabi Alonso been sacked yet?">
+<meta property="og:description" content="Every league game under Xabi Alonso, with the team he picked and the one he should have.">
+<meta property="og:image" content="https://hasxabialonsobeensackedyet.com/og-alonso.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TheManagerMeter">
+<meta name="twitter:image" content="https://hasxabialonsobeensackedyet.com/og-alonso.jpg">
+<meta name="theme-color" content="#0d2a9c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Archivo:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/matches/report.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span><strong>Chelsea manager watch</strong> · @TheManagerMeter</span><span><a href="/">← The sack tracker</a></span></div>
+
+  <header class="rep-hero">
+    <p class="kick">Premier League 2026/27 · Xabi Alonso</p>
+    <h1 style="font-family:var(--display);font-weight:900;font-size:clamp(56px,10vw,110px);line-height:.9;margin-top:10px">Match reports</h1>
+    <p class="res" id="m-sum" style="color:var(--sky)"></p>
+  </header>
+
+  <ul class="mlist" id="m-list"></ul>
+
+  <p class="back"><a href="/">The sack tracker →</a></p>
+</div>
+<footer><div class="wrap">Unofficial fan site. Not affiliated with Chelsea FC. hasxabialonsobeensackedyet.com</div></footer>
+<script>
+/* One line per league game, newest first. report = the file name in /matches (leave out if there is none). */
+const GAMES = [
+  { date:'2026-12-02', opp:'Crystal Palace',    venue:'H', score:'2–1', res:'W', report:'palace-home' },
+  { date:'2026-11-27', opp:'Nottingham Forest', venue:'A', score:'2–3', res:'L', report:'forest-away' },
+  { date:'2026-11-21', opp:'Leeds United',      venue:'H', score:'1–4', res:'L' },
+  { date:'2026-11-08', opp:'Sunderland',        venue:'A', score:'0–1', res:'L' },
+  { date:'2026-10-31', opp:'Manchester United', venue:'H', score:'2–0', res:'W' },
+  { date:'2026-10-24', opp:'Tottenham',         venue:'H', score:'0–2', res:'L' },
+  { date:'2026-10-17', opp:'Everton',           venue:'A', score:'2–0', res:'W' },
+  { date:'2026-10-10', opp:'Bournemouth',       venue:'H', score:'5–1', res:'W' },
+  { date:'2026-09-18', opp:'Brentford',         venue:'A', score:'0–3', res:'L' },
+  { date:'2026-09-12', opp:'Hull City',         venue:'H', score:'2–2', res:'D' },
+  { date:'2026-09-06', opp:'Varsenal',          venue:'A', score:'1–2', res:'L' },
+  { date:'2026-08-30', opp:'Brighton',          venue:'H', score:'4–3', res:'W' },
+  { date:'2026-08-24', opp:'Fulham',            venue:'A', score:'3–2', res:'W' },
+];
+(function () {
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const fmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+  const w = GAMES.filter(g => g.res === 'W').length, d = GAMES.filter(g => g.res === 'D').length, l = GAMES.filter(g => g.res === 'L').length;
+  document.getElementById('m-sum').textContent = `${GAMES.length} league games · won ${w}, drew ${d}, lost ${l} · ${w*3 + d} points`;
+  document.getElementById('m-list').innerHTML = GAMES.map(g => {
+    const inner = `<span class="d">${fmt(g.date)}</span><span class="o">${esc(g.opp)}<small>${g.venue === 'H' ? 'home' : 'away'}</small></span><span class="s">${esc(g.score)}</span>`
+      + (g.report ? `<span class="go">Read the report →</span>` : `<span class="go none">No report</span>`);
+    return `<li class="${g.res}">${g.report ? `<a href="/matches/${g.report}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>
