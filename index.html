@@ -1731,7 +1731,7 @@ const SITE = {
   MATCHDAY: {
     live: false,
     title: 'Saved by the bench',
-    lede: '<b>Full time: Chelsea 2–1 Crystal Palace.</b> Behind to the bottom club from the 49th minute until the 94th. The goals came from the players who started on the bench: Acheampong set up Colwill on 90+4, Estêvão won it on 90+6. The XI he picked was losing.',
+    lede: '<b>Full time: Chelsea 2–1 Crystal Palace.</b> Behind to the bottom club from the 49th minute until the 94th. The goals came from the bench: Barco found Acheampong, who set up Colwill on 90+4. Barco then set up Estêvão’s winner on 90+6. The XI he picked was losing.',
     his: [
       { x:50, y:9,  n:'22', name:'Emegha' },
       { x:18, y:29, n:'7',  name:'Neto' }, { x:50, y:31, n:'17', name:'Rogers' }, { x:82, y:29, n:'10', name:'Palmer' },
@@ -1744,17 +1744,17 @@ const SITE = {
       { x:50, y:9,  n:'22', name:'Emegha' },
       { x:18, y:29, n:'17', name:'Rogers' }, { x:50, y:31, n:'10', name:'Palmer' }, { x:82, y:29, n:'41', name:'Estêvão', note:'the winner', c:'g' },
       { x:32, y:52, n:'45', name:'Lavia' }, { x:68, y:52, n:'25', name:'Caicedo', note:'where he belongs', c:'g' },
-      { x:12, y:73, n:'29', name:'Chavarría' }, { x:37, y:76, n:'6', name:'Colwill' },
-      { x:63, y:76, n:'34', name:'Acheampong', note:'made the equaliser', c:'g' }, { x:88, y:73, n:'RB', name:'Palestra' },
+      { x:12, y:73, n:'4', name:'Barco', note:'in both goals', c:'g' }, { x:37, y:76, n:'6', name:'Colwill' },
+      { x:63, y:76, n:'34', name:'Acheampong', note:'made the equaliser', c:'g' }, { x:88, y:73, n:'2', name:'Palestra' },
       { x:50, y:92, n:'1', name:'Martínez' },
     ],
     duel: { label:'Started v came on for him',
       a:{ name:'Henderson', note:'36 · started · off on 62', goals:0 },
       b:{ name:'Estêvão',   note:'on for him on 62', goals:1, win:true } },
-    bench: '<b>Estêvão and Acheampong:</b> came on at 0–1 and made both goals. Neither started.',
+    bench: '<b>Off the bench:</b> Estêvão and Acheampong (62′), Welbeck (76′), Barco (84′). Barco was in both goals. None of them started.',
     facts: [
       { v:'2–1', k:'Full time. <b>Both goals in stoppage time</b>, 90+4 and 90+6' },
-      { v:'3', k:'substitutes in the goals: <b>Estêvão scored</b>, Acheampong and Barco set them up' },
+      { v:'3', k:'substitutes in the goals: <b>Estêvão scored</b>, Barco was in both, Acheampong set up the first' },
       { v:'45', k:'minutes behind <b>at home to the bottom club</b>, with 73% of the ball', hot:true },
       { v:'24–9', k:'shots. Palace’s keeper made <b>8 saves</b>' },
     ],
@@ -1785,7 +1785,7 @@ const SITE = {
   /* on:false = switched off: ready to count, or an old incident that has faded. Flip to on:true to count it. */
   PRESSURE: [
     { dir:'down', pts:15, what:'Beat Palace at home',                ev:'2–1, 2 Dec · both goals in stoppage time' },
-    { dir:'down', pts:10, what:'The bench won it',                    ev:'Estêvão scored the winner, Acheampong and Barco set up the goals. All three came on as substitutes' },
+    { dir:'down', pts:10, what:'The bench won it',                    ev:'Estêvão scored the winner. Barco was in both goals, Acheampong set up the first. All three came on as substitutes' },
     { dir:'down', pts:5,  what:'They kept going',                     ev:'Behind from the 49th minute. Level on 90+4, ahead on 90+6' },
     { dir:'up',   pts:5,  what:'Behind at home to the bottom club',    ev:'Palace led at Stamford Bridge for 45 minutes' },
     { dir:'up',   pts:5,  what:'Caicedo at centre-back again',         ev:'Second league game in a row, with Henderson, 36, in midfield' },
@@ -1840,7 +1840,7 @@ const SITE = {
   /* Featured match cards (newest first) */
   FEATURED: [
     { when:'Wednesday 2 December · Premier League · Stamford Bridge', home:'Chelsea', away:'Palace', score:'2–1',
-      events:[ ['49′','Martínez spills Pino’s shot. Mateta scores'], ['62′','Estêvão and Acheampong on for Henderson and Gusto'], ['76′','Welbeck on for Lavia'], ['84′','Barco on for Chavarría'], ['90+4′','Acheampong cushions a cross down. Colwill scores'], ['90+6′','Estêvão cuts in from the right and beats Henderson at his near post'] ] },
+      events:[ ['49′','Martínez spills Pino’s shot. Mateta scores'], ['62′','Estêvão and Acheampong on for Henderson and Gusto'], ['76′','Welbeck on for Lavia'], ['84′','Barco on for Chavarría'], ['90+4′','Barco to Acheampong, who cushions it down. Colwill scores'], ['90+6′','Barco sets up Estêvão, who cuts in from the right and beats Henderson at his near post'] ] },
     { when:'Friday 27 November · Premier League · City Ground', home:'Forest', away:'Chelsea', score:'3–2',
       events:[ ['5′','Forest ahead inside five minutes'], ['46′','Emegha on for Welbeck, 36, at half-time'], ['51′','Fofana gives away a penalty, two days after his podcast. Forest score it'], ['54′','Emegha pulls one back'], ['56′','Colwill on for Fofana'], ['72′','Forest make it 3–1'], ['85′','Palestra on'], ['89′','Emegha again, a header. Too late'] ] },
     { when:'Saturday 21 November · Premier League · Stamford Bridge', home:'Chelsea', away:'Leeds', score:'1–4',
@@ -1938,7 +1938,7 @@ const SITE = {
       SUN:{ subs:['46','62','62','79','87'] },
       LEE:{ subs:['22i','64','64','73','73'] },
       NFO:{ subs:['46','56','85','85'], bg:2, note:'Emegha, on for Welbeck at half-time, scored both. He should have started.' },
-      CRY:{ subs:['62','62','76','84'], bg:1, ba:2, note:'Estêvão scored the winner. Acheampong set up the equaliser, Barco the winner (FotMob). All three came off the bench.' },
+      CRY:{ subs:['62','62','76','84'], bg:1, ba:2, note:'Estêvão scored the winner. Barco was in both goals: the pass to Acheampong for the equaliser, then the assist for the winner (FotMob). All three came off the bench.' },
     },
     source:'Substitutions: Chelsea FC match reports, SI. Goal minutes: FBref, FotMob.',
   },
