@@ -717,6 +717,12 @@ section{padding:56px 0;border-top:1px solid var(--line)}
 .shot-facts .num.hot .v{color:var(--red)}
 .shot-foot{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--sky)}
 .shot-foot .url{font-weight:700;color:var(--paper);letter-spacing:.02em;white-space:nowrap}
+.shot-foot .url b,.sec-link .url b{color:var(--amber);font-weight:700}
+.sec-link{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--sky)}
+.sec-link .url{font-weight:700;color:var(--paper);white-space:nowrap}
+.share-btn{font:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--paper);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;margin-left:10px}
+.share-btn:hover{border-color:var(--paper)}
+section:target{scroll-margin-top:12px}
 .shot-tabs{display:flex;justify-content:center;margin-bottom:6px}
 .shot-sub{text-align:center;color:var(--sky);font-size:13px;margin:4px 0 12px}
 .shot-cols{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -3940,6 +3946,35 @@ Season ↓	Team	After 12	Points then	Finished	Final points
     } catch (err) { if (err && err.name !== 'AbortError') btn.textContent = 'Copy failed: copy the address bar instead'; }
     setTimeout(() => { btn.textContent = 'Share this page'; }, 2500);
   });
+})();
+</script>
+<script>
+/* Section links: every section gets its own address, shown in screenshots, with a share button */
+(function(){
+  const HOST = 'hasxabialonsobeensackedyet.com', SKIP = ['pressure','more'];
+  const share = (id, btn) => {
+    const url = `https://${HOST}/#${id}`;
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ url }).catch(() => {}); return; }
+    const done = () => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy link', 1600); };
+    try { navigator.clipboard.writeText(url).then(done, () => prompt('Copy this link', url)); } catch(e) { prompt('Copy this link', url); }
+  };
+  document.querySelectorAll('section[id]').forEach(sec => {
+    const id = sec.id; if (SKIP.includes(id)) return;
+    const label = `${HOST}/<b>#${id}</b>`;
+    const feet = sec.querySelectorAll('.shot-foot .url');
+    if (feet.length) { feet.forEach(u => u.innerHTML = label); }
+    else {
+      const wrap = sec.querySelector('.wrap') || sec;
+      wrap.insertAdjacentHTML('beforeend', `<div class="sec-link"><span>Link to this section</span><span><span class="url">${label}</span></span></div>`);
+    }
+    const host = feet.length ? feet[feet.length-1] : sec.querySelector('.sec-link .url');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'share-btn'; b.textContent = 'Copy link';
+    b.setAttribute('aria-label', `Copy a link to this section`); b.addEventListener('click', () => share(id, b));
+    host.insertAdjacentElement('afterend', b);
+  });
+  // Charts render after load and move things around: land on the section once they have.
+  const go = () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView({ block:'start' }); };
+  if (location.hash) { addEventListener('load', () => { setTimeout(go, 120); setTimeout(go, 900); }); }
 })();
 </script>
 </body>
