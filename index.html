@@ -2558,7 +2558,7 @@ Season ↓	Team	After 12	Points then	Finished	Final points
           burst = true; scoreEl.textContent = score;
           card.classList.remove('burst'); scoreEl.classList.remove('pop'); void card.offsetWidth;
           card.classList.add('burst'); scoreEl.classList.add('pop'); sparks(); $('band').classList.remove('wait');
-          if (score >= 100) shatter();
+          if (score >= 100 && card.getBoundingClientRect().bottom > 0 && card.getBoundingClientRect().top < innerHeight) shatter();   // only when the gauge is on screen
         }
         const s = (el - rise) / 1000;
         setNeedle(score + 9*Math.exp(-5*s)*Math.sin(18*s));          // overshoot and settle
@@ -3953,14 +3953,14 @@ Season ↓	Team	After 12	Points then	Finished	Final points
 (function(){
   const HOST = 'hasxabialonsobeensackedyet.com', SKIP = ['pressure','more'];
   const share = (id, btn) => {
-    const url = `https://${HOST}/#${id}`;
+    const url = `https://${HOST}/s/${id}`;   // share page with its own preview image, built by scripts/og.mjs
     if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ url }).catch(() => {}); return; }
     const done = () => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy link', 1600); };
     try { navigator.clipboard.writeText(url).then(done, () => prompt('Copy this link', url)); } catch(e) { prompt('Copy this link', url); }
   };
   document.querySelectorAll('section[id]').forEach(sec => {
     const id = sec.id; if (SKIP.includes(id)) return;
-    const label = `${HOST}/<b>#${id}</b>`;
+    const label = `${HOST}/s/<b>${id}</b>`;
     const feet = sec.querySelectorAll('.shot-foot .url');
     if (feet.length) { feet.forEach(u => u.innerHTML = label); }
     else {
@@ -3973,8 +3973,19 @@ Season ↓	Team	After 12	Points then	Finished	Final points
     host.insertAdjacentElement('afterend', b);
   });
   // Charts render after load and move things around: land on the section once they have.
-  const go = () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView({ block:'start' }); };
-  if (location.hash) { addEventListener('load', () => { setTimeout(go, 120); setTimeout(go, 900); }); }
+  // Land on a shared section: /#path or /?s=path. Charts render late and move things, so land again a few times,
+  // but stop as soon as the reader scrolls or taps themselves.
+  const want = decodeURIComponent((location.hash || '').slice(1)) || new URLSearchParams(location.search).get('s') || '';
+  const target = want && document.getElementById(want);
+  if (target) {
+    try { history.scrollRestoration = 'manual'; } catch(e) {}
+    let user = false; const stop = () => { user = true; };
+    ['wheel','touchstart','keydown','mousedown'].forEach(ev => addEventListener(ev, stop, { once:true, passive:true }));
+    const go = () => { if (!user) target.scrollIntoView({ block:'start' }); };
+    go(); requestAnimationFrame(go);
+    [150, 600, 1200, 2500].forEach(t => setTimeout(go, t));
+    addEventListener('load', () => { setTimeout(go, 50); setTimeout(go, 700); });
+  }
 })();
 </script>
 </body>
