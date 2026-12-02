@@ -16,7 +16,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
 const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], { stdio: 'ignore' });
 await new Promise(r => setTimeout(r, 1200));
 
-const version = createHash('sha1').update(readFileSync('index.html')).digest('hex').slice(0, 8);
+const version = createHash('sha1').update(readFileSync('index.html')).update(readFileSync('scripts/og.mjs')).digest('hex').slice(0, 8);
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 1000, height: 900 }, deviceScaleFactor: 1.2, reducedMotion: 'reduce' });
