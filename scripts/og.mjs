@@ -1,6 +1,7 @@
 // Builds a share image and a share page for every section of index.html.
 //   og/<section>.jpg      1200x630 picture of the top of the section
-//   s/<section>/index.html  page X reads for the preview, then sends the reader to /#<section>
+//   s/<section>/index.html  page X and Facebook read for the preview; a browser is sent on to /#<section>
+//   (no meta refresh on purpose: link-preview robots follow it and would end up on the front page)
 // Run from the repo root:  node scripts/og.mjs
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
@@ -18,7 +19,8 @@ await new Promise(r => setTimeout(r, 1200));
 const version = createHash('sha1').update(readFileSync('index.html')).digest('hex').slice(0, 8);
 const browser = await chromium.launch();
 try {
-  const page = await browser.newPage({ viewport: { width: 1000, height: 525 }, deviceScaleFactor: 1.2, reducedMotion: 'reduce' });
+  const page = await browser.newPage({ viewport: { width: 1000, height: 900 }, deviceScaleFactor: 1.2, reducedMotion: 'reduce' });
+  const frame = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await page.goto(`http://127.0.0.1:${PORT}/index.html`, { waitUntil: 'networkidle' });
   await page.addStyleTag({ content: `.shatter,#toTop,.share-btn,.ticker{display:none!important} html{scroll-behavior:auto!important}` });
   await page.evaluate(() => document.fonts.ready);
@@ -40,13 +42,22 @@ try {
     await page.waitForTimeout(900);
     await page.evaluate(id => document.getElementById(id).scrollIntoView({ block: 'start' }), sec.id);
     await page.waitForTimeout(300);
-    const top = await page.evaluate(id => {
-      const s = document.getElementById(id), first = s.querySelector('.wrap > *') || s;
-      return Math.max(0, first.getBoundingClientRect().top + scrollY - 28);
+    // Frame: from the section heading to the end of its first block (chart, panel or card row).
+    const box = await page.evaluate(id => {
+      const s = document.getElementById(id), kids = [...(s.querySelector('.wrap') || s).children].filter(el => el.offsetHeight > 0);
+      const head = kids[0] || s, body = kids.find((el, i) => i > 0 && el.offsetHeight > 120) || kids[1] || head;
+      const top = head.getBoundingClientRect().top + scrollY - 28;
+      const bottom = Math.min(s.getBoundingClientRect().bottom + scrollY, body.getBoundingClientRect().bottom + scrollY + 28);
+      return { y: Math.max(0, top), h: Math.max(525, Math.min(760, bottom - top)) };   // 525 fills the card exactly; up to 760 still reads on a phone
     }, sec.id);
-    await page.evaluate(y => window.scrollTo(0, y), top);
+    await page.evaluate(y => window.scrollTo(0, y), box.y);
     await page.waitForTimeout(200);
-    await page.screenshot({ path: `og/${sec.id}.jpg`, type: 'jpeg', quality: 86 });
+    const shot = await page.screenshot({ type: 'png', fullPage: true, clip: { x: 0, y: box.y, width: 1000, height: box.h } });
+    // Fit the whole frame into 1200x630 without cutting anything off.
+    await frame.setContent(`<body style="margin:0;width:1200px;height:630px;background:#0d2a9c;display:flex;align-items:center;justify-content:center;overflow:hidden">
+      <img src="data:image/png;base64,${shot.toString('base64')}" style="max-width:1200px;max-height:630px;width:auto;height:auto;display:block"></body>`);
+    await frame.waitForTimeout(100);
+    await frame.screenshot({ path: `og/${sec.id}.jpg`, type: 'jpeg', quality: 88 });
 
     const title = sec.title ? `${sec.title} · Has Xabi Alonso been sacked yet?` : 'Has Xabi Alonso been sacked yet?';
     const desc = sec.blurb || 'The Chelsea manager sack tracker.';
@@ -73,7 +84,6 @@ try {
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${img}">
-<meta http-equiv="refresh" content="0; url=${dest}">
 <script>location.replace(${JSON.stringify(dest)});</script>
 <style>body{background:#0d2a9c;color:#f5f7ff;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#ffc23d}</style>
 </head><body><p><a href="${dest}">${esc(sec.title || 'Open the page')}</a></p></body></html>
