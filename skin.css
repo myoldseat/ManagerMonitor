@@ -1,0 +1,16 @@
+/* Top bar and footer for the older data pages, scoped so it does not clash with their own classes. */
+.mm-top{max-width:1120px;margin:0 auto;padding:16px 16px 4px;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:center;font-family:'Archivo',system-ui,sans-serif;font-size:14px;color:#a9bdff;position:relative;z-index:20}
+.mm-top strong{color:#f5f7ff;font-weight:600}
+.mm-top a{text-decoration:none;color:inherit}
+.mm-top a:hover{color:#f5f7ff}
+.mm-pills{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mm-top a.mm-pill{display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font-weight:700;font-size:14px;line-height:1;white-space:nowrap;color:#06104a;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.mm-top a.mm-pill.y{background:#ffdd00}.mm-top a.mm-pill.r{background:#ff4b3e;color:#fff}.mm-top a.mm-pill.g{background:#4fe39a}
+@media (min-width:760px){.mm-top{padding:18px 32px 4px}}
+@media (max-width:480px){.mm-pills{gap:6px}.mm-top a.mm-pill{font-size:12.5px;padding:8px 11px}}
+.mm-foot{border-top:1px solid rgba(169,189,255,.22);margin-top:40px;padding:28px 16px 44px;font-family:'Archivo',system-ui,sans-serif;font-size:13px;line-height:1.6;color:#a9bdff;position:relative;z-index:5}
+.mm-foot>div{max-width:1120px;margin:0 auto}
+.mm-foot p+p{margin-top:8px}
+.mm-foot a{color:#f5f7ff}
+/* Older pages were sized for phones only: scale their rem-based type up on bigger screens */
+@media (min-width:760px){html{font-size:18px}}

@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>BlueCo Belt – fixed subtle glow</title>
 <style>
-  body { margin:0; background:#080810; }
-  .rumour-tile { max-width: 760px; margin: 20px auto; border-radius: 8px; background:#080810; color:#fff; }
+  body { margin:0; background:#0d2a9c; }
+  .rumour-tile { max-width: 760px; margin: 20px auto; border-radius: 8px; background:#0d2a9c; color:#fff; }
   .rumour-header { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; padding:14px 16px 10px; border-bottom:1px solid rgba(255,255,255,.06); }
-  .rumour-header-title { font-family:'Arial Black', Impact, sans-serif; font-size:1.5rem; letter-spacing:.04em; }
+  .rumour-header-title { font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900; font-size:1.5rem; letter-spacing:.04em; }
   .rumour-header-tagline { font-size:.8rem; color:rgba(255,255,255,.55); margin-top:2px; }
   .belt-header-link { color:#60a5fa; text-decoration:none; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
   .rumour-body { padding:12px 16px 18px; font-family:Arial, sans-serif; }
   .rumour-intro { font-size:.84rem; color:rgba(255,255,255,.78); line-height:1.45; margin-bottom:10px; }
-  #blueco-belt { font-family:'DM Sans',Arial,sans-serif; background:#080810; padding:4px; }
+  #blueco-belt { font-family:'Archivo',system-ui,sans-serif; background:#0d2a9c; padding:4px; }
   #blueco-belt .belt-header-meta { display:flex; flex-direction:column; align-items:flex-end; gap:3px; }
   #blueco-belt .belt-source-line { font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:rgba(148,163,184,.38); text-align:right; line-height:1.15; max-width:260px; }
   #blueco-belt .belt-legend { margin:-2px 0 12px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:rgba(148,163,184,.34); }
@@ -21,7 +21,7 @@
   #blueco-belt .belt-filter-btn { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:3px; padding:10px 8px; text-align:center; cursor:pointer; transition:border-color .18s,background .18s,transform .18s; color:#fff; }
   #blueco-belt .belt-filter-btn:hover { border-color:rgba(96,165,250,.35); background:rgba(96,165,250,.08); transform:translateY(-1px); }
   #blueco-belt .belt-filter-btn.active { border-color:rgba(96,165,250,.55); background:rgba(96,165,250,.12); }
-  #blueco-belt .rumour-sum-val { font-family:'Arial Black', Impact, sans-serif; font-size:1.2rem; line-height:1; margin-bottom:2px; }
+  #blueco-belt .rumour-sum-val { font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900; font-size:1.2rem; line-height:1; margin-bottom:2px; }
   #blueco-belt .rumour-sum-lbl { font-size:.55rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.25); }
   #blueco-belt .rumour-divider {
     font-size:.68rem;
@@ -53,16 +53,16 @@
     transition:width .3s ease;
   }
   #blueco-belt .card-body { position:relative; z-index:1; display:flex; align-items:flex-start; gap:10px; padding:10px 12px 10px; }
-  #blueco-belt .card-dir { font-family:'Arial Black', Impact, sans-serif; font-size:.68rem; letter-spacing:.06em; width:32px; flex-shrink:0; margin-top:2px; }
+  #blueco-belt .card-dir { font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900; font-size:.68rem; letter-spacing:.06em; width:32px; flex-shrink:0; margin-top:2px; }
   #blueco-belt .card-content { flex:1; min-width:0; }
   #blueco-belt .card-name { font-size:.82rem; font-weight:600; color:rgba(255,255,255,.88); margin-bottom:2px; }
   #blueco-belt .card-detail { font-size:.68rem; color:rgba(255,255,255,.4); line-height:1.4; }
   #blueco-belt .card-detail b { color:rgba(255,255,255,.62); }
   #blueco-belt .card-source { font-size:.58rem; letter-spacing:.1em; text-transform:uppercase; margin-top:3px; }
   #blueco-belt .card-right { display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0; }
-  #blueco-belt .card-likelihood { font-family:'Arial Black', Impact, sans-serif; font-size:.78rem; letter-spacing:.04em; opacity:.6; }
+  #blueco-belt .card-likelihood { font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900; font-size:.78rem; letter-spacing:.04em; opacity:.6; }
   #blueco-belt .card-done { display:flex; align-items:center; }
-  #blueco-belt .heat-done { font-family:'Arial Black', Impact, sans-serif; font-size:.62rem; letter-spacing:.08em; padding:3px 7px; border-radius:2px; background:rgba(74,222,128,.15); color:#4ade80; border:1px solid rgba(74,222,128,.3); }
+  #blueco-belt .heat-done { font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900; font-size:.62rem; letter-spacing:.08em; padding:3px 7px; border-radius:2px; background:rgba(74,222,128,.15); color:#4fe39a; border:1px solid rgba(74,222,128,.3); }
   #blueco-belt a.transfer-card { cursor:pointer; }
   #blueco-belt a.transfer-card:hover { filter:brightness(1.06); }
   #blueco-belt .card-link-icon { font-size:.6rem; color:rgba(255,255,255,.25); margin-top:2px; }
@@ -76,10 +76,10 @@
   #blueco-belt .card-in-monitor::before { background:rgba(74,222,128,.09); }
   #blueco-belt .card-in-medium::before  { background:rgba(74,222,128,.13); }
   #blueco-belt .card-in-strong::before  { background:rgba(74,222,128,.18); }
-  #blueco-belt .card-in-weak .card-dir { color:#4ade80; }
-  #blueco-belt .card-in-monitor .card-dir { color:#4ade80; }
-  #blueco-belt .card-in-medium .card-dir { color:#4ade80; }
-  #blueco-belt .card-in-strong .card-dir { color:#4ade80; }
+  #blueco-belt .card-in-weak .card-dir { color:#4fe39a; }
+  #blueco-belt .card-in-monitor .card-dir { color:#4fe39a; }
+  #blueco-belt .card-in-medium .card-dir { color:#4fe39a; }
+  #blueco-belt .card-in-strong .card-dir { color:#4fe39a; }
   #blueco-belt .card-in-weak .card-source, #blueco-belt .card-in-monitor .card-source,
   #blueco-belt .card-in-medium .card-source, #blueco-belt .card-in-strong .card-source { color:rgba(74,222,128,.4); }
   #blueco-belt .card-in-weak .card-likelihood, #blueco-belt .card-in-monitor .card-likelihood,
@@ -88,7 +88,7 @@
   /* Confirmed */
   #blueco-belt .card-confirmed { background:rgba(74,222,128,.04); border:1px solid rgba(74,222,128,.4); border-left:3px solid rgba(74,222,128,.9); }
   #blueco-belt .card-confirmed::before { background:rgba(74,222,128,.22); width:100% !important; }
-  #blueco-belt .card-confirmed .card-dir { color:#4ade80; }
+  #blueco-belt .card-confirmed .card-dir { color:#4fe39a; }
   #blueco-belt .card-confirmed .card-source { color:rgba(74,222,128,.5); }
 
   /* OUT — darker weak, brighter strong */
@@ -135,8 +135,19 @@
     #blueco-belt .belt-summary { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Archivo:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skin.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d2a9c'/%3E%3Ctext x='50' y='74' font-family='Arial Black,sans-serif' font-size='60' font-weight='900' fill='%23ff4b3e' text-anchor='middle'%3ENO%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+<div class="mm-top">
+  <span><a href="/"><strong>Chelsea manager watch</strong></a> · @TheManagerMeter</span>
+  <a href="/">← Has Xabi Alonso been sacked yet?</a>
+  <nav class="mm-pills" aria-label="More pages"><a class="mm-pill y" href="/targets">Targets: Alex Scott →</a><a class="mm-pill r" href="/varsenal.html">Varsenal →</a><a class="mm-pill g" href="/matches/">Matches →</a></nav>
+</div>
+
 
 <script>
 const TRANSFERS = [
@@ -379,7 +390,7 @@ const TRANSFERS = [
     <div class="belt-footnote">*Enzo Fernández has been seen shaking bum recently.</div>
     <div class="rumour-quip">Chelsea have no players out of contract in 2026 or 2027 — because every signing gets <strong>a seven-year deal.</strong> The contracts outlast the managers. The managers outlast the patience. The cycle continues.</div>
     <a href="/ins-outs" class="belt-footer-link">View full INS / OUTS →</a>
-    <span class="tile-url">hasliamroseniorbeensackedyet.com</span>
+    <span class="tile-url">hasxabialonsobeensackedyet.com</span>
   </div>
 </div>
 
@@ -387,10 +398,10 @@ const TRANSFERS = [
 (function(){
   const GROUPS = [
     { key:'all',       label:'Show all',     color:'rgba(255,255,255,.7)' },
-    { key:'confirmed', label:'Confirmed In', color:'#4ade80' },
-    { key:'out',       label:'Likely Out',   color:'#f87171' },
-    { key:'wants-out', label:'Wants Out',    color:'#f87171' },
-    { key:'linked',    label:'Being Linked', color:'#fbbf24' }
+    { key:'confirmed', label:'Confirmed In', color:'#4fe39a' },
+    { key:'out',       label:'Likely Out',   color:'#ff4b3e' },
+    { key:'wants-out', label:'Wants Out',    color:'#ff4b3e' },
+    { key:'linked',    label:'Being Linked', color:'#ffc23d' }
   ];
 
   const GROUP_LABELS = {
@@ -474,5 +485,10 @@ const TRANSFERS = [
 })();
 </script>
 
+<footer class="mm-foot"><div>
+  <p>Unofficial fan site and satire. Not affiliated with Chelsea FC, BlueCo or Clearlake. Spot a mistake? Tell <a href="https://x.com/TheManagerMeter">@TheManagerMeter</a>.</p>
+  <p><a href="/">Home</a> · <a href="/matches/">Matches</a> · <a href="/targets">Targets</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+</div></footer>
+<script>if (window.self !== window.top) document.querySelectorAll(".mm-top,.mm-foot").forEach(e=>e.remove());</script>
 </body>
 </html>
