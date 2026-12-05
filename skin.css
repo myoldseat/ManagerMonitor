@@ -14,3 +14,8 @@
 .mm-foot a{color:#f5f7ff}
 /* Older pages were sized for phones only: scale their rem-based type up on bigger screens */
 @media (min-width:760px){html{font-size:18px}}
+/* Contrast: cards on the older pages sit in dark ink wells, not on page blue */
+.wrow,.prow,.scard,.cs-node,.cs-stat,.ef-item,.mn{background:#06144d}
+.wrow:hover,.prow:hover,.scard:hover{border-color:rgba(169,189,255,.5)}
+/* Old top tickers: dark band, readable text */
+.ticker{background:#06144d !important;border-color:rgba(169,189,255,.3) !important}

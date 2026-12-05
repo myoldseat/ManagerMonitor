@@ -7,9 +7,9 @@
 <style>
   body { margin:0; background:#0d2a9c; }
   .rumour-tile { max-width: 760px; margin: 20px auto; border-radius: 8px; background:#0d2a9c; color:#fff; }
-  .rumour-header { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; padding:14px 16px 10px; border-bottom:1px solid rgba(255,255,255,.06); }
+  .rumour-header { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; padding:14px 16px 10px; border-bottom:1px solid rgba(169,189,255,0.24); }
   .rumour-header-title { font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900; font-size:1.5rem; letter-spacing:.04em; }
-  .rumour-header-tagline { font-size:.8rem; color:rgba(255,255,255,.55); margin-top:2px; }
+  .rumour-header-tagline { font-size:.8rem; color:rgba(235,241,255,0.94); margin-top:2px; }
   .belt-header-link { color:#60a5fa; text-decoration:none; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
   .rumour-body { padding:12px 16px 18px; font-family:Arial, sans-serif; }
   .rumour-intro { font-size:.84rem; color:rgba(255,255,255,.78); line-height:1.45; margin-bottom:10px; }
@@ -18,11 +18,11 @@
   #blueco-belt .belt-source-line { font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:rgba(148,163,184,.38); text-align:right; line-height:1.15; max-width:260px; }
   #blueco-belt .belt-legend { margin:-2px 0 12px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:rgba(148,163,184,.34); }
   #blueco-belt .belt-summary { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; margin-bottom:12px; }
-  #blueco-belt .belt-filter-btn { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:3px; padding:10px 8px; text-align:center; cursor:pointer; transition:border-color .18s,background .18s,transform .18s; color:#fff; }
+  #blueco-belt .belt-filter-btn { background:rgba(4,14,58,0.62); border:1px solid rgba(169,189,255,0.24); border-radius:3px; padding:10px 8px; text-align:center; cursor:pointer; transition:border-color .18s,background .18s,transform .18s; color:#fff; }
   #blueco-belt .belt-filter-btn:hover { border-color:rgba(96,165,250,.35); background:rgba(96,165,250,.08); transform:translateY(-1px); }
   #blueco-belt .belt-filter-btn.active { border-color:rgba(96,165,250,.55); background:rgba(96,165,250,.12); }
   #blueco-belt .rumour-sum-val { font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900; font-size:1.2rem; line-height:1; margin-bottom:2px; }
-  #blueco-belt .rumour-sum-lbl { font-size:.55rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.25); }
+  #blueco-belt .rumour-sum-lbl { font-size:.55rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(235,241,255,0.74); }
   #blueco-belt .rumour-divider {
     font-size:.68rem;
     font-weight:800;
@@ -30,7 +30,7 @@
     text-transform:uppercase;
     color:rgba(255,255,255,.72);
     margin:14px 0 6px;
-    border-bottom:1px solid rgba(255,255,255,.08);
+    border-bottom:1px solid rgba(169,189,255,0.24);
     padding-bottom:4px;
   }
 
@@ -56,8 +56,8 @@
   #blueco-belt .card-dir { font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900; font-size:.68rem; letter-spacing:.06em; width:32px; flex-shrink:0; margin-top:2px; }
   #blueco-belt .card-content { flex:1; min-width:0; }
   #blueco-belt .card-name { font-size:.82rem; font-weight:600; color:rgba(255,255,255,.88); margin-bottom:2px; }
-  #blueco-belt .card-detail { font-size:.68rem; color:rgba(255,255,255,.4); line-height:1.4; }
-  #blueco-belt .card-detail b { color:rgba(255,255,255,.62); }
+  #blueco-belt .card-detail { font-size:.68rem; color:rgba(235,241,255,0.74); line-height:1.4; }
+  #blueco-belt .card-detail b { color:rgba(235,241,255,1.00); }
   #blueco-belt .card-source { font-size:.58rem; letter-spacing:.1em; text-transform:uppercase; margin-top:3px; }
   #blueco-belt .card-right { display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0; }
   #blueco-belt .card-likelihood { font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900; font-size:.78rem; letter-spacing:.04em; opacity:.6; }
@@ -65,7 +65,7 @@
   #blueco-belt .heat-done { font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900; font-size:.62rem; letter-spacing:.08em; padding:3px 7px; border-radius:2px; background:rgba(74,222,128,.15); color:#4fe39a; border:1px solid rgba(74,222,128,.3); }
   #blueco-belt a.transfer-card { cursor:pointer; }
   #blueco-belt a.transfer-card:hover { filter:brightness(1.06); }
-  #blueco-belt .card-link-icon { font-size:.6rem; color:rgba(255,255,255,.25); margin-top:2px; }
+  #blueco-belt .card-link-icon { font-size:.6rem; color:rgba(235,241,255,0.74); margin-top:2px; }
 
   /* IN */
   #blueco-belt .card-in-weak    { background:rgba(74,222,128,.02); border:1px solid rgba(74,222,128,.10); border-left:3px solid rgba(74,222,128,.18); opacity:.65; }
@@ -125,10 +125,10 @@
   }
 
   #blueco-belt .belt-hidden { display:none !important; }
-  #blueco-belt .rumour-quip { font-size:.7rem; color:rgba(255,255,255,.28); line-height:1.55; border-top:1px solid rgba(255,255,255,.06); padding-top:10px; font-style:italic; margin-top:8px; }
+  #blueco-belt .rumour-quip { font-size:.7rem; color:rgba(235,241,255,0.74); line-height:1.55; border-top:1px solid rgba(169,189,255,0.24); padding-top:10px; font-style:italic; margin-top:8px; }
   #blueco-belt .belt-footnote { font-size:10px; line-height:1.35; color:rgba(148,163,184,.44); font-style:italic; margin-top:10px; text-align:center; }
   #blueco-belt .belt-footer-link { display:inline-flex; margin-top:10px; color:#60a5fa; text-decoration:none; font-size:.66rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
-  #blueco-belt .tile-url { display:block; margin-top:9px; font-size:.58rem; color:rgba(255,255,255,.14); letter-spacing:.11em; text-transform:uppercase; }
+  #blueco-belt .tile-url { display:block; margin-top:9px; font-size:.58rem; color:rgba(235,241,255,0.74); letter-spacing:.11em; text-transform:uppercase; }
 
   @media (max-width: 640px) {
     .rumour-tile { margin: 0; border-radius: 0; }

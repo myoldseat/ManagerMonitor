@@ -33,45 +33,45 @@
     .ticker-inner{display:flex;animation:ticker 28s linear infinite;white-space:nowrap;}
     .ticker span{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:.82rem;letter-spacing:.12em;padding:0 28px;color:var(--gold);}
     .ticker span.bad{color:#ff7070;}
-    .ticker span.sep{color:rgba(255,255,255,.2);}
+    .ticker span.sep{color:rgba(235,241,255,0.74);}
     @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
     /* ── Page wrap ── */
     .page-wrap{display:flex;flex-direction:column;align-items:center;padding:26px 18px 50px;}
 
     /* ── Back link ── */
-    .back-link{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28);text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;align-self:flex-start;}
-    .back-link:hover{color:rgba(255,255,255,.55);}
+    .back-link{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(235,241,255,0.74);text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;align-self:flex-start;}
+    .back-link:hover{color:rgba(235,241,255,0.94);}
 
     /* ── Header ── */
-    .page-hero{max-width:480px;width:100%;text-align:center;margin-bottom:20px;padding:22px 0 18px;border-bottom:1px solid rgba(255,255,255,.07);position:relative;}
+    .page-hero{max-width:480px;width:100%;text-align:center;margin-bottom:20px;padding:22px 0 18px;border-bottom:1px solid rgba(169,189,255,0.24);position:relative;}
     .page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(204,17,0,.06) 0%,transparent 70%);pointer-events:none;}
     .page-title{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(3.2rem,14vw,6rem);line-height:.88;letter-spacing:.04em;color:var(--white);margin-bottom:4px;}
     .page-title span{color:var(--red);-webkit-text-stroke:1px rgba(255,100,100,.4);}
-    .page-sub{font-size:.68rem;color:rgba(255,255,255,.3);letter-spacing:.12em;text-transform:uppercase;margin-top:6px;}
+    .page-sub{font-size:.68rem;color:rgba(235,241,255,0.74);letter-spacing:.12em;text-transform:uppercase;margin-top:6px;}
 
     /* ── Summary bar ── */
     .summary-bar{max-width:480px;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px;margin-top:4px;}
-    .sum-cell{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:4px;padding:10px 8px;text-align:center;cursor:pointer;transition:all .18s;}
-    .sum-cell:hover,.sum-cell.active{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.05);}
+    .sum-cell{background:rgba(4,14,58,0.60);border:1px solid rgba(169,189,255,0.24);border-radius:4px;padding:10px 8px;text-align:center;cursor:pointer;transition:all .18s;}
+    .sum-cell:hover,.sum-cell.active{border-color:rgba(255,255,255,.2);background:rgba(4,14,58,0.70);}
     .sum-val{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1.7rem;line-height:1;}
-    .sum-lbl{font-size:.52rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:2px;}
+    .sum-lbl{font-size:.52rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(235,241,255,0.74);margin-top:2px;}
 
     /* ── Controls ── */
     .controls{max-width:480px;width:100%;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;}
-    .ctrl-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:3px;padding:5px 12px;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);cursor:pointer;transition:all .18s;}
-    .ctrl-btn:hover{background:rgba(255,255,255,.1);color:rgba(255,255,255,.9);}
+    .ctrl-btn{background:rgba(4,14,58,0.70);border:1px solid rgba(169,189,255,0.24);border-radius:3px;padding:5px 12px;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(235,241,255,0.77);cursor:pointer;transition:all .18s;}
+    .ctrl-btn:hover{background:rgba(4,14,58,0.85);color:rgba(255,255,255,.9);}
     .filter-wrap{position:relative;}
-    .filter-menu{display:none;position:absolute;top:30px;left:0;background:#0d2a9c;border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:4px;z-index:100;min-width:170px;box-shadow:0 4px 20px rgba(0,0,0,.7);}
+    .filter-menu{display:none;position:absolute;top:30px;left:0;background:#0d2a9c;border:1px solid rgba(169,189,255,0.24);border-radius:4px;padding:4px;z-index:100;min-width:170px;box-shadow:0 4px 20px rgba(0,0,0,.7);}
     .filter-menu.open{display:block;}
-    .filter-menu button{display:block;width:100%;text-align:left;padding:7px 12px;font-size:.67rem;color:rgba(255,255,255,.5);background:none;border:none;cursor:pointer;border-radius:3px;transition:all .14s;}
-    .filter-menu button:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.9);}
+    .filter-menu button{display:block;width:100%;text-align:left;padding:7px 12px;font-size:.67rem;color:rgba(235,241,255,0.85);background:none;border:none;cursor:pointer;border-radius:3px;transition:all .14s;}
+    .filter-menu button:hover{background:rgba(4,14,58,0.78);color:rgba(255,255,255,.9);}
 
     /* ── Injury list ── */
     .injury-wrap{max-width:480px;width:100%;display:flex;flex-direction:column;gap:6px;}
 
-    .inj-row{position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:10px;padding:11px 12px;background:rgba(255,255,255,.03);border-radius:3px;border-left:3px solid rgba(255,255,255,.08);transition:background .15s;}
-    .inj-row:hover{background:rgba(255,255,255,.05);}
+    .inj-row{position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:10px;padding:11px 12px;background:rgba(4,14,58,0.62);border-radius:3px;border-left:3px solid rgba(169,189,255,0.24);transition:background .15s;}
+    .inj-row:hover{background:rgba(4,14,58,0.70);}
     .inj-row>*{position:relative;z-index:1;}
     .inj-fill{position:absolute;top:0;left:0;height:100%;z-index:0;opacity:.1;}
 
@@ -101,47 +101,47 @@
 
     .inj-content{flex:1;min-width:0;}
     .inj-name{font-size:.82rem;font-weight:600;color:rgba(255,255,255,.92);margin-bottom:2px;}
-    .inj-type{font-size:.68rem;color:rgba(255,255,255,.38);line-height:1.35;}
-    .inj-meta{font-size:.63rem;margin-top:3px;color:rgba(255,255,255,.28);display:flex;flex-wrap:wrap;gap:6px;}
+    .inj-type{font-size:.68rem;color:rgba(235,241,255,0.74);line-height:1.35;}
+    .inj-meta{font-size:.63rem;margin-top:3px;color:rgba(235,241,255,0.74);display:flex;flex-wrap:wrap;gap:6px;}
     .inj-tag{display:inline-block;padding:1px 6px;border-radius:2px;font-size:.58rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
     .inj-tag.current{background:rgba(248,113,113,.12);color:#ff4b3e;border:1px solid rgba(248,113,113,.2);}
     .inj-tag.suspended{background:rgba(255,34,0,.14);color:#ff4422;border:1px solid rgba(255,34,0,.4);animation:suspendBlink 1.8s ease-in-out infinite;}
-    .inj-tag.recovered{background:rgba(255,255,255,.06);color:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.1);}
+    .inj-tag.recovered{background:rgba(4,14,58,0.74);color:rgba(235,241,255,0.74);border:1px solid rgba(169,189,255,0.24);}
     .inj-tag.repeat{background:rgba(251,146,60,.1);color:#fb923c;border:1px solid rgba(251,146,60,.2);}
 
     .inj-stats{flex-shrink:0;text-align:right;margin-left:6px;}
     .inj-days{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1.3rem;line-height:1;color:rgba(255,255,255,.85);}
-    .inj-days-lbl{font-size:.52rem;color:rgba(255,255,255,.22);letter-spacing:.08em;text-transform:uppercase;}
-    .inj-games{font-size:.62rem;color:rgba(255,255,255,.28);margin-top:2px;}
+    .inj-days-lbl{font-size:.52rem;color:rgba(235,241,255,0.74);letter-spacing:.08em;text-transform:uppercase;}
+    .inj-games{font-size:.62rem;color:rgba(235,241,255,0.74);margin-top:2px;}
 
     /* ── Live counter ── */
     .live-counter{max-width:480px;width:100%;margin-bottom:12px;background:rgba(248,113,113,.04);border:1px solid rgba(248,113,113,.15);border-radius:4px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
     .live-counter-label{font-size:.56rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(248,113,113,.6);flex:1;}
     .live-counter-val{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:2rem;line-height:1;color:#ff4b3e;letter-spacing:.02em;}
-    .live-counter-sub{font-size:.54rem;color:rgba(255,255,255,.22);margin-top:1px;text-align:right;}
+    .live-counter-sub{font-size:.54rem;color:rgba(235,241,255,0.74);margin-top:1px;text-align:right;}
     .live-dot{width:7px;height:7px;border-radius:50%;background:#ff4b3e;animation:pulse 1.4s ease-in-out infinite;flex-shrink:0;}
     @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
     .section-div{max-width:480px;width:100%;display:flex;align-items:center;gap:10px;margin:14px 0 8px;}
-    .section-div-label{font-size:.55rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.2);white-space:nowrap;}
-    .section-div-line{flex:1;height:1px;background:rgba(255,255,255,.06);}
+    .section-div-label{font-size:.55rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(235,241,255,0.74);white-space:nowrap;}
+    .section-div-line{flex:1;height:1px;background:rgba(4,14,58,0.74);}
 
     /* ── Totals panel ── */
-    .totals-panel{max-width:480px;width:100%;margin-top:16px;background:rgba(255,255,255,.025);border:1px solid rgba(248,113,113,.2);border-radius:4px;overflow:hidden;}
+    .totals-panel{max-width:480px;width:100%;margin-top:16px;background:rgba(4,14,58,0.60);border:1px solid rgba(248,113,113,.2);border-radius:4px;overflow:hidden;}
     .totals-header{background:rgba(248,113,113,.08);padding:9px 14px;border-bottom:1px solid rgba(248,113,113,.15);}
     .totals-header-title{font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#ff4b3e;}
     .totals-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;}
-    .totals-cell{padding:12px 14px;text-align:center;border-right:1px solid rgba(255,255,255,.05);}
+    .totals-cell{padding:12px 14px;text-align:center;border-right:1px solid rgba(169,189,255,0.24);}
     .totals-cell:last-child{border-right:none;}
     .totals-val{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1.8rem;line-height:1;}
-    .totals-lbl{font-size:.54rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:2px;}
+    .totals-lbl{font-size:.54rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(235,241,255,0.74);margin-top:2px;}
 
     /* ── Legend ── */
-    .legend{max-width:480px;width:100%;margin-top:10px;font-size:.6rem;color:rgba(255,255,255,.22);line-height:1.9;display:flex;flex-wrap:wrap;gap:6px 16px;}
+    .legend{max-width:480px;width:100%;margin-top:10px;font-size:.6rem;color:rgba(235,241,255,0.74);line-height:1.9;display:flex;flex-wrap:wrap;gap:6px 16px;}
     .legend-item{display:flex;align-items:center;gap:5px;}
     .legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
 
     /* ── Footer ── */
-    .page-footer{max-width:480px;width:100%;text-align:center;padding:18px 0 0;font-size:.6rem;color:rgba(255,255,255,.18);border-top:1px solid rgba(255,255,255,.06);margin-top:16px;line-height:1.8;}
+    .page-footer{max-width:480px;width:100%;text-align:center;padding:18px 0 0;font-size:.6rem;color:rgba(235,241,255,0.74);border-top:1px solid rgba(169,189,255,0.24);margin-top:16px;line-height:1.8;}
     .page-footer a{color:#a9bdff;text-decoration:none;}
   </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -186,7 +186,7 @@
   </div>
 
   <!-- SEO INTRO -->
-  <p style="max-width:480px;width:100%;font-size:.72rem;color:rgba(255,255,255,.38);line-height:1.6;margin-bottom:14px;text-align:center;">
+  <p style="max-width:480px;width:100%;font-size:.72rem;color:rgba(235,241,255,0.74);line-height:1.6;margin-bottom:14px;text-align:center;">
     Chelsea FC injury list — 2025–26 season. Every player absence tracked: days lost, games missed, injury type and expected return date. Updated May 2026. From the Club World Cup through the current Premier League campaign.
   </p>
 
@@ -291,15 +291,15 @@
 
 
 
-<div style="max-width:480px;margin:18px auto 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.05);">
-  <div style="font-size:.54rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:8px;">Related analysis</div>
-  <div style="font-size:.66rem;color:rgba(255,255,255,.34);line-height:1.7;">Availability is part of the BlueCo equation too. Long contracts, high wages and transfer fees look very different once recurring absences start wiping out minutes and resale confidence.</div>
+<div style="max-width:480px;margin:18px auto 0;padding-top:12px;border-top:1px solid rgba(169,189,255,0.24);">
+  <div style="font-size:.54rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(235,241,255,0.74);margin-bottom:8px;">Related analysis</div>
+  <div style="font-size:.66rem;color:rgba(235,241,255,0.74);line-height:1.7;">Availability is part of the BlueCo equation too. Long contracts, high wages and transfer fees look very different once recurring absences start wiping out minutes and resale confidence.</div>
   <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
-    <a href="/chelsea-blueco-analysis" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(255,255,255,.08);border-radius:999px;font-size:.6rem;color:rgba(255,255,255,.5);">BlueCo overview</a>
-    <a href="/blueco" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(255,255,255,.08);border-radius:999px;font-size:.6rem;color:rgba(255,255,255,.5);">BlueCo books</a>
-    <a href="/audit" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(255,255,255,.08);border-radius:999px;font-size:.6rem;color:rgba(255,255,255,.5);">Squad audit</a>
-    <a href="/wages" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(255,255,255,.08);border-radius:999px;font-size:.6rem;color:rgba(255,255,255,.5);">Wages</a>
-    <a href="/deals" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(255,255,255,.08);border-radius:999px;font-size:.6rem;color:rgba(255,255,255,.5);">Deals</a>
+    <a href="/chelsea-blueco-analysis" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(169,189,255,0.24);border-radius:999px;font-size:.6rem;color:rgba(235,241,255,0.85);">BlueCo overview</a>
+    <a href="/blueco" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(169,189,255,0.24);border-radius:999px;font-size:.6rem;color:rgba(235,241,255,0.85);">BlueCo books</a>
+    <a href="/audit" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(169,189,255,0.24);border-radius:999px;font-size:.6rem;color:rgba(235,241,255,0.85);">Squad audit</a>
+    <a href="/wages" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(169,189,255,0.24);border-radius:999px;font-size:.6rem;color:rgba(235,241,255,0.85);">Wages</a>
+    <a href="/deals" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(169,189,255,0.24);border-radius:999px;font-size:.6rem;color:rgba(235,241,255,0.85);">Deals</a>
   </div>
 </div>
 <script>
@@ -807,10 +807,10 @@ function render(filter){
       <div class="inj-fill" style="width:${fillPct}%;"></div>
       <div class="inj-sev">${sevLabel(inj.severity)}</div>
       <div class="inj-content">
-        <div class="inj-name">${inj.name} <span style="font-size:.6rem;font-weight:400;color:rgba(255,255,255,.25);">${posLabel(inj.pos)}</span></div>
+        <div class="inj-name">${inj.name} <span style="font-size:.6rem;font-weight:400;color:rgba(235,241,255,0.74);">${posLabel(inj.pos)}</span></div>
         <div class="inj-type">${inj.injury}</div>
         <div class="inj-meta">${tags.join("")} <span>${inj.start} → ${inj.returnDate}</span></div>
-        <div class="inj-meta" style="color:rgba(255,255,255,.22);font-size:.6rem;margin-top:3px;">${inj.detail}</div>
+        <div class="inj-meta" style="color:rgba(235,241,255,0.74);font-size:.6rem;margin-top:3px;">${inj.detail}</div>
       </div>
       <div class="inj-stats">
         <div class="inj-days">${displayDays}</div>
@@ -828,7 +828,7 @@ function render(filter){
         <div class="inj-fill" style="width:100%;background:#4fe39a;opacity:.04;"></div>
         <div class="inj-sev" style="color:#4fe39a;">FIT</div>
         <div class="inj-content">
-          <div class="inj-name">${p.name} <span style="font-size:.6rem;font-weight:400;color:rgba(255,255,255,.25);">${posLabel(p.pos)}</span></div>
+          <div class="inj-name">${p.name} <span style="font-size:.6rem;font-weight:400;color:rgba(235,241,255,0.74);">${posLabel(p.pos)}</span></div>
           <div class="inj-meta" style="color:rgba(74,222,128,.5);font-size:.63rem;margin-top:2px;">${p.note}</div>
         </div>
         <div class="inj-stats">

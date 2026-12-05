@@ -30,132 +30,132 @@
     .ticker{background:var(--blue);padding:8px 0;overflow:hidden;border-bottom:2px solid var(--gold);}
     .ticker-inner{display:flex;animation:ticker 30s linear infinite;white-space:nowrap;}
     .ticker span{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:.85rem;letter-spacing:.12em;padding:0 32px;color:var(--gold);}
-    .ticker span.sep{color:rgba(255,255,255,.22);}
+    .ticker span.sep{color:rgba(235,241,255,0.74);}
     .ticker span.bad{color:#ff7070;}
     @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
     /* ── Page layout ── */
     .page-wrap{display:flex;flex-direction:column;align-items:center;padding:28px 18px 40px;}
-    .back-link{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;align-self:flex-start;}
-    .back-link:hover{color:rgba(255,255,255,.6);}
+    .back-link{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(235,241,255,0.74);text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;align-self:flex-start;}
+    .back-link:hover{color:rgba(235,241,255,1.00);}
     .page-title{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(2rem,8vw,4rem);line-height:.92;letter-spacing:.03em;color:var(--white);margin-bottom:4px;text-align:center;max-width:480px;width:100%;}
     .page-title span{color:var(--blue);-webkit-text-stroke:1.5px var(--gold);}
-    .page-sub{font-size:.72rem;color:rgba(255,255,255,.35);letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px;text-align:center;max-width:480px;width:100%;}
+    .page-sub{font-size:.72rem;color:rgba(235,241,255,0.74);letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px;text-align:center;max-width:480px;width:100%;}
 
     /* ── Shortcut bar ── */
     .shortcut-bar{max-width:480px;width:100%;margin-bottom:16px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;}
-    .shortcut-tile{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:8px 4px;text-align:center;text-decoration:none;cursor:pointer;transition:all .2s;}
+    .shortcut-tile{background:rgba(4,14,58,0.66);border:1px solid rgba(169,189,255,0.24);border-radius:4px;padding:8px 4px;text-align:center;text-decoration:none;cursor:pointer;transition:all .2s;}
     .shortcut-tile:hover{background:rgba(169,189,255,.15);border-color:rgba(74,144,217,.3);}
-    .shortcut-label{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:.72rem;letter-spacing:.1em;color:rgba(255,255,255,.45);line-height:1.2;display:block;}
+    .shortcut-label{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:.72rem;letter-spacing:.1em;color:rgba(235,241,255,0.77);line-height:1.2;display:block;}
 
     /* ── Tile URL ── */
-    .tile-url{display:block;text-align:center;font-size:.58rem;color:rgba(255,255,255,.12);letter-spacing:.08em;margin-top:10px;}
+    .tile-url{display:block;text-align:center;font-size:.58rem;color:rgba(235,241,255,0.74);letter-spacing:.08em;margin-top:10px;}
 
     /* ── Share button ── */
-    .tile-share-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);cursor:pointer;font-size:.62rem;font-weight:600;letter-spacing:.04em;transition:all .18s;white-space:nowrap;}
+    .tile-share-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.15);background:rgba(4,14,58,0.74);color:rgba(235,241,255,0.85);cursor:pointer;font-size:.62rem;font-weight:600;letter-spacing:.04em;transition:all .18s;white-space:nowrap;}
     .tile-share-btn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.9);}
     .tile-share-btn.ok{color:#4fe39a;border-color:rgba(74,222,128,.3);background:rgba(74,222,128,.08);}
 
     /* ── Money / Cost of failure ── */
-    .money-section{max-width:480px;width:100%;margin-top:14px;background:rgba(255,255,255,.025);border:1px solid rgba(204,17,0,.3);border-radius:4px;overflow:hidden;}
+    .money-section{max-width:480px;width:100%;margin-top:14px;background:rgba(4,14,58,0.60);border:1px solid rgba(204,17,0,.3);border-radius:4px;overflow:hidden;}
     .money-header{background:rgba(204,17,0,.12);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(204,17,0,.2);gap:8px;flex-wrap:wrap;}
     .money-header-title{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#ff4b3e;}
-    .money-header-sub{font-size:.6rem;color:rgba(255,255,255,.3);letter-spacing:.05em;}
+    .money-header-sub{font-size:.6rem;color:rgba(235,241,255,0.74);letter-spacing:.05em;}
     .money-body{padding:14px 16px;}
-    .money-intro{font-size:.72rem;color:rgba(255,255,255,.4);line-height:1.5;margin-bottom:12px;}
+    .money-intro{font-size:.72rem;color:rgba(235,241,255,0.74);line-height:1.5;margin-bottom:12px;}
     .money-intro strong{color:rgba(255,255,255,.7);}
     .money-rows{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;}
-    .money-row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(255,255,255,.03);border-radius:3px;border-left:2px solid rgba(255,255,255,.08);}
+    .money-row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(4,14,58,0.62);border-radius:3px;border-left:2px solid rgba(169,189,255,0.24);}
     .money-row.lost{border-left-color:#ff4b3e;}
     .money-row.note{border-left-color:#ffc23d;}
-    .money-row-label{font-size:.72rem;color:rgba(255,255,255,.55);flex:1;line-height:1.3;}
-    .money-row-label small{display:block;font-size:.6rem;color:rgba(255,255,255,.28);margin-top:1px;}
+    .money-row-label{font-size:.72rem;color:rgba(235,241,255,0.94);flex:1;line-height:1.3;}
+    .money-row-label small{display:block;font-size:.6rem;color:rgba(235,241,255,0.74);margin-top:1px;}
     .money-row-val{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1rem;letter-spacing:.04em;color:#ff4b3e;flex-shrink:0;margin-left:12px;}
     .money-row.note .money-row-val{color:#ffc23d;}
-    .money-divider{height:1px;background:rgba(255,255,255,.06);margin:10px 0;}
+    .money-divider{height:1px;background:rgba(4,14,58,0.74);margin:10px 0;}
     .money-total{display:flex;justify-content:space-between;align-items:center;padding:10px;background:rgba(204,17,0,.1);border-radius:3px;border:1px solid rgba(204,17,0,.25);}
-    .money-total-label{font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.5);}
+    .money-total-label{font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(235,241,255,0.85);}
     .money-total-val{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1.6rem;color:#ef4444;letter-spacing:.03em;}
-    .money-footer{margin-top:10px;font-size:.65rem;color:rgba(255,255,255,.22);line-height:1.5;font-style:italic;}
-    .xpts-bar{margin-top:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:3px;padding:10px 12px;}
-    .xpts-label{font-size:.58rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:8px;display:flex;justify-content:space-between;}
-    .xpts-label span{color:rgba(255,255,255,.4);}
+    .money-footer{margin-top:10px;font-size:.65rem;color:rgba(235,241,255,0.74);line-height:1.5;font-style:italic;}
+    .xpts-bar{margin-top:12px;background:rgba(4,14,58,0.62);border:1px solid rgba(169,189,255,0.24);border-radius:3px;padding:10px 12px;}
+    .xpts-label{font-size:.58rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(235,241,255,0.74);margin-bottom:8px;display:flex;justify-content:space-between;}
+    .xpts-label span{color:rgba(235,241,255,0.74);}
     .xpts-teams{display:flex;flex-direction:column;gap:5px;}
     .xpts-row{display:flex;align-items:center;gap:8px;font-size:.72rem;}
-    .xpts-pos{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:.9rem;width:18px;text-align:right;color:rgba(255,255,255,.3);flex-shrink:0;}
-    .xpts-name{width:90px;color:rgba(255,255,255,.65);flex-shrink:0;}
+    .xpts-pos{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:.9rem;width:18px;text-align:right;color:rgba(235,241,255,0.74);flex-shrink:0;}
+    .xpts-name{width:90px;color:rgba(235,241,255,1.00);flex-shrink:0;}
     .xpts-name.chelsea{color:var(--gold);font-weight:700;}
-    .xpts-track{flex:1;height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;}
+    .xpts-track{flex:1;height:5px;background:rgba(4,14,58,0.78);border-radius:3px;overflow:hidden;}
     .xpts-fill{height:100%;border-radius:3px;background:rgba(255,255,255,.25);}
     .xpts-fill.chelsea-fill{background:var(--gold);}
-    .xpts-val{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:.85rem;color:rgba(255,255,255,.4);width:38px;text-align:right;flex-shrink:0;}
-    .xpts-pct{font-size:.62rem;color:rgba(255,255,255,.28);width:50px;text-align:right;flex-shrink:0;}
+    .xpts-val{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:.85rem;color:rgba(235,241,255,0.74);width:38px;text-align:right;flex-shrink:0;}
+    .xpts-pct{font-size:.62rem;color:rgba(235,241,255,0.74);width:50px;text-align:right;flex-shrink:0;}
     .xpts-pct.good{color:#4fe39a;}.xpts-pct.bad{color:#ff4b3e;}
 
     /* ── Debt mountain ── */
-    .debt-section{max-width:480px;width:100%;margin-top:14px;background:rgba(255,255,255,.025);border:1px solid rgba(255,194,61,.25);border-radius:4px;overflow:hidden;}
+    .debt-section{max-width:480px;width:100%;margin-top:14px;background:rgba(4,14,58,0.60);border:1px solid rgba(255,194,61,.25);border-radius:4px;overflow:hidden;}
     .debt-header{background:rgba(255,194,61,.08);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,194,61,.15);gap:8px;flex-wrap:wrap;}
     .debt-header-title{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
-    .debt-header-sub{font-size:.6rem;color:rgba(255,255,255,.28);}
+    .debt-header-sub{font-size:.6rem;color:rgba(235,241,255,0.74);}
     .debt-body{padding:14px 16px;}
-    .debt-intro{font-size:.72rem;color:rgba(255,255,255,.38);line-height:1.55;margin-bottom:12px;}
+    .debt-intro{font-size:.72rem;color:rgba(235,241,255,0.74);line-height:1.55;margin-bottom:12px;}
     .debt-intro strong{color:rgba(255,255,255,.7);}
     .debt-loans{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
-    .debt-loan{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:3px;padding:12px;position:relative;overflow:hidden;}
+    .debt-loan{background:rgba(4,14,58,0.62);border:1px solid rgba(169,189,255,0.24);border-radius:3px;padding:12px;position:relative;overflow:hidden;}
     .debt-loan::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;}
     .debt-loan.loan1::before{background:#ff4b3e;}
     .debt-loan.loan2::before{background:var(--gold);}
     .debt-loan-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
-    .debt-loan-name{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.38);}
+    .debt-loan-name{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(235,241,255,0.74);}
     .debt-loan-amount{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1.5rem;letter-spacing:.03em;line-height:1;}
     .debt-loan.loan1 .debt-loan-amount{color:#ff4b3e;}
     .debt-loan.loan2 .debt-loan-amount{color:var(--gold);}
     .debt-loan-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;}
-    .debt-stat-label{font-size:.54rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:2px;}
+    .debt-stat-label{font-size:.54rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(235,241,255,0.74);margin-bottom:2px;}
     .debt-stat-val{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:.9rem;letter-spacing:.04em;color:rgba(255,255,255,.7);}
-    .debt-loan-note{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);font-size:.68rem;color:rgba(255,255,255,.3);line-height:1.45;}
-    .debt-loan-note strong{color:rgba(255,255,255,.55);}
+    .debt-loan-note{margin-top:8px;padding-top:8px;border-top:1px solid rgba(169,189,255,0.24);font-size:.68rem;color:rgba(235,241,255,0.74);line-height:1.45;}
+    .debt-loan-note strong{color:rgba(235,241,255,0.94);}
     .debt-total{background:rgba(255,194,61,.08);border:1px solid rgba(255,194,61,.2);border-radius:3px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
     .debt-total-left{flex:1;}
-    .debt-total-label{font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.35);}
-    .debt-total-sub{font-size:.62rem;color:rgba(255,255,255,.22);margin-top:2px;}
+    .debt-total-label{font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(235,241,255,0.74);}
+    .debt-total-sub{font-size:.62rem;color:rgba(235,241,255,0.74);margin-top:2px;}
     .debt-total-val{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1.7rem;color:var(--gold);letter-spacing:.03em;}
-    .debt-ringfence{background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.15);border-radius:3px;padding:10px 12px;font-size:.7rem;color:rgba(255,255,255,.35);line-height:1.5;}
+    .debt-ringfence{background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.15);border-radius:3px;padding:10px 12px;font-size:.7rem;color:rgba(235,241,255,0.74);line-height:1.5;}
     .debt-ringfence strong{color:#4fe39a;}
-    .debt-footer{margin-top:10px;font-size:.63rem;color:rgba(255,255,255,.18);line-height:1.5;font-style:italic;}
+    .debt-footer{margin-top:10px;font-size:.63rem;color:rgba(235,241,255,0.74);line-height:1.5;font-style:italic;}
 
     /* ── Shopping spree ── */
-    .transfer-section{max-width:480px;width:100%;margin-top:14px;background:rgba(255,255,255,.025);border:1px solid rgba(169,189,255,.4);border-radius:4px;overflow:hidden;}
+    .transfer-section{max-width:480px;width:100%;margin-top:14px;background:rgba(4,14,58,0.60);border:1px solid rgba(169,189,255,.4);border-radius:4px;overflow:hidden;}
     .transfer-header{background:rgba(169,189,255,.15);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(169,189,255,.25);gap:8px;flex-wrap:wrap;}
     .transfer-header-title{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#60a5fa;}
-    .transfer-header-sub{font-size:.6rem;color:rgba(255,255,255,.28);}
+    .transfer-header-sub{font-size:.6rem;color:rgba(235,241,255,0.74);}
     .transfer-body{padding:14px 16px;}
-    .transfer-intro{font-size:.72rem;color:rgba(255,255,255,.38);line-height:1.55;margin-bottom:14px;}
+    .transfer-intro{font-size:.72rem;color:rgba(235,241,255,0.74);line-height:1.55;margin-bottom:14px;}
     .transfer-intro strong{color:rgba(255,255,255,.75);}
     .transfer-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
-    .transfer-col{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:3px;padding:12px;position:relative;overflow:hidden;}
+    .transfer-col{background:rgba(4,14,58,0.62);border:1px solid rgba(169,189,255,0.24);border-radius:3px;padding:12px;position:relative;overflow:hidden;}
     .transfer-col::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
     .transfer-col.bought::before{background:#ff4b3e;}
     .transfer-col.sold::before{background:#4fe39a;}
-    .transfer-col-label{font-size:.54rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:4px;}
+    .transfer-col-label{font-size:.54rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(235,241,255,0.74);margin-bottom:4px;}
     .transfer-col-players{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:2.6rem;line-height:1;margin-bottom:2px;}
     .transfer-col.bought .transfer-col-players{color:#ff4b3e;}
     .transfer-col.sold .transfer-col-players{color:#4fe39a;}
-    .transfer-col-amount{font-size:.65rem;color:rgba(255,255,255,.28);}
+    .transfer-col-amount{font-size:.65rem;color:rgba(235,241,255,0.74);}
     .transfer-net{display:flex;justify-content:space-between;align-items:center;background:rgba(169,189,255,.12);border:1px solid rgba(169,189,255,.25);border-radius:3px;padding:10px 12px;margin-bottom:12px;}
-    .transfer-net-label{font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.35);}
-    .transfer-net-sub{font-size:.62rem;color:rgba(255,255,255,.22);margin-top:2px;}
+    .transfer-net-label{font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(235,241,255,0.74);}
+    .transfer-net-sub{font-size:.62rem;color:rgba(235,241,255,0.74);margin-top:2px;}
     .transfer-net-val{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1.7rem;color:#60a5fa;letter-spacing:.03em;}
-    .transfer-quip{font-size:.72rem;color:rgba(255,255,255,.35);line-height:1.5;font-style:italic;}
-    .transfer-quip strong{color:rgba(255,255,255,.65);}
+    .transfer-quip{font-size:.72rem;color:rgba(235,241,255,0.74);line-height:1.5;font-style:italic;}
+    .transfer-quip strong{color:rgba(235,241,255,1.00);}
 
     /* ── SCR rules ── */
-    .scr-section{max-width:480px;width:100%;margin-top:14px;background:rgba(255,255,255,.025);border:1px solid rgba(251,146,60,.25);border-radius:4px;overflow:hidden;}
+    .scr-section{max-width:480px;width:100%;margin-top:14px;background:rgba(4,14,58,0.60);border:1px solid rgba(251,146,60,.25);border-radius:4px;overflow:hidden;}
     .scr-header{background:rgba(251,146,60,.08);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(251,146,60,.15);gap:8px;flex-wrap:wrap;}
     .scr-header-title{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fb923c;}
-    .scr-header-sub{font-size:.6rem;color:rgba(255,255,255,.28);}
+    .scr-header-sub{font-size:.6rem;color:rgba(235,241,255,0.74);}
     .scr-body{padding:14px 16px;}
-    .scr-intro{font-size:.72rem;color:rgba(255,255,255,.38);line-height:1.55;margin-bottom:12px;}
+    .scr-intro{font-size:.72rem;color:rgba(235,241,255,0.74);line-height:1.55;margin-bottom:12px;}
     .scr-intro strong{color:rgba(255,255,255,.7);}
     .scr-zones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px;}
     .scr-zone{padding:10px 8px;border-radius:3px;text-align:center;}
@@ -166,50 +166,50 @@
     .scr-zone.green .scr-zone-pct{color:#4fe39a;}
     .scr-zone.amber .scr-zone-pct{color:#ffc23d;}
     .scr-zone.red .scr-zone-pct{color:#ff4b3e;}
-    .scr-zone-label{font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);}
-    .scr-zone-desc{font-size:.6rem;color:rgba(255,255,255,.25);margin-top:3px;line-height:1.3;}
+    .scr-zone-label{font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(235,241,255,0.74);}
+    .scr-zone-desc{font-size:.6rem;color:rgba(235,241,255,0.74);margin-top:3px;line-height:1.3;}
     .scr-rows{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;}
-    .scr-row{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;background:rgba(255,255,255,.03);border-radius:3px;border-left:2px solid rgba(255,255,255,.08);}
+    .scr-row{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;background:rgba(4,14,58,0.62);border-radius:3px;border-left:2px solid rgba(169,189,255,0.24);}
     .scr-row.warn{border-left-color:#fb923c;}
     .scr-row.bad{border-left-color:#ff4b3e;}
     .scr-row.good{border-left-color:#4fe39a;}
     .scr-row-icon{font-size:1rem;flex-shrink:0;margin-top:1px;}
-    .scr-row-text{font-size:.72rem;color:rgba(255,255,255,.55);line-height:1.4;}
+    .scr-row-text{font-size:.72rem;color:rgba(235,241,255,0.94);line-height:1.4;}
     .scr-row-text strong{color:rgba(255,255,255,.8);}
-    .scr-footer{margin-top:10px;font-size:.63rem;color:rgba(255,255,255,.18);line-height:1.5;font-style:italic;}
+    .scr-footer{margin-top:10px;font-size:.63rem;color:rgba(235,241,255,0.74);line-height:1.5;font-style:italic;}
 
     /* ── Disclaimer ── */
-    .disclaimer{max-width:480px;width:100%;margin-top:10px;padding:12px 16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:4px;font-size:.63rem;color:rgba(255,255,255,.22);line-height:1.6;text-align:center;}
+    .disclaimer{max-width:480px;width:100%;margin-top:10px;padding:12px 16px;background:rgba(4,14,58,0.60);border:1px solid rgba(169,189,255,0.24);border-radius:4px;font-size:.63rem;color:rgba(235,241,255,0.74);line-height:1.6;text-align:center;}
 
     /* ── Stadium ── */
-    .stadium-tile{max-width:480px;width:100%;margin:14px 0 4px;background:rgba(255,255,255,.025);border:1px solid rgba(96,165,250,.25);border-radius:4px;overflow:hidden;}
+    .stadium-tile{max-width:480px;width:100%;margin:14px 0 4px;background:rgba(4,14,58,0.60);border:1px solid rgba(96,165,250,.25);border-radius:4px;overflow:hidden;}
     .stadium-header{background:rgba(96,165,250,.08);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(96,165,250,.15);gap:8px;flex-wrap:wrap;}
     .stadium-header-title{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#60a5fa;}
-    .stadium-header-sub{font-size:.6rem;color:rgba(255,255,255,.28);}
+    .stadium-header-sub{font-size:.6rem;color:rgba(235,241,255,0.74);}
     .stadium-body{padding:14px 16px;}
     .stadium-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;}
-    .stadium-stat{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:3px;padding:10px 12px;}
-    .stadium-stat-label{font-size:.54rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:3px;}
+    .stadium-stat{background:rgba(4,14,58,0.62);border:1px solid rgba(169,189,255,0.24);border-radius:3px;padding:10px 12px;}
+    .stadium-stat-label{font-size:.54rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(235,241,255,0.74);margin-bottom:3px;}
     .stadium-stat-val{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1.3rem;letter-spacing:.03em;line-height:1;}
     .stadium-timeline{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;}
-    .stadium-event{display:flex;align-items:flex-start;gap:10px;padding:7px 10px;background:rgba(255,255,255,.03);border-radius:3px;border-left:2px solid rgba(255,255,255,.08);font-size:.68rem;}
+    .stadium-event{display:flex;align-items:flex-start;gap:10px;padding:7px 10px;background:rgba(4,14,58,0.62);border-radius:3px;border-left:2px solid rgba(169,189,255,0.24);font-size:.68rem;}
     .stadium-event.bad{border-left-color:#ff4b3e;}
     .stadium-event.warn{border-left-color:#ffc23d;}
     .stadium-event.ok{border-left-color:#4fe39a;}
     .stadium-event.blue{border-left-color:#60a5fa;}
-    .stadium-year{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:.9rem;color:rgba(255,255,255,.3);width:36px;flex-shrink:0;}
-    .stadium-event-text{color:rgba(255,255,255,.5);line-height:1.35;}
+    .stadium-year{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:.9rem;color:rgba(235,241,255,0.74);width:36px;flex-shrink:0;}
+    .stadium-event-text{color:rgba(235,241,255,0.85);line-height:1.35;}
     .stadium-event-text strong{color:rgba(255,255,255,.78);}
     .stadium-compare{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;}
-    .stadium-compare-club{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:3px;padding:8px 10px;text-align:center;}
-    .stadium-compare-name{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:3px;}
+    .stadium-compare-club{background:rgba(4,14,58,0.62);border:1px solid rgba(169,189,255,0.24);border-radius:3px;padding:8px 10px;text-align:center;}
+    .stadium-compare-name{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(235,241,255,0.74);margin-bottom:3px;}
     .stadium-compare-cap{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:.03em;}
-    .stadium-compare-note{font-size:.58rem;color:rgba(255,255,255,.22);margin-top:2px;}
-    .stadium-quip{font-size:.7rem;color:rgba(255,255,255,.32);line-height:1.55;font-style:italic;text-align:center;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);}
-    .stadium-footer{margin-top:10px;font-size:.63rem;color:rgba(255,255,255,.18);line-height:1.5;font-style:italic;}
+    .stadium-compare-note{font-size:.58rem;color:rgba(235,241,255,0.74);margin-top:2px;}
+    .stadium-quip{font-size:.7rem;color:rgba(235,241,255,0.74);line-height:1.55;font-style:italic;text-align:center;padding-top:10px;border-top:1px solid rgba(169,189,255,0.24);}
+    .stadium-footer{margin-top:10px;font-size:.63rem;color:rgba(235,241,255,0.74);line-height:1.5;font-style:italic;}
 
     /* ── Footer ── */
-    .page-footer{text-align:center;padding:20px;font-size:.62rem;color:rgba(255,255,255,.2);border-top:1px solid rgba(255,255,255,.06);max-width:480px;width:100%;}
+    .page-footer{text-align:center;padding:20px;font-size:.62rem;color:rgba(235,241,255,0.74);border-top:1px solid rgba(169,189,255,0.24);max-width:480px;width:100%;}
     .page-footer a{color:#a9bdff;text-decoration:none;}
   </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -250,7 +250,7 @@
   <!-- SHORTCUT BAR -->
   <!-- SHORTCUT BAR — two rows -->
   <div style="max-width:480px;width:100%;margin-bottom:16px;">
-    <div style="font-size:.52rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);margin-bottom:4px;">Ownership &amp; Legal</div>
+    <div style="font-size:.52rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(235,241,255,0.74);margin-bottom:4px;">Ownership &amp; Legal</div>
     <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:8px;">
       <a href="#structure" class="shortcut-tile"><span class="shortcut-label">Structure</span></a>
       <a href="#timeline" class="shortcut-tile"><span class="shortcut-label">Timeline</span></a>
@@ -258,7 +258,7 @@
       <a href="#exit-exceptions" class="shortcut-tile"><span class="shortcut-label">Loopholes</span></a>
       <a href="#post-2032" class="shortcut-tile"><span class="shortcut-label">Post 2032</span></a>
     </div>
-    <div style="font-size:.52rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);margin-bottom:4px;">Finance &amp; Football</div>
+    <div style="font-size:.52rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(235,241,255,0.74);margin-bottom:4px;">Finance &amp; Football</div>
     <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;">
       <a href="#promises" class="shortcut-tile"><span class="shortcut-label">Promises</span></a>
       <a href="#debt-mountain" class="shortcut-tile"><span class="shortcut-label">Debt</span></a>
@@ -270,11 +270,11 @@
   </div>
 
   <!-- CORPORATE STRUCTURE — first tile -->
-  <div style="max-width:480px;width:100%;margin-top:14px;background:rgba(255,255,255,.025);border:1px solid rgba(167,139,250,.25);border-radius:4px;overflow:hidden;" id="structure">
+  <div style="max-width:480px;width:100%;margin-top:14px;background:rgba(4,14,58,0.60);border:1px solid rgba(167,139,250,.25);border-radius:4px;overflow:hidden;" id="structure">
     <div style="background:rgba(167,139,250,.08);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(167,139,250,.15);gap:8px;flex-wrap:wrap;">
       <div style="font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#a78bfa;">🏗️ Corporate Structure</div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <div style="font-size:.6rem;color:rgba(255,255,255,.28);">BlueCo empire · 2022–present</div>
+        <div style="font-size:.6rem;color:rgba(235,241,255,0.74);">BlueCo empire · 2022–present</div>
         <button onclick="openMap()" style="font-family:'Archivo',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:3px;border:1px solid rgba(167,139,250,.4);background:rgba(167,139,250,.12);color:#a78bfa;cursor:pointer;transition:all .18s;">🗺 MAP</button>
       </div>
     </div>
@@ -286,16 +286,16 @@
           <div style="font-size:.68rem;color:rgba(74,222,128,.7);line-height:1.5;">Chelsea FC Holdings is <strong style="color:#4fe39a;">legally protected</strong> from the debt above it. The Ares PIK (£410M) sits at 22 HoldCo level. The RCF (£755M) sits at BlueCo 22 level. Neither is at the football club. Unlike Man United, where the Glazers loaded debt directly onto the club, Chelsea FC cannot be made liable for its owners' borrowing.</div>
         </div>
       </div>
-      <div style="font-size:.7rem;color:rgba(255,255,255,.35);line-height:1.55;margin-bottom:14px;">The pressure still flows down — miss the UCL and BlueCo's refinancing gets harder. But the legal liability does not. Tap each layer to expand.</div>
+      <div style="font-size:.7rem;color:rgba(235,241,255,0.74);line-height:1.55;margin-bottom:14px;">The pressure still flows down — miss the UCL and BlueCo's refinancing gets harder. But the legal liability does not. Tap each layer to expand.</div>
 
       <style>
-        .cs-node{border-radius:3px;margin-bottom:4px;border:1px solid rgba(255,255,255,.08);overflow:hidden;cursor:pointer;}
+        .cs-node{border-radius:3px;margin-bottom:4px;border:1px solid rgba(169,189,255,0.24);overflow:hidden;cursor:pointer;}
         .cs-node-header{display:flex;align-items:center;gap:8px;padding:9px 11px;transition:background .14s;}
-        .cs-node:hover .cs-node-header{background:rgba(255,255,255,.04);}
-        .cs-node.open .cs-node-header{background:rgba(255,255,255,.05);}
-        .cs-node-arrow{font-size:.55rem;color:rgba(255,255,255,.2);margin-left:auto;transition:transform .2s;flex-shrink:0;}
+        .cs-node:hover .cs-node-header{background:rgba(4,14,58,0.66);}
+        .cs-node.open .cs-node-header{background:rgba(4,14,58,0.70);}
+        .cs-node-arrow{font-size:.55rem;color:rgba(235,241,255,0.74);margin-left:auto;transition:transform .2s;flex-shrink:0;}
         .cs-node.open .cs-node-arrow{transform:rotate(180deg);}
-        .cs-node-detail{display:none;padding:8px 11px 10px;border-top:1px solid rgba(255,255,255,.05);font-size:.68rem;color:rgba(255,255,255,.38);line-height:1.55;}
+        .cs-node-detail{display:none;padding:8px 11px 10px;border-top:1px solid rgba(169,189,255,0.24);font-size:.68rem;color:rgba(235,241,255,0.74);line-height:1.55;}
         .cs-node.open .cs-node-detail{display:block;}
         .cs-node-detail strong{color:rgba(255,255,255,.7);}
         .cs-stat{display:inline-block;font-family:'Archivo',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:.63rem;padding:2px 7px;border-radius:2px;margin:2px 3px 2px 0;border:1px solid;}
@@ -311,10 +311,10 @@
         .mn{border-radius:4px;margin-bottom:3px;padding:8px 11px;border:1px solid;}
         .mn-title{font-size:.76rem;font-weight:700;line-height:1.2;}
         .mn-sub{font-size:.6rem;margin-top:2px;opacity:.6;}
-        .mn-children{margin-left:16px;margin-top:3px;border-left:1px solid rgba(255,255,255,.08);padding-left:10px;}
-        .mn-connector{font-size:.58rem;color:rgba(255,255,255,.15);margin:1px 0 3px 0;}
+        .mn-children{margin-left:16px;margin-top:3px;border-left:1px solid rgba(169,189,255,0.24);padding-left:10px;}
+        .mn-connector{font-size:.58rem;color:rgba(235,241,255,0.74);margin:1px 0 3px 0;}
 
-        .mn-gray{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.03);}
+        .mn-gray{border-color:rgba(169,189,255,0.24);background:rgba(4,14,58,0.62);}
         .mn-gray .mn-title{color:rgba(255,255,255,.75);}
         .mn-red{border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.06);}
         .mn-red .mn-title{color:#ff4b3e;}
@@ -332,35 +332,35 @@
         .mn-debt-row{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;}
         .psr-box{margin-top:10px;padding:9px 11px;border-radius:3px;border:1px solid rgba(248,113,113,.2);background:rgba(248,113,113,.05);}
         .psr-box-title{font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ff4b3e;margin-bottom:5px;}
-        .psr-box-body{font-size:.66rem;color:rgba(255,255,255,.38);line-height:1.55;}
-        .psr-box-body strong{color:rgba(255,255,255,.65);}
-        .map-source{font-size:.58rem;color:rgba(255,255,255,.16);font-style:italic;margin-top:16px;line-height:1.7;}
+        .psr-box-body{font-size:.66rem;color:rgba(235,241,255,0.74);line-height:1.55;}
+        .psr-box-body strong{color:rgba(235,241,255,1.00);}
+        .map-source{font-size:.58rem;color:rgba(235,241,255,0.74);font-style:italic;margin-top:16px;line-height:1.7;}
       </style>
 
       <!-- INVESTORS ROW -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px;">
-        <div class="cs-node" onclick="this.classList.toggle('open')" style="border-color:rgba(255,255,255,.1);">
+        <div class="cs-node" onclick="this.classList.toggle('open')" style="border-color:rgba(169,189,255,0.24);">
           <div class="cs-node-header">
-            <div><div style="font-size:.72rem;font-weight:600;color:rgba(255,255,255,.8);">Clearlake Capital</div><div style="font-size:.6rem;color:rgba(255,255,255,.3);margin-top:1px;">61.85% · Class A shares</div></div>
+            <div><div style="font-size:.72rem;font-weight:600;color:rgba(255,255,255,.8);">Clearlake Capital</div><div style="font-size:.6rem;color:rgba(235,241,255,0.74);margin-top:1px;">61.85% · Class A shares</div></div>
             <span class="cs-node-arrow">▼</span>
           </div>
           <div class="cs-node-detail">Co-founders <strong>Behdad Eghbali</strong> and <strong>José Feliciano</strong>. Vehicle: Blues Investment Midco L.P. Holds <strong>Class A shares</strong> — downside protected. If BlueCo collapses and assets are sold, Class A is repaid first. Class B absorbs losses first. AUM ~$100B. HQ: Santa Monica, CA.</div>
         </div>
-        <div class="cs-node" onclick="this.classList.toggle('open')" style="border-color:rgba(255,255,255,.1);">
+        <div class="cs-node" onclick="this.classList.toggle('open')" style="border-color:rgba(169,189,255,0.24);">
           <div class="cs-node-header">
-            <div><div style="font-size:.72rem;font-weight:600;color:rgba(255,255,255,.8);">Boehly / Walter / Wyss</div><div style="font-size:.6rem;color:rgba(255,255,255,.3);margin-top:1px;">38.15% · Class B shares</div></div>
+            <div><div style="font-size:.72rem;font-weight:600;color:rgba(255,255,255,.8);">Boehly / Walter / Wyss</div><div style="font-size:.6rem;color:rgba(235,241,255,0.74);margin-top:1px;">38.15% · Class B shares</div></div>
             <span class="cs-node-arrow">▼</span>
           </div>
           <div class="cs-node-detail">Vehicle: BlueCo 22 Holdings L.P. <strong>Todd Boehly</strong> (Eldridge, ~13%) — chairman, public face, holds veto. <strong>Mark Walter</strong> (Guggenheim, ~13%) — co-owns LA Dodgers. <strong>Hansjörg Wyss</strong> (~13%). Class B shares — absorb losses first if capital returned at a loss.</div>
         </div>
       </div>
-      <div style="font-size:.58rem;color:rgba(255,255,255,.2);text-align:center;margin:3px 0;font-style:italic;">Class A (Clearlake) protected on downside · Class B (Boehly group) absorbs losses first</div>
-      <div style="text-align:center;font-size:.58rem;color:rgba(255,255,255,.14);margin:2px 0;">↓ own 100% of</div>
+      <div style="font-size:.58rem;color:rgba(235,241,255,0.74);text-align:center;margin:3px 0;font-style:italic;">Class A (Clearlake) protected on downside · Class B (Boehly group) absorbs losses first</div>
+      <div style="text-align:center;font-size:.58rem;color:rgba(235,241,255,0.74);margin:2px 0;">↓ own 100% of</div>
 
       <!-- 22 HOLDCO -->
       <div class="cs-node" onclick="this.classList.toggle('open')" style="border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.04);">
         <div class="cs-node-header">
-          <div style="flex:1;"><div style="font-size:.76rem;font-weight:700;color:#ff4b3e;">22 HoldCo Limited</div><div style="font-size:.6rem;color:rgba(255,255,255,.3);margin-top:1px;">Top of the pyramid · Ares PIK loan here</div></div>
+          <div style="flex:1;"><div style="font-size:.76rem;font-weight:700;color:#ff4b3e;">22 HoldCo Limited</div><div style="font-size:.6rem;color:rgba(235,241,255,0.74);margin-top:1px;">Top of the pyramid · Ares PIK loan here</div></div>
           <span class="cs-badge" style="color:#ffc23d;border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.06);">£410M PIK</span>
           <span class="cs-node-arrow">▼</span>
         </div>
@@ -369,12 +369,12 @@
           Interest 2023/24: <strong>£94M+</strong>. Group loss 2023/24: <strong>£402M</strong>.
         </div>
       </div>
-      <div style="text-align:center;font-size:.58rem;color:rgba(255,255,255,.14);margin:2px 0;">↓ owns 100% of</div>
+      <div style="text-align:center;font-size:.58rem;color:rgba(235,241,255,0.74);margin:2px 0;">↓ owns 100% of</div>
 
       <!-- BLUECO 22 -->
       <div class="cs-node" onclick="this.classList.toggle('open')" style="border-color:rgba(96,165,250,.25);background:rgba(96,165,250,.03);">
         <div class="cs-node-header">
-          <div style="flex:1;"><div style="font-size:.76rem;font-weight:700;color:#60a5fa;">BlueCo 22 Limited</div><div style="font-size:.6rem;color:rgba(255,255,255,.3);margin-top:1px;">Operational vehicle · RCF loan here</div></div>
+          <div style="flex:1;"><div style="font-size:.76rem;font-weight:700;color:#60a5fa;">BlueCo 22 Limited</div><div style="font-size:.6rem;color:rgba(235,241,255,0.74);margin-top:1px;">Operational vehicle · RCF loan here</div></div>
           <span class="cs-badge" style="color:#ff4b3e;border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.06);">£755M RCF</span>
           <span class="cs-node-arrow">▼</span>
         </div>
@@ -383,14 +383,14 @@
           Splits into 6 subsidiaries: MidCo (football), Properties (hotels), Walsingham, Residential, Stamford Bridge Projects, Data.
         </div>
       </div>
-      <div style="text-align:center;font-size:.58rem;color:rgba(255,255,255,.14);margin:2px 0;">↓ splits into 6 subsidiaries</div>
+      <div style="text-align:center;font-size:.58rem;color:rgba(235,241,255,0.74);margin:2px 0;">↓ splits into 6 subsidiaries</div>
 
       <!-- SIX ARMS — show the most important 4, rest in expandable -->
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:4px;">
         <div class="cs-node" onclick="this.classList.toggle('open')" style="border-color:rgba(96,165,250,.2);">
           <div class="cs-node-header" style="flex-direction:column;align-items:flex-start;gap:3px;">
             <div style="font-size:.66rem;font-weight:700;color:#60a5fa;">MidCo</div>
-            <div style="font-size:.58rem;color:rgba(255,255,255,.3);">Football</div>
+            <div style="font-size:.58rem;color:rgba(235,241,255,0.74);">Football</div>
             <span class="cs-node-arrow" style="align-self:flex-end;margin-top:-8px;">▼</span>
           </div>
           <div class="cs-node-detail">Controls all football assets — Chelsea men, Chelsea Women, RC Strasbourg. Separate from property for regulatory clarity.</div>
@@ -398,7 +398,7 @@
         <div class="cs-node" onclick="this.classList.toggle('open')" style="border-color:rgba(251,191,36,.2);">
           <div class="cs-node-header" style="flex-direction:column;align-items:flex-start;gap:3px;">
             <div style="font-size:.66rem;font-weight:700;color:#ffc23d;">Properties</div>
-            <div style="font-size:.58rem;color:rgba(255,255,255,.3);">Hotels</div>
+            <div style="font-size:.58rem;color:rgba(235,241,255,0.74);">Hotels</div>
             <span class="cs-node-arrow" style="align-self:flex-end;margin-top:-8px;">▼</span>
           </div>
           <div class="cs-node-detail">Bought M&amp;C hotels from Chelsea FC Holdings for <strong>£76.5M</strong>. PSR trick #1. Also owns <strong>Under the Bridge Ltd</strong> (events venue). Rebranding as Lyf (Ascott). 232 bedrooms.</div>
@@ -406,20 +406,20 @@
         <div class="cs-node" onclick="this.classList.toggle('open')" style="border-color:rgba(251,191,36,.2);">
           <div class="cs-node-header" style="flex-direction:column;align-items:flex-start;gap:3px;">
             <div style="font-size:.66rem;font-weight:700;color:#ffc23d;">Other arms</div>
-            <div style="font-size:.58rem;color:rgba(255,255,255,.3);">4 more entities</div>
+            <div style="font-size:.58rem;color:rgba(235,241,255,0.74);">4 more entities</div>
             <span class="cs-node-arrow" style="align-self:flex-end;margin-top:-8px;">▼</span>
           </div>
           <div class="cs-node-detail"><strong>Walsingham Property Holdings</strong> — leasing. <strong>BlueCo 22 Residential Ltd</strong> — residential property. <strong>Stamford Bridge Projects Ltd</strong> — stadium development (owns Chelsea Leisure Services). <strong>BlueCo Data Ltd</strong> — data/tech entity, purpose unclear.</div>
         </div>
       </div>
-      <div style="text-align:center;font-size:.58rem;color:rgba(255,255,255,.14);margin:2px 0;">MidCo ↓ splits into</div>
+      <div style="text-align:center;font-size:.58rem;color:rgba(235,241,255,0.74);margin:2px 0;">MidCo ↓ splits into</div>
 
       <!-- FOOTBALL ENTITIES -->
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:12px;">
         <div class="cs-node" onclick="this.classList.toggle('open')" style="border-color:rgba(96,165,250,.25);background:rgba(96,165,250,.04);">
           <div class="cs-node-header" style="flex-direction:column;align-items:flex-start;gap:3px;">
             <div style="font-size:.62rem;font-weight:700;color:#60a5fa;">Chelsea FC Holdings</div>
-            <div style="font-size:.56rem;color:rgba(255,255,255,.3);">Men's team</div>
+            <div style="font-size:.56rem;color:rgba(235,241,255,0.74);">Men's team</div>
             <span class="cs-node-arrow" style="align-self:flex-end;margin-top:-8px;">▼</span>
           </div>
           <div class="cs-node-detail">Revenue £468.5M (2023/24). Subsidiaries include Chelsea FC Ltd, Chelsea TV Ltd, Stamford Bridge Securities, Chelsea Car Parks, The Hotel at Stamford Bridge, Chelsea FC Pte (Singapore entity). <strong>Ring-fenced from HoldCo debt.</strong></div>
@@ -427,7 +427,7 @@
         <div class="cs-node" onclick="this.classList.toggle('open')" style="border-color:rgba(74,222,128,.2);background:rgba(74,222,128,.03);">
           <div class="cs-node-header" style="flex-direction:column;align-items:flex-start;gap:3px;">
             <div style="font-size:.62rem;font-weight:700;color:#4fe39a;">BlueCo Women</div>
-            <div style="font-size:.56rem;color:rgba(255,255,255,.3);">Women's team</div>
+            <div style="font-size:.56rem;color:rgba(235,241,255,0.74);">Women's team</div>
             <span class="cs-node-arrow" style="align-self:flex-end;margin-top:-8px;">▼</span>
           </div>
           <div class="cs-node-detail">"Sold" internally for <strong>£200M</strong> — PSR trick #2. Valuation under PL review. <strong>Domiciled in the Cayman Islands</strong> — not the UK. ~92% BlueCo, ~8% held by Seven Seven Six Capital (non-BlueCo investor). 5 consecutive WSL titles.</div>
@@ -435,7 +435,7 @@
         <div class="cs-node" onclick="this.classList.toggle('open')" style="border-color:rgba(251,146,60,.2);background:rgba(251,146,60,.03);">
           <div class="cs-node-header" style="flex-direction:column;align-items:flex-start;gap:3px;">
             <div style="font-size:.62rem;font-weight:700;color:#fb923c;">BlueCo Alsace</div>
-            <div style="font-size:.56rem;color:rgba(255,255,255,.3);">Strasbourg</div>
+            <div style="font-size:.56rem;color:rgba(235,241,255,0.74);">Strasbourg</div>
             <span class="cs-node-arrow" style="align-self:flex-end;margin-top:-8px;">▼</span>
           </div>
           <div class="cs-node-detail">99.97% of RC Strasbourg. €75M · June 2023. Separate entity for UEFA compliance. ~0.03% held by Seven Seven Six Capital. Fan protests — ultras boycotted matches over BlueCo interference in transfers.</div>
@@ -444,7 +444,7 @@
 
       <div style="background:rgba(248,113,113,.05);border:1px solid rgba(248,113,113,.15);border-radius:3px;padding:10px 12px;margin-bottom:10px;">
         <div style="font-size:.56rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ff4b3e;margin-bottom:5px;">⚠️ The PSR tricks</div>
-        <div style="font-size:.67rem;color:rgba(255,255,255,.38);line-height:1.55;">Both sales were <strong style="color:rgba(255,255,255,.62);">intra-group</strong> — BlueCo buying from itself. Without them, Chelsea's 3-year PSR losses = <strong style="color:#ff4b3e;">£358M</strong> — a breach. One set of books shows compliance. The other shows reality.</div>
+        <div style="font-size:.67rem;color:rgba(235,241,255,0.74);line-height:1.55;">Both sales were <strong style="color:rgba(235,241,255,1.00);">intra-group</strong> — BlueCo buying from itself. Without them, Chelsea's 3-year PSR losses = <strong style="color:#ff4b3e;">£358M</strong> — a breach. One set of books shows compliance. The other shows reality.</div>
         <div style="display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;">
           <span class="cs-stat" style="color:#ffc23d;border-color:rgba(251,191,36,.3);">Hotels: +£76.5M PSR</span>
           <span class="cs-stat" style="color:#ffc23d;border-color:rgba(251,191,36,.3);">Women's: +£200M PSR</span>
@@ -452,7 +452,7 @@
         </div>
       </div>
 
-      <div style="font-size:.6rem;color:rgba(255,255,255,.18);font-style:italic;">Sources: Companies House · The Athletic · Swiss Ramble · Matchday Finance 2024.</div>
+      <div style="font-size:.6rem;color:rgba(235,241,255,0.74);font-style:italic;">Sources: Companies House · The Athletic · Swiss Ramble · Matchday Finance 2024.</div>
       <span class="tile-url">hasxabialonsobeensackedyet.com/blueco</span>
     </div>
   </div>
@@ -463,7 +463,7 @@
       <button class="map-close" onclick="closeMap()">✕ CLOSE</button>
       <div style="padding-top:8px;">
         <div style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1.6rem;letter-spacing:.04em;color:#a78bfa;margin-bottom:3px;">BLUECO EMPIRE MAP</div>
-        <div style="font-size:.62rem;color:rgba(255,255,255,.28);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;">Full corporate structure · 2022–present</div>
+        <div style="font-size:.62rem;color:rgba(235,241,255,0.74);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;">Full corporate structure · 2022–present</div>
 
         <!-- Ring fence callout -->
         <div style="background:rgba(74,222,128,.07);border:1px solid rgba(74,222,128,.22);border-radius:3px;padding:9px 12px;margin-bottom:14px;display:flex;align-items:flex-start;gap:8px;">
@@ -482,7 +482,7 @@
             <div class="mn-sub">38.15% · BlueCo 22 Holdings L.P. · Class B shares · absorb losses first · Boehly holds chairman veto</div>
           </div>
         </div>
-        <div style="font-size:.58rem;color:rgba(255,255,255,.18);text-align:center;margin:2px 0 6px;font-style:italic;">Class A (Clearlake) protected on exit · Class B (Boehly group) absorbs losses first</div>
+        <div style="font-size:.58rem;color:rgba(235,241,255,0.74);text-align:center;margin:2px 0 6px;font-style:italic;">Class A (Clearlake) protected on exit · Class B (Boehly group) absorbs losses first</div>
         <div class="mn-connector">↓ jointly own 100%</div>
 
         <!-- 22 HOLDCO -->
@@ -580,8 +580,8 @@
         </div>
 
         <!-- Seven Seven Six note -->
-        <div style="margin-top:2px;margin-bottom:8px;padding:8px 11px;border-radius:3px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);font-size:.66rem;color:rgba(255,255,255,.35);line-height:1.55;">
-          <strong style="color:rgba(255,255,255,.55);">Seven Seven Six Capital</strong> — non-BlueCo minority investor. Holds ~8% of BlueCo Women Holdings and ~0.03% of BlueCo Alsace (Strasbourg). Not part of the core BlueCo consortium.
+        <div style="margin-top:2px;margin-bottom:8px;padding:8px 11px;border-radius:3px;border:1px solid rgba(169,189,255,0.24);background:rgba(4,14,58,0.58);font-size:.66rem;color:rgba(235,241,255,0.74);line-height:1.55;">
+          <strong style="color:rgba(235,241,255,0.94);">Seven Seven Six Capital</strong> — non-BlueCo minority investor. Holds ~8% of BlueCo Women Holdings and ~0.03% of BlueCo Alsace (Strasbourg). Not part of the core BlueCo consortium.
         </div>
 
         <!-- PSR box -->
@@ -597,13 +597,13 @@
         </div>
 
         <!-- UEFA note -->
-        <div style="margin-top:8px;padding:9px 11px;border-radius:3px;border:1px solid rgba(96,165,250,.18);background:rgba(96,165,250,.04);font-size:.67rem;color:rgba(255,255,255,.38);line-height:1.55;">
+        <div style="margin-top:8px;padding:9px 11px;border-radius:3px;border:1px solid rgba(96,165,250,.18);background:rgba(96,165,250,.04);font-size:.67rem;color:rgba(235,241,255,0.74);line-height:1.55;">
           <strong style="color:#60a5fa;">UEFA compliance:</strong> Chelsea (Chelsea FC Holdings) and Strasbourg (BlueCo Alsace) are kept in separate legal entities per UEFA Article 5 — prevents conflict if both qualify for the same competition.
         </div>
 
-        <div class="map-source">Structure source: <strong style="color:rgba(255,255,255,.35);">@gregorypcordell</strong> (Substack) — derived from Companies House filings, TISE disclosures &amp; PSR accounts. Additional sources: The Athletic · Swiss Ramble · Matchday Finance · Companies House 2024.</div>
-        <div style="margin-top:10px;padding:8px 11px;border-radius:3px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);font-size:.6rem;color:rgba(255,255,255,.2);line-height:1.65;">
-          <strong style="color:rgba(255,255,255,.3);">Disclaimer:</strong> This map is for informational purposes only. It is based on publicly available filings and third-party analysis and may be incomplete or out of date. It does not constitute financial, legal or investment advice. We are not affiliated with Chelsea FC, BlueCo, Clearlake Capital or any entity described herein. Nothing here should be relied upon for any commercial or legal purpose.
+        <div class="map-source">Structure source: <strong style="color:rgba(235,241,255,0.74);">@gregorypcordell</strong> (Substack) — derived from Companies House filings, TISE disclosures &amp; PSR accounts. Additional sources: The Athletic · Swiss Ramble · Matchday Finance · Companies House 2024.</div>
+        <div style="margin-top:10px;padding:8px 11px;border-radius:3px;border:1px solid rgba(169,189,255,0.24);background:rgba(4,14,58,0.58);font-size:.6rem;color:rgba(235,241,255,0.74);line-height:1.65;">
+          <strong style="color:rgba(235,241,255,0.74);">Disclaimer:</strong> This map is for informational purposes only. It is based on publicly available filings and third-party analysis and may be incomplete or out of date. It does not constitute financial, legal or investment advice. We are not affiliated with Chelsea FC, BlueCo, Clearlake Capital or any entity described herein. Nothing here should be relied upon for any commercial or legal purpose.
         </div>
       </div>
     </div>
@@ -616,12 +616,12 @@
   </script>
 
   <!-- TIMELINE TILE -->
-  <div style="max-width:480px;width:100%;margin:14px 0 4px;background:rgba(255,255,255,.025);border:1px solid rgba(96,165,250,.25);border-radius:4px;overflow:hidden;" id="timeline">
+  <div style="max-width:480px;width:100%;margin:14px 0 4px;background:rgba(4,14,58,0.60);border:1px solid rgba(96,165,250,.25);border-radius:4px;overflow:hidden;" id="timeline">
 
     <div style="background:rgba(96,165,250,.07);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(96,165,250,.15);gap:8px;flex-wrap:wrap;">
       <div style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1.05rem;letter-spacing:.08em;color:#60a5fa;">📅 BlueCo: 2022 → 2032</div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <div style="font-size:.6rem;color:rgba(255,255,255,.28);">Key dates · lock-up to exit</div>
+        <div style="font-size:.6rem;color:rgba(235,241,255,0.74);">Key dates · lock-up to exit</div>
         <button class="tile-share-btn" onclick="tileShare(this)" aria-label="Share">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
           <span class="tile-share-label">Share</span>
@@ -630,7 +630,7 @@
     </div>
 
     <div style="padding:14px 16px;">
-      <div style="font-size:.7rem;color:rgba(255,255,255,.32);line-height:1.55;margin-bottom:16px;">Every significant date from the takeover to the first possible clean exit — sourced from the Articles of Association, Companies House filings, and public records.</div>
+      <div style="font-size:.7rem;color:rgba(235,241,255,0.74);line-height:1.55;margin-bottom:16px;">Every significant date from the takeover to the first possible clean exit — sourced from the Articles of Association, Companies House filings, and public records.</div>
 
       <style>
         .tl-item{display:flex;gap:12px;margin-bottom:0;}
@@ -640,8 +640,8 @@
         .tl-right{padding-bottom:16px;flex:1;}
         .tl-date{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:.78rem;letter-spacing:.1em;}
         .tl-title{font-size:.72rem;font-weight:700;margin:1px 0 3px;line-height:1.3;}
-        .tl-body{font-size:.65rem;color:rgba(255,255,255,.38);line-height:1.55;}
-        .tl-body strong{color:rgba(255,255,255,.62);}
+        .tl-body{font-size:.65rem;color:rgba(235,241,255,0.74);line-height:1.55;}
+        .tl-body strong{color:rgba(235,241,255,1.00);}
         .tl-tag{display:inline-block;font-size:.54rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:1px 6px;border-radius:2px;border:1px solid;margin-bottom:4px;}
         .tl-now{background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.3);border-radius:3px;padding:6px 10px;margin:4px 0 16px;font-size:.65rem;color:rgba(74,222,128,.8);display:flex;align-items:center;gap:6px;}
       </style>
@@ -763,7 +763,7 @@
         <div class="tl-right">
           <div class="tl-date" style="color:rgba(251,191,36,.7);">Jul 2027</div>
           <div class="tl-tag" style="color:rgba(251,191,36,.7);border-color:rgba(251,191,36,.2);">DEBT DUE</div>
-          <div class="tl-title" style="color:rgba(255,255,255,.6);">RCF £755M matures — refinance or repay</div>
+          <div class="tl-title" style="color:rgba(235,241,255,1.00);">RCF £755M matures — refinance or repay</div>
           <div class="tl-body">The revolving credit facility (BOA &amp; JPM) falls due. BlueCo must refinance or repay. <strong>Missing the Champions League makes refinancing terms significantly worse.</strong> This is the first major financial pressure point.</div>
         </div>
       </div>
@@ -777,7 +777,7 @@
         <div class="tl-right">
           <div class="tl-date" style="color:rgba(167,139,250,.7);">30 May 2027</div>
           <div class="tl-tag" style="color:rgba(167,139,250,.7);border-color:rgba(167,139,250,.2);">POWER SHIFT</div>
-          <div class="tl-title" style="color:rgba(255,255,255,.6);">Clearlake can replace Boehly as Chairman</div>
+          <div class="tl-title" style="color:rgba(235,241,255,1.00);">Clearlake can replace Boehly as Chairman</div>
           <div class="tl-body">Article 8.1: five years from adoption, Clearlake may appoint a new Chairperson <strong>without Boehly's consent</strong>. Eghbali could take the chair. Not an exit — but the most visible power shift since the takeover. Chairmanship then rotates every 5 years.</div>
         </div>
       </div>
@@ -791,7 +791,7 @@
         <div class="tl-right">
           <div class="tl-date" style="color:rgba(248,113,113,.7);">2026–27</div>
           <div class="tl-tag" style="color:rgba(248,113,113,.7);border-color:rgba(248,113,113,.2);">RULES CHANGE</div>
-          <div class="tl-title" style="color:rgba(255,255,255,.6);">SCR replaces PSR — loopholes close</div>
+          <div class="tl-title" style="color:rgba(235,241,255,1.00);">SCR replaces PSR — loopholes close</div>
           <div class="tl-body">Squad Cost Ratio enforcement begins. Only pure football revenues count — the hotel and women's team PSR tricks no longer work. Chelsea must stand on their own financial feet. Assessed annually, not over 3 years.</div>
         </div>
       </div>
@@ -805,7 +805,7 @@
         <div class="tl-right">
           <div class="tl-date" style="color:rgba(251,191,36,.7);">Aug 2033</div>
           <div class="tl-tag" style="color:rgba(251,191,36,.7);border-color:rgba(251,191,36,.2);">DEBT DUE</div>
-          <div class="tl-title" style="color:rgba(255,255,255,.6);">Ares PIK £410M matures — compounded to ~£860M+</div>
+          <div class="tl-title" style="color:rgba(235,241,255,1.00);">Ares PIK £410M matures — compounded to ~£860M+</div>
           <div class="tl-body">The PIK loan falls due. If unpaid throughout, the 12.73% compound rate means the actual repayment could be <strong>double the original principal</strong>. This is the forcing function that ultimately drives a sale — the debt has to be cleared somehow.</div>
         </div>
       </div>
@@ -825,26 +825,26 @@
       </div>
 
       <!-- BEYOND -->
-      <div style="padding:10px 13px;border-radius:3px;border:1px dashed rgba(255,255,255,.08);font-size:.66rem;color:rgba(255,255,255,.3);line-height:1.6;margin-bottom:12px;">
-        <strong style="color:rgba(255,255,255,.45);">Post-2032:</strong> Drag-Along can be activated jointly. Tag-Along protects minority shareholders. Return of Proceeds waterfall (Article 13) pays Clearlake's Class A shares first. Any buyer must satisfy Premier League owners' and directors' tests. At current debt trajectory the enterprise value including debt repayment could exceed <strong style="color:rgba(255,255,255,.45);">£7–8B</strong> — making Chelsea one of the most expensive asset sales in sports history.
+      <div style="padding:10px 13px;border-radius:3px;border:1px dashed rgba(169,189,255,0.24);font-size:.66rem;color:rgba(235,241,255,0.74);line-height:1.6;margin-bottom:12px;">
+        <strong style="color:rgba(235,241,255,0.77);">Post-2032:</strong> Drag-Along can be activated jointly. Tag-Along protects minority shareholders. Return of Proceeds waterfall (Article 13) pays Clearlake's Class A shares first. Any buyer must satisfy Premier League owners' and directors' tests. At current debt trajectory the enterprise value including debt repayment could exceed <strong style="color:rgba(235,241,255,0.77);">£7–8B</strong> — making Chelsea one of the most expensive asset sales in sports history.
       </div>
 
-      <div style="font-size:.6rem;color:rgba(255,255,255,.18);line-height:1.7;font-style:italic;">
-        Sources: <strong style="color:rgba(255,255,255,.28);">Articles of Association of Blues Partners Limited</strong> (Co. No. 14075518, adopted 30 May 2022, filed at Companies House) · @gregorypcordell · The Athletic · Companies House filings · Bloomberg · Sky Sports. Not legal advice.
+      <div style="font-size:.6rem;color:rgba(235,241,255,0.74);line-height:1.7;font-style:italic;">
+        Sources: <strong style="color:rgba(235,241,255,0.74);">Articles of Association of Blues Partners Limited</strong> (Co. No. 14075518, adopted 30 May 2022, filed at Companies House) · @gregorypcordell · The Athletic · Companies House filings · Bloomberg · Sky Sports. Not legal advice.
       </div>
       <span class="tile-url">hasxabialonsobeensackedyet.com/blueco</span>
     </div>
   </div>
 
   <!-- EXIT FACTS TILE -->
-  <div style="max-width:480px;width:100%;margin:14px 0 4px;background:rgba(255,255,255,.025);border:1px solid rgba(96,165,250,.2);border-radius:4px;overflow:hidden;" id="exit-facts">
+  <div style="max-width:480px;width:100%;margin:14px 0 4px;background:rgba(4,14,58,0.60);border:1px solid rgba(96,165,250,.2);border-radius:4px;overflow:hidden;" id="exit-facts">
     <div style="background:rgba(96,165,250,.06);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(96,165,250,.12);gap:8px;flex-wrap:wrap;">
       <div style="display:flex;align-items:center;gap:8px;">
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="11" height="11" rx="2" stroke="#60a5fa" stroke-width="1.2"/><line x1="3.5" y1="4.5" x2="9.5" y2="4.5" stroke="#60a5fa" stroke-width="1.1" stroke-linecap="round"/><line x1="3.5" y1="6.5" x2="9.5" y2="6.5" stroke="#60a5fa" stroke-width="1.1" stroke-linecap="round"/><line x1="3.5" y1="8.5" x2="7" y2="8.5" stroke="#60a5fa" stroke-width="1.1" stroke-linecap="round"/></svg>
         <div style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1rem;letter-spacing:.08em;color:#60a5fa;">Why They Can't Just Sell</div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <div style="font-size:.58rem;color:rgba(255,255,255,.25);letter-spacing:.06em;">Contrary to popular belief</div>
+        <div style="font-size:.58rem;color:rgba(235,241,255,0.74);letter-spacing:.06em;">Contrary to popular belief</div>
         <button class="tile-share-btn" onclick="tileShare(this)" aria-label="Share">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
           <span class="tile-share-label">Share</span>
@@ -853,7 +853,7 @@
     </div>
 
     <div style="padding:12px 16px;">
-      <div style="font-size:.68rem;color:rgba(255,255,255,.28);line-height:1.55;margin-bottom:12px;">Fans want them out. Boehly reportedly wants to buy or sell. Pundits say "just sell the club." Here's why it's not that simple — straight from the Articles of Association filed at Companies House on 30 May 2022.</div>
+      <div style="font-size:.68rem;color:rgba(235,241,255,0.74);line-height:1.55;margin-bottom:12px;">Fans want them out. Boehly reportedly wants to buy or sell. Pundits say "just sell the club." Here's why it's not that simple — straight from the Articles of Association filed at Companies House on 30 May 2022.</div>
 
       <style>
         .ef-item{border-radius:3px;margin-bottom:5px;border:1px solid rgba(96,165,250,.12);overflow:hidden;cursor:pointer;transition:border-color .15s;}
@@ -866,10 +866,10 @@
         .ef-title{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.72);flex:1;line-height:1.3;}
         .ef-chevron{font-size:.5rem;color:rgba(96,165,250,.35);transition:transform .2s;flex-shrink:0;}
         .ef-item.open .ef-chevron{transform:rotate(180deg);}
-        .ef-body{display:none;padding:0 12px 10px 40px;font-size:.67rem;color:rgba(255,255,255,.4);line-height:1.58;}
+        .ef-body{display:none;padding:0 12px 10px 40px;font-size:.67rem;color:rgba(235,241,255,0.74);line-height:1.58;}
         .ef-body br{content:"";display:block;margin-top:.32em;}
         .ef-item.open .ef-body{display:block;}
-        .ef-body strong{color:rgba(255,255,255,.62);}
+        .ef-body strong{color:rgba(235,241,255,1.00);}
       </style>
 
       <div class="ef-item" onclick="this.classList.toggle('open')">
@@ -897,13 +897,13 @@
         <div class="ef-body">A Permitted Transfer — a transfer made with the <strong>prior written consent of each other Majority Shareholder</strong> — is available at any time, including during the lock-up.<br><br>Clearlake acquiring Boehly's ~38% stake would be legally clean, dissolve the governance deadlock, and position Clearlake to pursue a full sale independently after 2032.<br><br>The obstacle is not legal. It is commercial. Boehly is reported to want a valuation that Clearlake considers excessive.<br><br>Until both parties agree a number, <strong>the club is structurally paralysed</strong> — not through incompetence, but because the Articles they signed in 2022 were designed for partners who trusted each other.</div>
       </div>
 
-      <div style="font-size:.58rem;color:rgba(255,255,255,.16);line-height:1.65;font-style:italic;margin-top:8px;">Source: Articles of Association of Blues Partners Limited (Co. No. 14075518) · 30 May 2022 · Companies House. Not legal advice.</div>
+      <div style="font-size:.58rem;color:rgba(235,241,255,0.74);line-height:1.65;font-style:italic;margin-top:8px;">Source: Articles of Association of Blues Partners Limited (Co. No. 14075518) · 30 May 2022 · Companies House. Not legal advice.</div>
       <span class="tile-url">hasxabialonsobeensackedyet.com/blueco</span>
     </div>
   </div>
 
   <!-- ASSET SALE / EXCEPTIONS TILE -->
-  <div style="max-width:480px;width:100%;margin:14px 0 4px;background:rgba(255,255,255,.025);border:1px solid rgba(96,165,250,.2);border-radius:4px;overflow:hidden;" id="exit-exceptions">
+  <div style="max-width:480px;width:100%;margin:14px 0 4px;background:rgba(4,14,58,0.60);border:1px solid rgba(96,165,250,.2);border-radius:4px;overflow:hidden;" id="exit-exceptions">
 
     <div style="background:rgba(96,165,250,.06);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(96,165,250,.12);gap:8px;flex-wrap:wrap;">
       <div style="display:flex;align-items:center;gap:8px;">
@@ -911,7 +911,7 @@
         <div style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1rem;letter-spacing:.08em;color:#60a5fa;">The Loopholes — Can They Get Out Early?</div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <div style="font-size:.58rem;color:rgba(255,255,255,.25);letter-spacing:.06em;">Lock-up exceptions</div>
+        <div style="font-size:.58rem;color:rgba(235,241,255,0.74);letter-spacing:.06em;">Lock-up exceptions</div>
         <button class="tile-share-btn" onclick="tileShare(this)" aria-label="Share">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
           <span class="tile-share-label">Share</span>
@@ -920,7 +920,7 @@
     </div>
 
     <div style="padding:12px 16px;">
-      <div style="font-size:.68rem;color:rgba(255,255,255,.28);line-height:1.55;margin-bottom:12px;">The 10-year lock-up sounds absolute. It isn't. The Articles define four exceptions — but every single one hits the same wall. Here's what the document actually says.</div>
+      <div style="font-size:.68rem;color:rgba(235,241,255,0.74);line-height:1.55;margin-bottom:12px;">The 10-year lock-up sounds absolute. It isn't. The Articles define four exceptions — but every single one hits the same wall. Here's what the document actually says.</div>
 
 
       <div class="ef-item" onclick="this.classList.toggle('open')">
@@ -948,13 +948,13 @@
         <div class="ef-body">Asset Sale: requires joint board approval. Reorganisation Transaction: preserves existing ownership proportions. Listing Event: requires both parties to agree. Mutual written consent: requires both parties to agree.<br><br>The Rescue Issue: the sole unilateral mechanism, requires the manufacture of a demonstrable financial emergency and carries significant legal and reputational risk.<br><br>The lock-up is not a single clause — it is <strong>reinforced at every level of the governance structure</strong>.<br><br>The Articles of Association of Blues Partners Limited were drafted for two parties who intended to build something together. They no longer do. The document does not accommodate that reality. And it runs until 30 May 2032.</div>
       </div>
 
-      <div style="font-size:.58rem;color:rgba(255,255,255,.16);line-height:1.65;font-style:italic;margin-top:8px;">Source: Articles of Association of Blues Partners Limited (Co. No. 14075518) · 30 May 2022 · Companies House. Not legal advice.</div>
+      <div style="font-size:.58rem;color:rgba(235,241,255,0.74);line-height:1.65;font-style:italic;margin-top:8px;">Source: Articles of Association of Blues Partners Limited (Co. No. 14075518) · 30 May 2022 · Companies House. Not legal advice.</div>
       <span class="tile-url">hasxabialonsobeensackedyet.com/blueco</span>
     </div>
   </div>
 
   <!-- 2032 CONTINUATION TILE -->
-  <div style="max-width:480px;width:100%;margin:14px 0 4px;background:rgba(255,255,255,.025);border:1px solid rgba(96,165,250,.2);border-radius:4px;overflow:hidden;" id="post-2032">
+  <div style="max-width:480px;width:100%;margin:14px 0 4px;background:rgba(4,14,58,0.60);border:1px solid rgba(96,165,250,.2);border-radius:4px;overflow:hidden;" id="post-2032">
 
     <div style="background:rgba(96,165,250,.06);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(96,165,250,.12);gap:8px;flex-wrap:wrap;">
       <div style="display:flex;align-items:center;gap:8px;">
@@ -962,7 +962,7 @@
         <div style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1rem;letter-spacing:.08em;color:#60a5fa;">So What Happens After 2032?</div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <div style="font-size:.58rem;color:rgba(255,255,255,.25);letter-spacing:.06em;">Best guess. No guarantees.</div>
+        <div style="font-size:.58rem;color:rgba(235,241,255,0.74);letter-spacing:.06em;">Best guess. No guarantees.</div>
         <button class="tile-share-btn" onclick="tileShare(this)" aria-label="Share">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
           <span class="tile-share-label">Share</span>
@@ -971,7 +971,7 @@
     </div>
 
     <div style="padding:12px 16px;">
-      <div style="font-size:.68rem;color:rgba(255,255,255,.28);line-height:1.55;margin-bottom:12px;">The lock-up expires 30 May 2032. The Ares PIK loan matures August 2033. The RCF was due July 2027 and will almost certainly have been refinanced once already by then. Here's what the situation will most likely look like — and what has to happen next.</div>
+      <div style="font-size:.68rem;color:rgba(235,241,255,0.74);line-height:1.55;margin-bottom:12px;">The lock-up expires 30 May 2032. The Ares PIK loan matures August 2033. The RCF was due July 2027 and will almost certainly have been refinanced once already by then. Here's what the situation will most likely look like — and what has to happen next.</div>
 
       <div class="ef-item" onclick="this.classList.toggle('open')">
         <div class="ef-header"><span class="ef-num">01</span><span class="ef-title">The Ares loan will have eaten itself. Someone has to write a very large cheque.</span><span class="ef-chevron">▼</span></div>
@@ -998,13 +998,13 @@
         <div class="ef-body">Between now and 2032 the variables are: whether Clearlake buys Boehly out before the lock-up expires; whether the RCF is refinanced on acceptable terms in 2027; whether the Ares PIK is serviced or allowed to compound; whether a stadium plan is agreed and progressed; and whether the football club qualifies for the Champions League with sufficient regularity to maintain its commercial value and make the eventual exit price defensible.<br><br>Each of these is a moving part. None of them is in the control of the supporters.<br><br>We paid our season tickets, we turned up in the rain at Craven Cottage and Selhurst and Turf Moor, and somewhere above us in a corporate structure two men who cannot agree on the price of a football club are <strong>slowly working their way toward a conclusion that has nothing to do with football</strong>.<br><br>It will take until at least 2032. Probably longer. <em>KTBFFH.</em></div>
       </div>
 
-      <div style="font-size:.58rem;color:rgba(255,255,255,.16);line-height:1.65;font-style:italic;margin-top:8px;">Analysis based on Articles of Association of Blues Partners Limited · Companies House filings · public debt disclosures. Speculative. Not financial or legal advice.</div>
+      <div style="font-size:.58rem;color:rgba(235,241,255,0.74);line-height:1.65;font-style:italic;margin-top:8px;">Analysis based on Articles of Association of Blues Partners Limited · Companies House filings · public debt disclosures. Speculative. Not financial or legal advice.</div>
       <span class="tile-url">hasxabialonsobeensackedyet.com/blueco</span>
     </div>
   </div>
 
   <!-- BLUECO PROMISES TILE -->
-  <div style="max-width:480px;width:100%;margin:14px 0 4px;background:rgba(255,255,255,.025);border:1px solid rgba(96,165,250,.2);border-radius:4px;overflow:hidden;" id="promises">
+  <div style="max-width:480px;width:100%;margin:14px 0 4px;background:rgba(4,14,58,0.60);border:1px solid rgba(96,165,250,.2);border-radius:4px;overflow:hidden;" id="promises">
 
     <div style="background:rgba(96,165,250,.06);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(96,165,250,.12);gap:8px;flex-wrap:wrap;">
       <div style="display:flex;align-items:center;gap:8px;">
@@ -1012,7 +1012,7 @@
         <div style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1rem;letter-spacing:.08em;color:#60a5fa;">The £1.75 Billion Promise</div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <div style="font-size:.58rem;color:rgba(255,255,255,.25);letter-spacing:.06em;">What they said. What happened.</div>
+        <div style="font-size:.58rem;color:rgba(235,241,255,0.74);letter-spacing:.06em;">What they said. What happened.</div>
         <button class="tile-share-btn" onclick="tileShare(this)" aria-label="Share">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
           <span class="tile-share-label">Share</span>
@@ -1021,7 +1021,7 @@
     </div>
 
     <div style="padding:12px 16px;">
-      <div style="font-size:.68rem;color:rgba(255,255,255,.28);line-height:1.55;margin-bottom:12px;">As a condition of the UK government approving the £4.25B takeover in May 2022, BlueCo committed £1.75B in further investment — to Stamford Bridge, the academy, the women's team, Kingsmeadow, and the Chelsea Foundation. Here's the scorecard four years in.</div>
+      <div style="font-size:.68rem;color:rgba(235,241,255,0.74);line-height:1.55;margin-bottom:12px;">As a condition of the UK government approving the £4.25B takeover in May 2022, BlueCo committed £1.75B in further investment — to Stamford Bridge, the academy, the women's team, Kingsmeadow, and the Chelsea Foundation. Here's the scorecard four years in.</div>
 
       <div class="ef-item" onclick="this.classList.toggle('open')">
         <div class="ef-header"><span class="ef-num">01</span><span class="ef-title">The stadium. Three years of meetings, one piece of land, zero planning permission.</span><span class="ef-chevron">▼</span></div>
@@ -1048,7 +1048,7 @@
         <div class="ef-body">The £1.75B was committed as a condition of government approval and was <strong>not ring-fenced or independently audited</strong>.<br><br>BlueCo has spent well over £1.4B on player acquisitions since 2022. One piece of land has been bought for £80M. An architect was hired and has since left. A task force meets. Boehly says it'll take 15-20 years.<br><br>Kieran Maguire, the football finance lecturer and well-connected commentator, has noted that <strong>"based on current estimates, all of that, and more, would be required just to get the stadium built right"</strong> — meaning the £1.75B total commitment wouldn't cover the stadium alone.<br><br>The infrastructure promise was real. The infrastructure delivery, four years in, is a piece of land, a departed architect, a split ownership group, and a timeline measured in decades.</div>
       </div>
 
-      <div style="font-size:.58rem;color:rgba(255,255,255,.16);line-height:1.65;font-style:italic;margin-top:8px;">Sources: UK government takeover approval conditions · The Chelsea Chronicle · Football Ground Guide · The Guardian · Kieran Maguire / Price of Football · Wikipedia · Companies House. Not legal advice.</div>
+      <div style="font-size:.58rem;color:rgba(235,241,255,0.74);line-height:1.65;font-style:italic;margin-top:8px;">Sources: UK government takeover approval conditions · The Chelsea Chronicle · Football Ground Guide · The Guardian · Kieran Maguire / Price of Football · Wikipedia · Companies House. Not legal advice.</div>
       <span class="tile-url">hasxabialonsobeensackedyet.com/blueco</span>
     </div>
   </div>
@@ -1130,7 +1130,7 @@
           <div class="xpts-row"><div class="xpts-pos">5</div><div class="xpts-name">Liverpool</div><div class="xpts-track"><div class="xpts-fill" style="width:71%"></div></div><div class="xpts-val">60.57</div><div class="xpts-pct good">28.01%</div></div>
           <div class="xpts-row"><div class="xpts-pos">6</div><div class="xpts-name chelsea">Chelsea ⚠</div><div class="xpts-track"><div class="xpts-fill chelsea-fill" style="width:69%"></div></div><div class="xpts-val" style="color:var(--gold)">58.66</div><div class="xpts-pct bad">14.29%</div></div>
         </div>
-        <div style="margin-top:8px;font-size:.58rem;color:rgba(255,255,255,.22);text-align:right;">Source: Opta Analyst</div>
+        <div style="margin-top:8px;font-size:.58rem;color:rgba(235,241,255,0.74);text-align:right;">Source: Opta Analyst</div>
       </div>
       <div class="money-divider"></div>
       <div class="money-rows">
@@ -1222,7 +1222,7 @@
 
   <!-- DISCLAIMER -->
   <div class="disclaimer">
-    ⚠️ <strong style="color:rgba(255,255,255,.35)">Disclaimer (sort of):</strong> All financial figures are based on publicly available sources — Companies House filings, The Athletic, Swiss Ramble. This is commentary and satire, not financial advice. We are not accountants. We are not lawyers. We are Chelsea fans, which is arguably worse.
+    ⚠️ <strong style="color:rgba(235,241,255,0.74)">Disclaimer (sort of):</strong> All financial figures are based on publicly available sources — Companies House filings, The Athletic, Swiss Ramble. This is commentary and satire, not financial advice. We are not accountants. We are not lawyers. We are Chelsea fans, which is arguably worse.
   </div>
 
   <!-- STADIUM PROMISES -->
@@ -1268,7 +1268,7 @@
       </div>
 
       <!-- TIMELINE -->
-      <div style="font-size:.56rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:6px;">Timeline of promises</div>
+      <div style="font-size:.56rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(235,241,255,0.74);margin-bottom:6px;">Timeline of promises</div>
       <div class="stadium-timeline">
         <div class="stadium-event blue"><div class="stadium-year">2014</div><div class="stadium-event-text"><strong>Herzog & De Meuron</strong> design unveiled — cathedral-like 60,000 seat rebuild. Shelved.</div></div>
         <div class="stadium-event bad"><div class="stadium-year">2017</div><div class="stadium-event-text">Planning permission granted. <strong>Construction never begins.</strong> Permission lapses.</div></div>
@@ -1280,7 +1280,7 @@
       </div>
 
       <!-- COMPARISON -->
-      <div style="font-size:.56rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:6px;margin-top:12px;">London rivals — stadium capacity</div>
+      <div style="font-size:.56rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(235,241,255,0.74);margin-bottom:6px;margin-top:12px;">London rivals — stadium capacity</div>
       <div class="stadium-compare">
         <div class="stadium-compare-club">
           <div class="stadium-compare-name">Tottenham</div>
@@ -1305,7 +1305,7 @@
       </div>
 
       <!-- MATCHDAY REVENUE -->
-      <div style="background:rgba(248,113,113,.06);border:1px solid rgba(248,113,113,.15);border-radius:3px;padding:10px 12px;margin-bottom:12px;font-size:.7rem;color:rgba(255,255,255,.45);line-height:1.5;">
+      <div style="background:rgba(248,113,113,.06);border:1px solid rgba(248,113,113,.15);border-radius:3px;padding:10px 12px;margin-bottom:12px;font-size:.7rem;color:rgba(235,241,255,0.77);line-height:1.5;">
         Chelsea matchday revenue: <strong style="color:rgba(255,255,255,.75);">£80M/year</strong> — less than <strong style="color:rgba(255,255,255,.75);">half</strong> of Man United's £160M+. A 60,000-seat ground could generate <strong style="color:#4fe39a;">~£120M/year</strong>. The difference: <strong style="color:#ff4b3e;">~£40M annually</strong> — money BlueCo is leaving on the table every single season.
       </div>
 
@@ -1315,21 +1315,21 @@
     </div>
   </div>
 
-  <div style="max-width:480px;width:100%;margin:10px 0 4px;padding:10px 14px;border-radius:4px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);font-size:.6rem;color:rgba(255,255,255,.2);line-height:1.65;">
-    <strong style="color:rgba(255,255,255,.3);">Disclaimer:</strong> This page is for informational purposes only. It is based on publicly available filings and third-party analysis and may be incomplete or out of date. It does not constitute financial, legal or investment advice. We are not affiliated with Chelsea FC, BlueCo, Clearlake Capital or any entity described herein. Nothing here should be relied upon for any commercial or legal purpose.
+  <div style="max-width:480px;width:100%;margin:10px 0 4px;padding:10px 14px;border-radius:4px;border:1px solid rgba(169,189,255,0.24);background:rgba(4,14,58,0.58);font-size:.6rem;color:rgba(235,241,255,0.74);line-height:1.65;">
+    <strong style="color:rgba(235,241,255,0.74);">Disclaimer:</strong> This page is for informational purposes only. It is based on publicly available filings and third-party analysis and may be incomplete or out of date. It does not constitute financial, legal or investment advice. We are not affiliated with Chelsea FC, BlueCo, Clearlake Capital or any entity described herein. Nothing here should be relied upon for any commercial or legal purpose.
   </div>
 
   
 
-  <div style="max-width:480px;width:100%;margin:16px 0 8px;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.05);">
-    <div style="font-size:.54rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:8px;">Related analysis</div>
-    <div style="font-size:.67rem;color:rgba(255,255,255,.36);line-height:1.65;">BlueCo at Chelsea is not just spending. It is ownership structure, debt pressure, player trading, wage control and long-contract amortisation working together under PSR and SCR pressure.</div>
+  <div style="max-width:480px;width:100%;margin:16px 0 8px;padding:12px 0 0;border-top:1px solid rgba(169,189,255,0.24);">
+    <div style="font-size:.54rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(235,241,255,0.74);margin-bottom:8px;">Related analysis</div>
+    <div style="font-size:.67rem;color:rgba(235,241,255,0.74);line-height:1.65;">BlueCo at Chelsea is not just spending. It is ownership structure, debt pressure, player trading, wage control and long-contract amortisation working together under PSR and SCR pressure.</div>
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
-      <a href="/chelsea-blueco-analysis" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(255,255,255,.08);border-radius:999px;font-size:.62rem;color:rgba(255,255,255,.5);">BlueCo overview</a>
-      <a href="/audit" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(255,255,255,.08);border-radius:999px;font-size:.62rem;color:rgba(255,255,255,.5);">Squad audit</a>
-      <a href="/wages" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(255,255,255,.08);border-radius:999px;font-size:.62rem;color:rgba(255,255,255,.5);">Wages</a>
-      <a href="/deals" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(255,255,255,.08);border-radius:999px;font-size:.62rem;color:rgba(255,255,255,.5);">Deals</a>
-      <a href="/injuries" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(255,255,255,.08);border-radius:999px;font-size:.62rem;color:rgba(255,255,255,.5);">Injuries</a>
+      <a href="/chelsea-blueco-analysis" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(169,189,255,0.24);border-radius:999px;font-size:.62rem;color:rgba(235,241,255,0.85);">BlueCo overview</a>
+      <a href="/audit" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(169,189,255,0.24);border-radius:999px;font-size:.62rem;color:rgba(235,241,255,0.85);">Squad audit</a>
+      <a href="/wages" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(169,189,255,0.24);border-radius:999px;font-size:.62rem;color:rgba(235,241,255,0.85);">Wages</a>
+      <a href="/deals" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(169,189,255,0.24);border-radius:999px;font-size:.62rem;color:rgba(235,241,255,0.85);">Deals</a>
+      <a href="/injuries" style="text-decoration:none;padding:5px 9px;border:1px solid rgba(169,189,255,0.24);border-radius:999px;font-size:.62rem;color:rgba(235,241,255,0.85);">Injuries</a>
     </div>
   </div>
 <div class="page-footer">
