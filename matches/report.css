@@ -135,3 +135,18 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;margin-top:36px;colo
 .mlist .go{text-align:right;font-size:13px;font-weight:700;color:var(--amber)}
 .mlist .go.none{color:rgba(169,189,255,.45);font-weight:500}
 @media (max-width:620px){.mlist li a,.mlist li > div{grid-template-columns:1fr auto;gap:4px 12px}.mlist .d{grid-column:1/-1}.mlist .go{grid-column:1/-1;text-align:left}}
+/* mobile fixes */
+.md-duel{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.md-duel .vs small{max-width:96px;text-align:center;line-height:1.3}
+.md-duel .nm{overflow-wrap:anywhere}
+.shot-foot .url{white-space:normal;overflow-wrap:anywhere}
+.rep-board .t{overflow-wrap:normal;min-width:0}
+@media (max-width:560px){
+  .rep-board{grid-template-columns:1fr 1fr;grid-template-areas:"s s" "h a";gap:10px 14px}
+  .rep-board .sc{grid-area:s;justify-self:center}
+  .rep-board .t{grid-area:h;text-align:center;font-size:30px}
+  .rep-board .t.r{grid-area:a;text-align:center}
+  .md-duel .vs small{max-width:58px;font-size:9.5px;letter-spacing:.06em}
+  .md-duel .nm{font-size:22px}
+}
+@media (max-width:380px){.md-duel .vs small{display:none}.md-duel .nm{font-size:19px;overflow-wrap:normal}.md-duel .side{padding:12px 6px}}
