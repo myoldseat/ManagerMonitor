@@ -949,7 +949,7 @@ section:target{scroll-margin-top:12px}
 @media (min-width:560px) and (max-width:859px){.mins-facts{grid-template-columns:1fr 1fr}}
 .mins-facts .num.hot .v{color:var(--red)}
 .mins-facts .num .k b{color:var(--paper)}
-.mins-chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.mins-chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,.8fr);gap:6px;margin-top:10px}
 .mb{display:grid;grid-template-rows:110px auto 110px;align-items:stretch}
 .mb .up,.mb .dn{display:flex;flex-direction:column;align-items:center}
 .mb .up{justify-content:flex-end}
@@ -1726,7 +1726,7 @@ const SITE = {
   LIVE: { text:'Full time: Chelsea 2–1 Crystal Palace', note:'Saved by the bench', ft:true },
   /* HERO_X: a red X over the hero picture. */
   HERO_X: false,
-  PL_POSITION: '8th',
+  PL_POSITION: '9th',
   PL_POINTS: 19,
   GAP_TO_TOP: 11,
 
@@ -1759,7 +1759,7 @@ const SITE = {
       b:{ name:'Estêvão',   note:'on for him on 62', goals:1, win:true } },
     bench: '<b>Off the bench:</b> Estêvão and Acheampong (62′), Welbeck (76′), Barco (84′). Barco was in both goals. None of them started.',
     facts: [
-      { v:'2–1', k:'Full time. <b>Both goals in stoppage time</b>, 90+4 and 90+6' },
+      { v:'3rd', k:'teenager to score <b>two Premier League winners in the 90th minute or later</b>. Estêvão joins Rooney and Iheanacho' },
       { v:'3', k:'substitutes in the goals: <b>Estêvão scored</b>, Barco was in both, Acheampong set up the first' },
       { v:'45', k:'minutes behind <b>at home to the bottom club</b>, with 73% of the ball', hot:true },
       { v:'24–9', k:'shots. Palace’s keeper made <b>8 saves</b>' },
@@ -1769,14 +1769,14 @@ const SITE = {
 
   /* Sack odds: next Premier League manager to leave. Add a line after each match, newest last. ev = short event label shown on the chart. */
   ODDS_MARKET: 'Next Premier League manager to leave',
-  ODDS_NOTE: 'William Hill on 26 Oct, 28 Nov and 1 Dec, best available price in between. Favourites: William Hill, 1 Dec. Shorter odds = closer to the sack.',
+  ODDS_NOTE: 'William Hill on 26 Oct, 28 Nov and 1 Dec, best available price in between. 4 Dec and favourites: bookies.com comparison (Betano for Alonso). Shorter odds = closer to the sack.',
   /* Who's next: the top of the market today. me:true = Alonso. Set to [] to hide. */
-  ODDS_RACE_DATE: '1 Dec',
+  ODDS_RACE_DATE: '4 Dec',
   ODDS_RACE: [
     { name:'Régis Le Bris', club:'Sunderland', odds:'5/2' },
-    { name:'Oliver Glasner', club:'Nottingham Forest', odds:'7/2' },
     { name:'Xabi Alonso', club:'Chelsea', odds:'4/1', me:true },
-    { name:'Matthias Jaissle', club:'Newcastle', odds:'6/1' },
+    { name:'Oliver Glasner', club:'Nottingham Forest', odds:'9/2' },
+    { name:'Gary O’Neil', club:'Ipswich', odds:'6/1' },
   ],
   ODDS: [
     { date:'2026-10-26', odds:'50/1', label:'After Spurs', ev:'Spurs 0–2' },
@@ -1786,6 +1786,7 @@ const SITE = {
     { date:'2026-11-22', odds:'14/1', label:'Mutiny report', ev:'Mutiny report' },
     { date:'2026-11-28', odds:'5/1', label:'After Forest', ev:'Forest 2–3' },
     { date:'2026-12-01', odds:'4/1', label:'After gameweek 12', ev:'Round ends' },
+    { date:'2026-12-04', odds:'4/1', label:'After Palace', ev:'Won, no drift' },
   ],
 
   /* on:false = switched off: ready to count, or an old incident that has faded. Flip to on:true to count it. */
@@ -1807,7 +1808,7 @@ const SITE = {
     { dir:'up',   pts:5,  what:'Not one big chance',                   ev:'0.56 xG against 2.51. Leeds had seven big chances, Chelsea none' },
     { dir:'up',   pts:5,  what:'100th home Premier League defeat',     ev:'Opta: the 4–1 was defeat number 100 in 658 home games' },
     { dir:'up',   pts:5,  what:'Out-run at home',                      ev:'Leeds covered 125.1 km, Chelsea 119.1 km' },
-    { on:false, dir:'up',   pts:5,  what:'Down to 11th',                         ev:'Page two after gameweek 12. Back up to 8th after Palace' },
+    { on:false, dir:'up',   pts:5,  what:'Down to 11th',                         ev:'Page two after gameweek 12. Back up to 9th after Palace' },
     { dir:'up',   pts:20, what:'Lost to the bottom club',              ev:'Sunderland 1–0 Chelsea, 8 Nov · Le Fée penalty' },
     { dir:'up',   pts:5,  what:'Substitutions changed nothing',        ev:'Colwill off at half-time, Caicedo to centre-back, four attackers on. Still 1–0.' },
     { on:false, dir:'up',   pts:5,  what:'Two penalty calls go against them',    ev:'Palmer not given, Colwill given against · Gillett and Hopton' },
@@ -1862,14 +1863,17 @@ const SITE = {
     { pos:5,  team:'Bournemouth',     p:13, gd:'+5',  pts:22 },
     { pos:6,  team:'Brentford',       p:13, gd:'+13', pts:21 },
     { pos:7,  team:'Leeds',           p:13, gd:'+6',  pts:20 },
-    { pos:8,  team:'Chelsea',         p:13, gd:'0',   pts:19 },
-    { pos:9,  team:'Newcastle',       p:13, gd:'-1',  pts:19 },
-    { pos:10, team:'Hull City',       p:13, gd:'+3',  pts:18 },
+    { pos:8,  team:'Tottenham',       p:13, gd:'+3',  pts:19 },
+    { pos:9,  team:'Chelsea',         p:13, gd:'0',   pts:19 },
+    { pos:10, team:'Newcastle',       p:13, gd:'-1',  pts:19 },
   ],
-  TABLE_NOTE: 'After Chelsea 2–1 Palace (FotMob, 2 Dec). Gameweek 13 not finished: Spurs still to play. Chelsea 8th, 11 points behind Varsenal · the line marks 5th, a Champions League place if England keep their extra spot',
+  TABLE_NOTE: 'After gameweek 13 (Spurs drew with Fulham on 3 Dec). Chelsea 9th on goal difference, 11 points behind Varsenal · the line marks 5th, a Champions League place if England keep their extra spot',
 
   FIXTURES: [
     { date:'2026-12-05', opp:'Liverpool',         venue:'H', comp:'Premier League' },
+    { date:'2026-12-12', opp:'Manchester City',   venue:'A', comp:'Premier League' },
+    { date:'2026-12-21', opp:'Aston Villa',       venue:'H', comp:'Premier League' },
+    { date:'2026-12-27', opp:'Coventry City',     venue:'A', comp:'Premier League' },
   ],
 
   /* First thirteen Premier League games of every Chelsea spell since 2004 (data key keeps its old name). me:true = highlighted */
@@ -3026,15 +3030,15 @@ Season ↓	Team	After 13	Points then	Finished	Final points
   if (SITE.GOALS && SITE.XG && $('mins-chart')) {
     const GL = SITE.GOALS.games, M = SITE.XG.matches.filter(m => GL[m.code]);
     const parse = t => { const [b, x] = String(t).replace(/[a-z]+$/, '').split('+').map(Number); return { b, t: b + (x || 0) / 100, p: /p$/.test(t), og: /og$/.test(t) }; };
-    const band = b => b <= 15 ? 0 : b <= 30 ? 1 : b <= 45 ? 2 : b <= 60 ? 3 : b <= 75 ? 4 : 5;
-    const BL = ['1–15', '16–30', '31–45', '46–60', '61–75', '76–90'];
-    const F = [0,0,0,0,0,0], A = [0,0,0,0,0,0];
+    const band = (b, t) => (b >= 90 && /\+/.test(t)) ? 6 : b <= 15 ? 0 : b <= 30 ? 1 : b <= 45 ? 2 : b <= 60 ? 3 : b <= 75 ? 4 : 5;   // 90+ = stoppage time at the end, shown on its own
+    const BL = ['1–15', '16–30', '31–45+', '46–60', '61–75', '76–90', '90+'];
+    const F = [0,0,0,0,0,0,0], A = [0,0,0,0,0,0,0];
     let pens = 0, ogs = 0, ledN = 0, ledPts = 0, dropped = 0, firstAgainst = { n:0, gf:0, pts:0 };
     const led = [];
     M.forEach(m => {
       const g = GL[m.code];
-      g.f.forEach(t => F[band(parse(t).b)]++);
-      g.a.forEach(t => { const q = parse(t); A[band(q.b)]++; if (q.p) pens++; if (q.og) ogs++; });
+      g.f.forEach(t => F[band(parse(t).b, t)]++);
+      g.a.forEach(t => { const q = parse(t); A[band(q.b, t)]++; if (q.p) pens++; if (q.og) ogs++; });
       const ev = [...g.f.map(t => ({ ...parse(t), s:1, raw:t })), ...g.a.map(t => ({ ...parse(t), s:-1, raw:t }))].sort((x, y) => x.t - y.t);
       const [a, b] = m.score.split('–').map(Number), pts = a > b ? 3 : a === b ? 1 : 0;
       let us = 0, them = 0, wasAhead = null;
@@ -3042,7 +3046,7 @@ Season ↓	Team	After 13	Points then	Finished	Final points
       if (ev.length && ev[0].s < 0) { firstAgainst.n++; firstAgainst.gf += a; firstAgainst.pts += pts; }
       if (wasAhead) { ledN++; ledPts += pts; if (pts < 3) { dropped += 3 - pts; led.push({ m, pts, wasAhead }); } }
     });
-    const tot = A.reduce((x, y) => x + y, 0), second = A[3] + A[4] + A[5], late = A[5], lateF = F[5], early = F[0], earlyA = A[0];
+    const tot = A.reduce((x, y) => x + y, 0), second = A[3] + A[4] + A[5] + A[6], late = A[5] + A[6], lateF = F[5] + F[6], early = F[0], earlyA = A[0];
     const facts = [
       { v:`${A[0] + A[1] + A[2]}–${second}`, k:`conceded, <b>first half – second half</b>` },
       { v:`${lateF}–${late}`, k:`scored – conceded <b>after 75 minutes</b>`, hot: late > lateF },
@@ -3050,7 +3054,7 @@ Season ↓	Team	After 13	Points then	Finished	Final points
       { v:`${firstAgainst.n}`, k:`games the other team scored first. ${firstAgainst.pts} points, ${firstAgainst.gf} Chelsea goals`, hot: firstAgainst.n > 0 && firstAgainst.pts === 0 },
     ];
     $('mins-facts').innerHTML = facts.map(f => `<div class="num${f.hot ? ' hot' : ''}"><div class="v">${esc(f.v)}</div><div class="k">${f.k}</div></div>`).join('');
-    $('mins-lede').textContent = `All ${tot + F.reduce((x, y) => x + y, 0)} league goals this season, by 15-minute spell.`;
+    $('mins-lede').textContent = `All ${tot + F.reduce((x, y) => x + y, 0)} league goals this season, by 15-minute spell. Stoppage time at the end of games has its own bar.`;
     const max = Math.max(...F, ...A, 1);
     $('mins-chart').innerHTML = BL.map((l, i) => `<div class="mb${A[i] === Math.max(...A) ? ' hot' : ''}">
       <div class="up"><span class="n">${F[i]}</span><span class="bar" data-h="${(F[i] / max * 86).toFixed(1)}"></span></div>
