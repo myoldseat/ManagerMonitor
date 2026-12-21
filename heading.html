@@ -7,18 +7,18 @@
 <meta name="description" content="Fourteen games down, 24 to go. Drag the slider and see where Xabi Alonso's Chelsea finish. Based on 200 Premier League team-seasons.">
 <link rel="canonical" href="https://hasxabialonsobeensackedyet.com/heading">
 <meta property="og:title" content="Where is Alonso taking Chelsea? Drag the slider.">
-<meta property="og:description" content="23 points from 15 games. History says 9th. Pick your own path for the last 23.">
+<meta property="og:description" content="23 points from 16 games. History says 10th. Pick your own path for the last 22.">
 <meta property="og:url" content="https://hasxabialonsobeensackedyet.com/heading">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://hasxabialonsobeensackedyet.com/og-heading.png?v=15">
+<meta property="og:image" content="https://hasxabialonsobeensackedyet.com/og-heading.png?v=16">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TheManagerMeter">
 <meta name="twitter:title" content="Where is Alonso taking Chelsea? Drag the slider.">
-<meta name="twitter:description" content="23 points from 15 games. History says 9th. Pick your own path.">
-<meta name="twitter:image" content="https://hasxabialonsobeensackedyet.com/og-heading.png?v=15">
+<meta name="twitter:description" content="23 points from 16 games. History says 10th. Pick your own path.">
+<meta name="twitter:image" content="https://hasxabialonsobeensackedyet.com/og-heading.png?v=16">
 <meta name="theme-color" content="#0d2a9c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d2a9c'/%3E%3Ctext x='50' y='70' font-family='Arial Black,Impact,sans-serif' font-size='52' font-weight='900' text-anchor='middle' fill='%23ff4b3e'%3ENO%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,7 +143,7 @@ body.video .cta{display:block}
   <header class="top">
     <p class="kicker"><a href="/">Has Xabi Alonso been sacked yet?</a> · The Manager Meter</p>
     <h1>Where is Alonso taking Chelsea? <em>Drag it.</em></h1>
-    <p class="lede">23 points from 15 games. 23 to go. Pick a path, or drag the slider, and see where they finish. Built on what 200 Premier League teams did after a start like this.</p>
+    <p class="lede">23 points from 16 games. 22 to go. Pick a path, or drag the slider, and see where they finish. Built on what 200 Premier League teams did after a start like this.</p>
   </header>
   <section id="path">
     <div class="path">
@@ -189,7 +189,7 @@ body.video .cta{display:block}
   if (qs.has('og')) document.body.classList.add('cap','og');
   if (qs.has('video')) document.body.classList.add('cap','video');
   // League results so far, oldest first. Add a letter after each game: W, D or L.
-  const FORM = 'WWLDLWWLWLLLWWD';
+  const FORM = 'WWLDLWWLWLLLWWDL';
   const SITE = {
   PATH: {
     scenarios: [
@@ -200,13 +200,13 @@ body.video .cta{display:block}
     ],
     // hist = average points per game in the rest of the season for that group
     samples: [
-      { id:'all', name:'All 200', n:200, count:{ down:47, same:106, up:47 }, hist:1.384 },
-      { id:'near', name:'22–24 pts', n:23, count:{ down:6, same:13, up:4 }, hist:1.393 },
-      { id:'exact', name:'23 pts', n:10, count:{ down:1, same:7, up:2 }, hist:1.478,
-        teams:[ ['Varsenal 2021/22',69,'5th'], ['Manchester United 2018/19',66,'6th'], ['Liverpool 2025/26',60,'5th'], ['Wolves 2019/20',59,'7th'], ['Brentford 2024/25',56,'10th'], ['Everton 2018/19',54,'8th'], ['Fulham 2024/25',54,'11th'], ['Sunderland 2025/26',54,'7th'], ['Brighton 2025/26',53,'8th'], ['Bournemouth 2018/19',45,'14th'] ] },
+      { id:'all', name:'All 200', n:200, count:{ down:46, same:110, up:44 }, hist:1.385 },
+      { id:'near', name:'22–24 pts', n:33, count:{ down:12, same:18, up:3 }, hist:1.340 },
+      { id:'exact', name:'23 pts', n:12, count:{ down:5, same:5, up:2 }, hist:1.386,
+        teams:[ ['Newcastle 2024/25',66,'5th'], ['West Ham 2020/21',65,'6th'], ['Everton 2016/17',61,'7th'], ['Tottenham 2019/20',59,'6th'], ['Leeds 2020/21',59,'9th'], ['Brentford 2024/25',56,'10th'], ['Brighton 2025/26',53,'8th'], ['Leicester 2017/18',47,'9th'], ['West Brom 2016/17',45,'10th'], ['Bournemouth 2018/19',45,'14th'], ['Everton 2023/24',40,'15th'], ['Tottenham 2024/25',38,'17th'] ] },
     ],
     defaultSample:'near', defaultScenario:'hist',
-    note:'Every Premier League team-season 2016/17 to 2025/26: 200 teams, 3,800 games. First 15 games against the last 23. None of the 23 teams on 22–24 points after 15 finished in the top four. “Same” = within ±0.30 points a game. Data: OpenFootball. History, not a forecast.',
+    note:'Every Premier League team-season 2016/17 to 2025/26: 200 teams, 3,800 games. First 16 games against the last 22. One of the 33 teams on 22–24 points after 16 finished in the top four. “Same” = within ±0.30 points a game. Everton 2023/24 shown after their points deduction. Data: OpenFootball. History, not a forecast.',
     // rough PL points by finishing position, recent seasons
     typical:[91,84,75,70,67,63,60,57,54,51,49,47,45,43,41,38,35,32,27,20],
   }

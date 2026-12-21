@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chelsea FC Injury Tracker 2025–26 | hasxabialonsobeensackedyet.com</title>
-  <meta name="description" content="Every Chelsea FC injury in the 2025–26 season tracked. Club World Cup to now. Days lost, games missed, injury type — player by player.">
+  <title>Chelsea FC Injury Tracker 2026/27 | hasxabialonsobeensackedyet.com</title>
+  <meta name="description" content="Every Chelsea injury in 2026/27 under Xabi Alonso. Days lost, games missed, injury type, player by player.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hasxabialonsobeensackedyet.com/injuries">
 
@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@TheManagerMeter">
   <meta name="twitter:creator" content="@TheManagerMeter">
-  <meta name="twitter:image" content="https://hasxabialonsobeensackedyet.com/og.jpg">  <meta property="og:title" content="Chelsea FC Injury Tracker 2025–26">
+  <meta name="twitter:image" content="https://hasxabialonsobeensackedyet.com/og.jpg">  <meta property="og:title" content="Chelsea FC Injury Tracker 2026/27">
   <meta property="og:description" content="Every Chelsea injury this season. Days lost. Games missed. The full damage report.">
   <meta property="og:url" content="https://hasxabialonsobeensackedyet.com/injuries">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d2a9c'/%3E%3Ctext x='50' y='74' font-family='Arial Black,sans-serif' font-size='60' font-weight='900' fill='%23ff4b3e' text-anchor='middle'%3ENO%3C/text%3E%3C/svg%3E">
@@ -143,7 +143,74 @@
     /* ── Footer ── */
     .page-footer{max-width:480px;width:100%;text-align:center;padding:18px 0 0;font-size:.6rem;color:rgba(235,241,255,0.74);border-top:1px solid rgba(169,189,255,0.24);margin-top:16px;line-height:1.8;}
     .page-footer a{color:#a9bdff;text-decoration:none;}
-  </style>
+  
+    /* ── Adaptive layout + readable severity (Dec 2026) ── */
+    .inj-fill{display:none!important;}
+    .inj-row{background:#081a63;border-left-width:4px;}
+    .inj-row:hover{background:#0a1f72;}
+    .inj-tag.current{background:#ff4b3e;color:#fff;border-color:#ff4b3e;}
+    .inj-tag.recovered{background:#4fe39a;color:#06144d;border-color:#4fe39a;}
+    .inj-row.sev-current .inj-days{color:#ff8a80;}
+    .live-counter{background:#081a63;border-color:rgba(255,75,62,.45);}
+    .totals-panel{background:#081a63;}
+    .section-div{grid-column:1/-1;}
+    @media (min-width:760px){
+      .page-hero{max-width:720px;}
+      .summary-bar,.controls,.live-counter,.legend,.page-footer,.totals-panel,.section-div{max-width:1080px;}
+      .summary-bar{grid-template-columns:repeat(5,1fr);gap:10px;}
+      .injury-wrap{max-width:1080px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;}
+      .inj-row{padding:16px 18px;gap:14px;}
+      .inj-name{font-size:1rem;}
+      .inj-type{font-size:.8rem;}
+      .inj-meta{font-size:.74rem;line-height:1.45;}
+      .inj-tag{font-size:.64rem;}
+      .inj-sev{font-size:.8rem;width:44px;}
+      .inj-days{font-size:1.9rem;}
+      .inj-days-lbl,.inj-games{font-size:.66rem;}
+      .legend{font-size:.7rem;justify-content:center;}
+      .page-footer{font-size:.7rem;}
+    }
+    @media (min-width:1100px){
+      .injury-wrap{grid-template-columns:repeat(3,minmax(0,1fr));}
+      .injury-wrap,.summary-bar,.controls,.live-counter,.legend,.page-footer,.totals-panel,.section-div{max-width:1200px;}
+    }
+
+    /* ── Injury corner ── */
+    .corner{width:100%;max-width:1200px;margin:34px 0 8px;}
+    .corner-head{text-align:center;margin-bottom:18px;}
+    .corner-eyebrow{font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#ffc23d;}
+    .corner-title{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(2.2rem,6vw,3.6rem);line-height:.95;text-transform:uppercase;margin:6px 0 8px;}
+    .corner-title span{color:#ff4b3e;}
+    .corner-lede{max-width:640px;margin:0 auto;font-size:.86rem;line-height:1.55;color:rgba(235,241,255,.86);}
+    .corner-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+    @media (min-width:900px){.corner-grid{grid-template-columns:1fr 1fr;}}
+    .ccard{background:#081a63;border:1px solid rgba(169,189,255,.28);border-radius:6px;padding:18px 18px 16px;}
+    .ccard h3{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:2rem;line-height:1;text-transform:uppercase;}
+    .ccard .who{font-size:.76rem;color:#a9bdff;margin:4px 0 14px;}
+    .cstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
+    .cstat{background:#06144d;border-radius:4px;padding:10px 8px;text-align:center;}
+    .cstat b{display:block;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:1.9rem;line-height:1;color:#ff4b3e;}
+    .cstat span{display:block;font-size:.62rem;line-height:1.3;color:rgba(235,241,255,.86);margin-top:4px;}
+    .bars{display:flex;flex-direction:column;gap:7px;margin-bottom:6px;}
+    .bar{display:grid;grid-template-columns:118px 1fr 52px;align-items:center;gap:10px;font-size:.72rem;}
+    .bar .lab b{display:block;color:#fff;font-weight:600;}
+    .bar .lab i{font-style:normal;color:#a9bdff;font-size:.66rem;}
+    .bar .track{height:16px;background:#06144d;border-radius:2px;position:relative;overflow:hidden;}
+    .bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:2px;}
+    .bar.t .fill{background:#ff4b3e;}
+    .bar.o .fill{background:#ffc23d;}
+    .bar.now .fill{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 6px,transparent 6px 12px);}
+    .bar .d{text-align:right;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:1.05rem;color:#fff;}
+    .ckey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.64rem;color:rgba(235,241,255,.8);margin:8px 0 14px;}
+    .ckey i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;}
+    .cfacts{list-style:none;margin:0 0 14px;padding:0;font-size:.78rem;line-height:1.5;color:rgba(235,241,255,.92);}
+    .cfacts li{padding-left:14px;position:relative;margin-bottom:4px;}
+    .cfacts li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;background:#ff4b3e;border-radius:1px;}
+    .cread{background:#fff7d6;color:#06144d;border-radius:4px;padding:12px 14px;font-size:.8rem;line-height:1.5;}
+    .cread .tag{display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:#06144d;color:#ffc23d;padding:2px 7px;border-radius:2px;margin-bottom:6px;}
+    .csrc{font-size:.62rem;color:rgba(235,241,255,.7);margin-top:10px;line-height:1.5;}
+    @media (max-width:420px){.bar{grid-template-columns:96px 1fr 44px;}}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Archivo:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
@@ -159,22 +226,22 @@
 
 <div class="ticker">
   <div class="ticker-inner">
-    <span>CHELSEA INJURY TRACKER 2025–26</span><span class="sep">◆</span>
-    <span class="bad">CLUB WORLD CUP → NOW</span><span class="sep">◆</span>
-    <span class="bad">COLWILL: RETURNED</span><span class="sep">◆</span>
-    <span class="bad">JAMES: RETURNED</span><span class="sep">◆</span>
-    <span class="bad">GARNACHO / NETO / SÁNCHEZ: RETURNING</span><span class="sep">◆</span>
-    <span>GITTENS: SEASON WRECKED</span><span class="sep">◆</span>
-    <span class="bad">MUDRYK: DOPING BAN · SEASON OVER</span><span class="sep">◆</span>
-    <span style="color:#ffc23d;">ENZO FERNÁNDEZ: CLUB SUSPENSION · BACK 13 APR</span><span class="sep">◆</span>
-    <span>CHELSEA INJURY TRACKER 2025–26</span><span class="sep">◆</span>
-    <span class="bad">CLUB WORLD CUP → NOW</span><span class="sep">◆</span>
-    <span class="bad">COLWILL: RETURNED</span><span class="sep">◆</span>
-    <span class="bad">JAMES: RETURNED</span><span class="sep">◆</span>
-    <span class="bad">GARNACHO / NETO / SÁNCHEZ: RETURNING</span><span class="sep">◆</span>
-    <span>GITTENS: SEASON WRECKED</span><span class="sep">◆</span>
-    <span class="bad">MUDRYK: DOPING BAN · SEASON OVER</span><span class="sep">◆</span>
-    <span style="color:#ffc23d;">ENZO FERNÁNDEZ: CLUB SUSPENSION · BACK 13 APR</span><span class="sep">◆</span>
+    <span>CHELSEA INJURY TRACKER 2026/27</span><span class="sep">◆</span>
+    <span class="bad">EMEGHA: HAMSTRING</span><span class="sep">◆</span><span>JOÃO PEDRO: BACK AFTER 9 GAMES</span><span class="sep">◆</span>
+    <span class="bad">JAMES: KNEE SURGERY · BACK JANUARY</span><span class="sep">◆</span>
+    <span class="bad">LACROIX: HAMSTRING TEAR</span><span class="sep">◆</span>
+    <span class="bad">HATO: BACK</span><span class="sep">◆</span>
+    <span>ANSELMINO: INJURED AGAIN</span><span class="sep">◆</span>
+    <span class="bad">GITTENS: BACK</span><span class="sep">◆</span>
+    <span style="color:#ffc23d;">PALMER, ROGERS, NETO: EVERY GAME</span><span class="sep">◆</span>
+    <span>CHELSEA INJURY TRACKER 2026/27</span><span class="sep">◆</span>
+    <span class="bad">EMEGHA: HAMSTRING</span><span class="sep">◆</span><span>JOÃO PEDRO: BACK AFTER 9 GAMES</span><span class="sep">◆</span>
+    <span class="bad">JAMES: KNEE SURGERY · BACK JANUARY</span><span class="sep">◆</span>
+    <span class="bad">LACROIX: HAMSTRING TEAR</span><span class="sep">◆</span>
+    <span class="bad">HATO: BACK</span><span class="sep">◆</span>
+    <span>ANSELMINO: INJURED AGAIN</span><span class="sep">◆</span>
+    <span class="bad">GITTENS: BACK</span><span class="sep">◆</span>
+    <span style="color:#ffc23d;">PALMER, ROGERS, NETO: EVERY GAME</span><span class="sep">◆</span>
   </div>
 </div>
 
@@ -182,12 +249,13 @@
   <a href="/" class="back-link">← Back to main site</a>
   <div class="page-hero">
     <div class="page-title">DAMAGE<br><span>REPORT</span></div>
-    <div class="page-sub">Chelsea FC · 2025–26 · Club World Cup → May 2026</div>
+    <div class="page-sub">Chelsea FC · 2026/27 · August → December</div>
+    <a href="#injury-corner" style="display:inline-block;margin-top:12px;background:#ffc23d;color:#06144d;font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;text-decoration:none;">Injury corner: Reece &amp; friends ↓</a>
   </div>
 
   <!-- SEO INTRO -->
-  <p style="max-width:480px;width:100%;font-size:.72rem;color:rgba(235,241,255,0.74);line-height:1.6;margin-bottom:14px;text-align:center;">
-    Chelsea FC injury list — 2025–26 season. Every player absence tracked: days lost, games missed, injury type and expected return date. Updated May 2026. From the Club World Cup through the current Premier League campaign.
+  <p style="max-width:640px;width:100%;font-size:.82rem;color:rgba(235,241,255,0.74);line-height:1.6;margin-bottom:14px;text-align:center;">
+    Chelsea injury list, 2026/27. Every absence under Xabi Alonso: days lost, games missed, the injury and the expected return. Updated 21 December 2026, after Villa.
   </p>
 
   <!-- LIVE COUNTER -->
@@ -242,7 +310,7 @@
         <button data-filter="attackers">Attackers</button>
         <button data-filter="repeat">Repeat injuries</button>
         <button data-filter="hamstring">Hamstring</button>
-        <button data-filter="cwc">From Club World Cup</button>
+        
       </div>
     </div>
   </div>
@@ -279,9 +347,78 @@
     <div class="legend-item"><div class="legend-dot" style="background:#4fe39a;"></div>Still out</div>
   </div>
 
+
+  <!-- INJURY CORNER -->
+  <section class="corner" id="injury-corner">
+    <div class="corner-head">
+      <div class="corner-eyebrow">Injury corner</div>
+      <div class="corner-title">Reece <span>&amp; friends</span></div>
+      <p class="corner-lede">Not this season’s list. The long view: every significant absence we could verify for the players Chelsea build around. Red is thigh or hamstring. Bars share one scale, so you can compare them.</p>
+    </div>
+    <div class="corner-grid">
+
+      <article class="ccard">
+        <h3>João Pedro</h3>
+        <div class="who">Striker · 25 · Brighton and Chelsea absences only</div>
+        <div class="cstats">
+          <div class="cstat"><b>3</b><span>thigh-area injuries since Feb 2024</span></div>
+          <div class="cstat"><b>2</b><span>of them in 2026</span></div>
+          <div class="cstat"><b>2</b><span>games between the knee and the thigh</span></div>
+        </div>
+        <div class="bars" data-bars='[
+          ["Hamstring","Feb–Apr 2024 · Brighton",60,"t"],
+          ["Ankle","Sep–Oct 2024 · Brighton",42,"o","~"],
+          ["Ankle","Jan 2025 · Brighton",10,"o"],
+          ["Thigh","Apr 2026 · Chelsea",8,"t"],
+          ["Knee","Sep–Oct 2026 · Chelsea",28,"o"],
+          ["Thigh","Oct 2026 → · Chelsea","2026-10-23","t"]
+        ]'></div>
+        <div class="ckey"><span><i style="background:#ff4b3e"></i>Thigh / hamstring</span><span><i style="background:#ffc23d"></i>Other</span><span><i style="background:repeating-linear-gradient(135deg,#ff4b3e 0 3px,#ff8a80 3px 6px)"></i>Still out, counting</span></div>
+        <ul class="cfacts">
+          <li><b>Feb 2024:</b> hamstring in Brighton’s 4–1 win over Palace. Brighton said they did not know how many weeks he would be out. Back in the squad on 3 April.</li>
+          <li><b>Apr 2026:</b> thigh, under Rosenior. Missed Manchester United and Brighton.</li>
+          <li><b>Sep 2026:</b> sprained knee ligaments against Hull. Pulled out of the Brazil squad, missed Brentford, back for Bournemouth.</li>
+          <li><b>Oct 2026:</b> thigh again, in training the day before Tottenham. Two games after coming back from the knee.</li>
+        </ul>
+        <div class="cread"><span class="tag">Our read · opinion</span><br>Is this turning into Reece James? Not yet. Since 2023 James has had six long hamstring absences and lost about 430 days to them. Pedro has three thigh problems and about 115 days. The worry is the gap: 26 months between the first two, six months between the last two. That is the number to watch.</div>
+        <div class="csrc">Sources: Brighton &amp; Hove Albion, Chelsea FC, SI, Sports Mole, Fantasy Football Scout, ESPN Brasil (via Sports Mole). Day counts are approximate and differ slightly between databases.</div>
+      </article>
+
+      <article class="ccard">
+        <h3>Reece James</h3>
+        <div class="who">Captain · 27 (born 8 Dec 1999) · significant absences since April 2023</div>
+        <div class="cstats">
+          <div class="cstat"><b>6</b><span>long hamstring absences since April 2023</span></div>
+          <div class="cstat"><b>151</b><span>days out for the 2023/24 surgery</span></div>
+          <div class="cstat"><b>145</b><span>matches missed for club and country*</span></div>
+        </div>
+        <div class="bars" data-bars='[
+          ["Hamstring","Apr–Jul 2023",80,"t","~"],
+          ["Hamstring","Aug–Oct 2023",54,"t"],
+          ["Hamstring · surgery","Dec 2023–May 2024",151,"t"],
+          ["Hamstring","Aug–Oct 2024",66,"t"],
+          ["Hamstring","Nov–Dec 2024",38,"t","~"],
+          ["Hamstring","Mar–May 2026",48,"t"],
+          ["Muscle","Sep–Oct 2026",21,"o"],
+          ["Knee · surgery","Oct 2026 →","2026-10-09","o"]
+        ]'></div>
+        <div class="ckey"><span><i style="background:#ff4b3e"></i>Hamstring</span><span><i style="background:#ffc23d"></i>Other</span><span><i style="background:repeating-linear-gradient(135deg,#ffc23d 0 3px,#ffe08a 3px 6px)"></i>Still out, counting</span></div>
+        <ul class="cfacts">
+          <li>A hamstring absence in every season from 2022/23 to 2025/26.</li>
+          <li><b>2023/24:</b> two hamstring spells, then surgery in December. 151 days and 29 games.</li>
+          <li><b>2026/27:</b> a muscle problem in September (missed Brentford), then a knee injury in training before Bournemouth. Minor surgery on 16 Oct, about three months out.</li>
+          <li>Alonso, 20 Nov: Lacroix “has a better chance” than James of being back before the new year.</li>
+        </ul>
+        <div class="cread"><span class="tag">Our read · opinion</span><br>Nobody doubts what he is when he plays. He has had more long hamstring absences since 2023 than Chelsea have had permanent managers. At some point the honest plan is to build the right side for when he isn’t there, because that has been most of the time.</div>
+        <div class="csrc">Sources: Chelsea FC, Flashscore, Soccerway, Sportsdunia, The Athletic (via Daily Cannon), Sky Sports. *145 matches: The Pride of London, Oct 2026. Day counts are approximate and differ between databases; short spells under a week are left out.</div>
+      </article>
+
+    </div>
+  </section>
+
   <div class="page-footer">
-    Sources: Sports Mole · 3 Added Minutes · Yahoo Sports · The Athletic · Chelsea FC · SI.com<br>
-    Days out are approximate. Games missed include all competitions. Updated 13 May 2026.<br>
+    Sources: Chelsea FC · Sports Mole · Evening Standard · BBC Sport · The Athletic · 3 Added Minutes · Sky Sports · SI.com<br>
+    Days out are approximate and counted to 21 Dec 2026. Games missed include the Premier League and the Carabao Cup. Updated 21 Dec 2026.<br>
     Unofficial fan project · Not affiliated with Chelsea FC ·
     <a href="/">← hasxabialonsobeensackedyet.com</a> ·
     <a href="/deals">Deals</a> ·
@@ -291,7 +428,7 @@
 
 
 
-<div style="max-width:480px;margin:18px auto 0;padding-top:12px;border-top:1px solid rgba(169,189,255,0.24);">
+<div style="max-width:1080px;margin:18px auto 0;padding-top:12px;border-top:1px solid rgba(169,189,255,0.24);">
   <div style="font-size:.54rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(235,241,255,0.74);margin-bottom:8px;">Related analysis</div>
   <div style="font-size:.66rem;color:rgba(235,241,255,0.74);line-height:1.7;">Availability is part of the BlueCo equation too. Long contracts, high wages and transfer fees look very different once recurring absences start wiping out minutes and resale confidence.</div>
   <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
@@ -310,339 +447,88 @@
 // cwc: from Club World Cup era
 
 const injuries = [
+  // 2026/27. Games missed = all competitions (Premier League + Carabao Cup) unless stated. Updated 21 Dec 2026.
 
   // ── CURRENTLY OUT ──────────────────────────────────────────
   {
-    name: "Enzo Fernández",
-    pos: "M",
-    injury: "Club suspension — Real Madrid comments",
-    detail: "Rosenior confirmed suspension after Enzo publicly discussed Real Madrid interest during the international break. Misses Port Vale (FA Cup QF, 4 Apr) and Manchester City (PL, 12 Apr). No fine reported. Chelsea's record signing — £107m — unavailable for the two most important games of the run-in.",
-    start: "3 Apr 2026",
-    returnDate: "13 Apr 2026",
-    days: 10,
-    games: 2,
-    severity: "suspended",
-    current: false,
-    suspended: false,
-    repeat: false,
-    cwc: false,
-    hamstring: false,
-    shirtNumber: 8
+    name: "Emanuel Emegha", pos: "A",
+    injury: "Hamstring",
+    detail: "Went off after 26 minutes at the Etihad. Missed Villa at home, leaving Welbeck to start up front again.",
+    start: "12 Dec 2026", returnDate: "Unknown",
+    days: 9, games: 1, current: true, repeat: false, cwc: false, hamstring: true
   },
   {
-    name: "Levi Colwill",
-    pos: "D",
-    injury: "ACL — right knee",
-    detail: "Sustained in preseason training at Cobham, Aug 2025, after Club World Cup. Surgery successful. Returned in May 2026.",
-    start: "4 Aug 2025",
-    returnDate: "4 May 2026",
-    days: 273,
-    games: 50,
-    severity: "critical",
-    current: false,
-    repeat: false,
-    cwc: false,
-    hamstring: false
+    name: "João Pedro", pos: "A",
+    injury: "Thigh strain",
+    detail: "Hurt in training the day before the 0–2 against Tottenham. Last played in the 2–0 win at Everton on 17 Oct. Missed nine games, then came off the bench against Villa on 21 Dec and had a goal ruled out for offside.",
+    start: "23 Oct 2026", returnDate: "21 Dec 2026",
+    days: 59, games: 9, current: false, repeat: false, cwc: false, hamstring: false
   },
   {
-    name: "Mykhailo Mudryk",
-    pos: "A",
-    injury: "Doping ban — banned substance",
-    detail: "Provisionally suspended. For season-damage accounting, counted from the start of the 2025–26 season rather than the original Dec 2024 test date.",
-    start: "1 Jul 2025",
-    returnDate: "Jun 2026",
-    days: 316,
-    games: 55,
-    severity: "current",
-    current: true,
-    repeat: false,
-    cwc: false,
-    hamstring: false
+    name: "Reece James", pos: "D",
+    injury: "Knee — minor surgery",
+    detail: "Hurt in training the day before the 5–1 against Bournemouth (he had also missed Brentford in September). Minor knee surgery on 16 Oct. Expected to be out for around three months. Alonso: Lacroix “has a better chance” of being back before the end of the year than James.",
+    start: "9 Oct 2026", returnDate: "Mid-January 2027",
+    days: 57, games: 10, current: true, repeat: false, cwc: false, hamstring: false
   },
   {
-    name: "Reece James",
-    pos: "D",
-    injury: "Hamstring — right leg",
-    detail: "Felt hamstring at end of Newcastle defeat (14 Mar). Ruled out of England March internationals. Returned by May 2026.",
-    start: "14 Mar 2026",
-    returnDate: "May 2026",
-    days: 55,
-    games: 10,
-    severity: "major",
-    current: false,
-    repeat: false,
-    cwc: false,
-    hamstring: true
+    name: "Maxence Lacroix", pos: "D",
+    injury: "Hamstring tear",
+    detail: "Tore his left hamstring in first-half stoppage time of the Carabao Cup defeat at Liverpool. Reported as a grade three tear. The £52m summer signing was first expected back in January; Alonso has since suggested he could be ahead of schedule.",
+    start: "28 Oct 2026", returnDate: "January 2027, maybe earlier",
+    days: 38, games: 6, current: true, repeat: false, cwc: false, hamstring: true
   },
   {
-    name: "Trevoh Chalobah",
-    pos: "D",
-    injury: "Ankle — stretchered off",
-    detail: "Stretchered off vs PSG (17 Mar). Rosenior 'really worried' but scans showed not as serious as feared. Minor op. ~6 weeks out.",
-    start: "17 Mar 2026",
-    returnDate: "Late Apr 2026",
-    days: 43,
-    games: 8,
-    severity: "current",
-    current: false,
-    repeat: false,
-    cwc: false,
-    hamstring: false
+    name: "Jorrel Hato", pos: "D",
+    injury: "Lower back",
+    detail: "Has not played since the 0–2 against Tottenham on 24 Oct. Return date unknown; listed as out again for Liverpool.",
+    start: "24 Oct 2026", returnDate: "Unknown",
+    days: 42, games: 7, current: true, repeat: false, cwc: false, hamstring: false
   },
   {
-    name: "Filip Jörgensen",
-    pos: "D",
-    injury: "Groin — minor operation",
-    detail: "Sustained groin issue after PSG R16 first leg. Underwent minor surgery. Returned by May 2026.",
-    start: "13 Mar 2026",
-    returnDate: "May 2026",
-    days: 52,
-    games: 9,
-    severity: "major",
-    current: false,
-    repeat: false,
-    cwc: false,
-    hamstring: false
-  },
-  {
-    name: "Jamie Gittens",
-    pos: "A",
-    injury: "Recurring hamstring / shoulder / illness — season wrecked",
-    detail: "Has barely featured since late January. Treat as a season-wrecking recurring absence rather than a single short spell. Rounded tracker total: roughly 25 games missed.",
-    start: "31 Jan 2026",
-    returnDate: "Late May 2026",
-    days: 122,
-    games: 25,
-    severity: "current",
-    current: true,
-    repeat: true,
-    cwc: false,
-    hamstring: true
-  },
-  {
-    name: "Dário Essugo",
-    pos: "M",
-    injury: "Thigh (surgery) + muscle setback",
-    detail: "Thigh injury on Portugal U21 duty Sep 2025 — surgery. Returned to training Nov, then slipped in training Jan. Finally made his Chelsea debut late Mar 2026.",
-    start: "Sep 2025",
-    returnDate: "Mar 2026",
-    days: 195,
-    games: 37,
-    severity: "critical",
-    current: false,
-    repeat: true,
-    cwc: false,
-    hamstring: false
+    name: "Aaron Anselmino", pos: "D",
+    injury: "Injured again — details not given",
+    detail: "Two spells. Out before Manchester United and Sunderland, fit again for his Argentina debut in November, then injured again. Alonso on 4 Dec: “He’s injured again… it’s going to be for a while.” Games counted: the three we can confirm.",
+    start: "Late Oct 2026", returnDate: "“For a while”",
+    days: 30, games: 3, current: true, repeat: false, cwc: false, hamstring: false
   },
 
-  // ── RECOVERED ──────────────────────────────────────────────
+  // ── RECOVERED ─────────────────────────────────────────────
   {
-    name: "Cole Palmer",
-    pos: "A",
-    injury: "Groin — chronic (+ toe)",
-    detail: "Groin tweak vs West Ham pre-season (Aug). Managed it while playing, worsened. Maresca called it chronic. Returned by May 2026.",
-    start: "Apr 2026",
-    returnDate: "May 2026",
-    days: 65,
-    games: 12,
-    severity: "critical",
-    current: false,
-    repeat: false,
-    cwc: false,
-    hamstring: false
+    name: "Jamie Gittens", pos: "A",
+    injury: "Ankle",
+    detail: "Kicked on the ankle in England Under-21s’ 4–2 win over Kazakhstan and left Molineux on crutches. Alonso said in late October he was still “a few weeks” away. Available again for Liverpool. Has not played a Premier League minute this season.",
+    start: "25 Sep 2026", returnDate: "5 Dec 2026",
+    days: 71, games: 9, current: false, repeat: false, cwc: false, hamstring: false
   },
   {
-    name: "Liam Delap",
-    pos: "A",
-    injury: "Hamstring — right leg",
-    detail: "Chasing a long ball vs Fulham (30 Aug 2025). Immediately withdrawn. Out ~10 weeks until Oct/Nov 2025.",
-    start: "30 Aug 2025",
-    returnDate: "Oct 2025",
-    days: 59,
-    games: 11,
-    severity: "major",
-    current: false,
-    repeat: true,
-    cwc: false,
-    hamstring: true
+    name: "Emiliano Martínez", pos: "G",
+    injury: "Broken jaw",
+    detail: "Broke his jaw in the 2–0 win at Everton. Mike Penders started the next three league games: Tottenham, Manchester United and Sunderland. Martínez came back in a protective mask against Leeds on 21 Nov.",
+    start: "17 Oct 2026", returnDate: "21 Nov 2026",
+    days: 35, games: 4, current: false, repeat: false, cwc: false, hamstring: false
   },
   {
-    name: "Liam Delap",
-    pos: "A",
-    injury: "Shoulder — landed awkwardly",
-    detail: "Senesi landed on his shoulder vs Bournemouth (6 Dec 2025). Arm put in sling. Out ~3 weeks.",
-    start: "6 Dec 2025",
-    returnDate: "Jan 2026",
-    days: 21,
-    games: 4,
-    severity: "moderate",
-    current: false,
-    repeat: true,
-    cwc: false,
-    hamstring: false
+    name: "Moisés Caicedo", pos: "M",
+    injury: "Knock in training",
+    detail: "Knock in training before the opener: missed Fulham and Luton. Came off the bench against Brighton and was taken off again after 14 minutes. Missed Varsenal away and Leeds in the Carabao Cup. Alonso: “Probably last week we took him too early and I don’t want to make the same mistake again.”",
+    start: "Aug 2026", returnDate: "Sep 2026",
+    days: 21, games: 4, current: false, repeat: false, cwc: false, hamstring: false
   },
   {
-    name: "Roméo Lavia",
-    pos: "M",
-    injury: "Quadriceps — Club World Cup + recurrence",
-    detail: "Muscle issue from Club World Cup. Brief returns before recurrence vs Qarabag (5 Nov) — quad. Out again ~4–5 weeks. Managing load carefully.",
-    start: "Jun 2025",
-    returnDate: "Jan 2026",
-    days: 120,
-    games: 22,
-    severity: "critical",
-    current: false,
-    repeat: true,
-    cwc: true,
-    hamstring: false
-  },
-  {
-    name: "Benoît Badiashile",
-    pos: "D",
-    injury: "Muscle — Club World Cup + two recurrences",
-    detail: "Picked up unspecified muscle issue at Club World Cup. Returned Oct, re-injured (muscle, missed to Dec). Illness scare Mar 2026.",
-    start: "Jun 2025",
-    returnDate: "Dec 2025",
-    days: 90,
-    games: 17,
-    severity: "critical",
-    current: false,
-    repeat: true,
-    cwc: true,
-    hamstring: false
-  },
-  {
-    name: "Enzo Fernández",
-    pos: "M",
-    injury: "Bone edema — knee",
-    detail: "Admitted he'd been carrying a knee problem for 4 months (Nov 2025). Withdrew from Argentina. Out ~2–3 weeks. Managed back to fitness.",
-    start: "Nov 2025",
-    returnDate: "Dec 2025",
-    days: 21,
-    games: 4,
-    severity: "moderate",
-    current: false,
-    repeat: false,
-    cwc: false,
-    hamstring: false
-  },
-  {
-    name: "Marc Cucurella",
-    pos: "D",
-    injury: "Hamstring — left leg",
-    detail: "Forced off at half-time vs Leeds (10 Feb 2026). Rosenior confirmed hamstring. Missed Hull, Arsenal, Wolves, Wrexham, PSG x2, Newcastle, Everton.",
-    start: "10 Feb 2026",
-    returnDate: "Mar 2026",
-    days: 38,
-    games: 8,
-    severity: "major",
-    current: false,
-    repeat: false,
-    cwc: false,
-    hamstring: true
-  },
-  {
-    name: "Estêvão Willian",
-    pos: "A",
-    injury: "Hamstring / thigh injury — season over",
-    detail: "Late-season hamstring/thigh issue. Treated as season over for tracker purposes, with the run-in counted as the affected spell.",
-    start: "22 Apr 2026",
-    returnDate: "1 Jun 2026",
-    days: 40,
-    games: 6,
-    severity: "current",
-    current: true,
-    repeat: true,
-    cwc: false,
-    hamstring: true
-  },
-  {
-    name: "Pedro Neto",
-    pos: "A",
-    injury: "Groin — international duty",
-    detail: "Groin injury on Portugal duty Nov 2025. Withdrew from squad. Out ~2 weeks. Returned Dec 2025.",
-    start: "Nov 2025",
-    returnDate: "Dec 2025",
-    days: 14,
-    games: 3,
-    severity: "moderate",
-    current: false,
-    repeat: false,
-    cwc: false,
-    hamstring: false
-  },
-  {
-    name: "Andrey Santos",
-    pos: "M",
-    injury: "Knock — unspecified",
-    detail: "Brief knock kept him out late Jan 2026. Short-term absence only.",
-    start: "Jan 2026",
-    returnDate: "Feb 2026",
-    days: 10,
-    games: 2,
-    severity: "minor",
-    current: false,
-    repeat: false,
-    cwc: false,
-    hamstring: false
-  },
-  {
-    name: "Joao Pedro",
-    pos: "A",
-    injury: "Groin — managed",
-    detail: "Carrying groin issue. Managed through fixtures. Returned by May 2026.",
-    start: "April 2025",
-    returnDate: "May 2025",
-    days: 7,
-    games: 2,
-    severity: "minor",
-    current: false,
-    repeat: false,
-    cwc: false,
-    hamstring: false
-  },
-  {
-    name: "Caleb Wiley",
-    pos: "D",
-    injury: "Muscle — unspecified",
-    detail: "Muscle injury late Jan 2026 after recall from Watford loan. Brief absence.",
-    start: "Jan 2026",
-    returnDate: "Feb 2026",
-    days: 14,
-    games: 3,
-    severity: "moderate",
-    current: false,
-    repeat: false,
-    cwc: false,
-    hamstring: false
-  },
-  {
-    name: "Robert Sánchez",
-    pos: "D",
-    injury: "Muscle — unspecified",
-    detail: "Brief muscle issue mid-season. Short absence.",
-    start: "Oct 2025",
-    returnDate: "Nov 2025",
-    days: 14,
-    games: 3,
-    severity: "moderate",
-    current: false,
-    repeat: false,
-    cwc: false,
-    hamstring: false
+    name: "Moisés Caicedo", pos: "M",
+    injury: "Back",
+    detail: "Taken off before half-time in the 1–4 against Leeds. Declared fit for Forest six days later. No games missed this time.",
+    start: "21 Nov 2026", returnDate: "27 Nov 2026",
+    days: 6, games: 0, current: false, repeat: false, cwc: false, hamstring: false
   },
 ];
 
 // ── Iron men — available all season ─────────────────────────────────────────
 const ironMen = [
-  { name: "Moisés Caicedo",     pos: "M", note: "Ever-present engine. Overused if anything." },
-  { name: "Malo Gusto",         pos: "D", note: "Consistent at RB. Illness scare vs PSG but never injured." },
-  { name: "Tosin Adarabioyo",   pos: "D", note: "Reliable cover. No significant absence." },
-  { name: "Jorrel Hato",        pos: "D", note: "Stepped up admirably when others fell. Stayed fit." },
-  { name: "Mamadou Sarr",       pos: "D", note: "Recalled from Strasbourg Feb. No injuries since joining." },
-  { name: "Josh Acheampong",    pos: "D", note: "Academy graduate. Emerged as cover, never missed a beat." },
-  { name: "Marc Guiu",          pos: "A", note: "Recalled from Sunderland. Fit and available throughout." },
-  { name: "Andrey Santos",      pos: "M", note: "Brief knock Jan aside — consistently available." },
+  { name: "Cole Palmer",   pos: "A", note: "Started all 14 league games. Sent off against Tottenham, never injured." },
+  { name: "Morgan Rogers", pos: "M", note: "All 14 league games. The £117m signing has not missed one." },
+  { name: "Pedro Neto",    pos: "A", note: "All 14 league games, every one of them as a starter." },
 ];
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
@@ -654,7 +540,7 @@ function sevLabel(s){
          s === "moderate" ? "MOD" : "MIN";
 }
 
-function posLabel(p){ return p === "D" ? "Defender" : p === "M" ? "Midfielder" : "Attacker"; }
+function posLabel(p){ return p === "G" ? "Goalkeeper" : p === "D" ? "Defender" : p === "M" ? "Midfielder" : "Attacker"; }
 
 function filterMatch(inj, f){
   switch(f){
@@ -662,7 +548,7 @@ function filterMatch(inj, f){
     case "current": return inj.current;
     case "recovered": return !inj.current && !inj.suspended;
     case "critical": return inj.days >= 60;
-    case "defenders": return inj.pos === "D";
+    case "defenders": return inj.pos === "D" || inj.pos === "G";
     case "midfielders": return inj.pos === "M";
     case "attackers": return inj.pos === "A";
     case "repeat": return inj.repeat;
@@ -720,6 +606,7 @@ function mergeInjuriesByPlayer(rows){
     return {
       ...inj,
       severity,
+      spans: inj.startList.map((st, k) => st + " → " + (inj.returnList[k] || "")),
       injury: inj.injuryList.length > 1 ? `${inj.injuryList.length} injuries — ${inj.injuryList.join(" + ")}` : inj.injuryList[0],
       detail: inj.detailList.length > 1 ? inj.detailList.join(" ") : inj.detailList[0],
       start: inj.startList.length > 1 ? `${inj.startList[0]} → ${inj.startList[inj.startList.length - 1]}` : inj.startList[0],
@@ -809,7 +696,7 @@ function render(filter){
       <div class="inj-content">
         <div class="inj-name">${inj.name} <span style="font-size:.6rem;font-weight:400;color:rgba(235,241,255,0.74);">${posLabel(inj.pos)}</span></div>
         <div class="inj-type">${inj.injury}</div>
-        <div class="inj-meta">${tags.join("")} <span>${inj.start} → ${inj.returnDate}</span></div>
+        <div class="inj-meta">${tags.join("")} <span>${inj.spans && inj.spans.length > 1 ? inj.spans.join(" · ") : inj.start + " → " + inj.returnDate}</span></div>
         <div class="inj-meta" style="color:rgba(235,241,255,0.74);font-size:.6rem;margin-top:3px;">${inj.detail}</div>
       </div>
       <div class="inj-stats">
@@ -829,12 +716,12 @@ function render(filter){
         <div class="inj-sev" style="color:#4fe39a;">FIT</div>
         <div class="inj-content">
           <div class="inj-name">${p.name} <span style="font-size:.6rem;font-weight:400;color:rgba(235,241,255,0.74);">${posLabel(p.pos)}</span></div>
-          <div class="inj-meta" style="color:rgba(74,222,128,.5);font-size:.63rem;margin-top:2px;">${p.note}</div>
+          <div class="inj-meta" style="color:#b8f5d3;font-size:.68rem;margin-top:2px;">${p.note}</div>
         </div>
         <div class="inj-stats">
           <div class="inj-days" style="color:#4fe39a;">0</div>
           <div class="inj-days-lbl">days</div>
-          <div class="inj-games" style="color:rgba(74,222,128,.4);">0 games</div>
+          <div class="inj-games" style="color:#8fe8b8;">0 games</div>
         </div>
       </div>`;
     });
@@ -992,5 +879,19 @@ updateLiveCounter();
   <p>Unofficial fan site and satire. Not affiliated with Chelsea FC, BlueCo or Clearlake. Spot a mistake? Tell <a href="https://x.com/TheManagerMeter">@TheManagerMeter</a>.</p>
   <p><a href="/">Home</a> · <a href="/matches/">Matches</a> · <a href="/targets">Targets</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
 </div></footer>
+
+<script>
+(function(){
+  var MAX=160, today=new Date();
+  document.querySelectorAll('.bars[data-bars]').forEach(function(box){
+    JSON.parse(box.getAttribute('data-bars')).forEach(function(r){
+      var now=typeof r[2]==='string', d=now?Math.round((today-new Date(r[2]))/864e5):r[2];
+      var el=document.createElement('div'); el.className='bar '+r[3]+(now?' now':'');
+      el.innerHTML='<div class="lab"><b>'+r[0]+'</b><i>'+r[1]+'</i></div><div class="track"><div class="fill" style="width:'+Math.min(100,d/MAX*100)+'%"></div></div><div class="d">'+(r[4]||'')+d+'d'+(now?'+':'')+'</div>';
+      box.appendChild(el);
+    });
+  });
+})();
+</script>
 </body>
 </html>
