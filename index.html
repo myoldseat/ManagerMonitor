@@ -1377,7 +1377,7 @@ footer a{color:var(--paper)}
     <div class="wrap">
       <div class="sec-head">
         <h2>The chameleon</h2>
-        <p>Thirteen games, thirteen different Chelseas. No plan you could recognise from one week to the next.</p>
+        <p id="cham-lede">Thirteen games, thirteen different Chelseas. No plan you could recognise from one week to the next.</p>
       </div>
       <figure class="cham-quote">
         <blockquote id="cham-quote"></blockquote>
@@ -1390,7 +1390,7 @@ footer a{color:var(--paper)}
           <div id="cham-svg" class="cham-svg"></div>
         </div>
         <div class="panel cham-shapes">
-          <h3>Thirteen games, five systems</h3>
+          <h3 id="cham-count">Thirteen games, five systems</h3>
           <ol id="cham-shapes"></ol>
         </div>
       </div>
@@ -1411,7 +1411,7 @@ footer a{color:var(--paper)}
     <div class="wrap">
       <div class="sec-head">
         <h2>Luckier than they look</h2>
-        <p>Nineteen points from thirteen games looks bad enough. Twenty-four goals conceded. The chances Chelsea create and give away say it should be worse.</p>
+        <p id="xg-lede">Nineteen points from thirteen games looks bad enough. Twenty-four goals conceded. The chances Chelsea create and give away say it should be worse.</p>
       </div>
       <div class="xg">
         <div class="xg-facts" id="xg-facts"></div>
@@ -1513,7 +1513,7 @@ footer a{color:var(--paper)}
     <div class="wrap">
       <div class="sec-head">
         <h2>Thirteen games in</h2>
-        <p>Every Chelsea manager's first thirteen Premier League games since 2004. Nineteen starts. Alonso's is one of the worst.</p>
+        <p>Every Chelsea manager's first thirteen Premier League games since 2004. Nineteen starts. Alonso's is one of the worst. Thirteen is the fair window: Rosenior and Hiddink (2009) never managed more than that. Since game thirteen, Alonso has beaten Liverpool and drawn at City.</p>
       </div>
       <div class="f10">
         <div class="f10-facts" id="f10-facts"></div>
@@ -1603,10 +1603,10 @@ footer a{color:var(--paper)}
       <div class="callouts">
         <div class="panel">
           <h3>Living beyond their means</h3>
-          <p class="sub">Premier League goals vs expected goals, 13 games</p>
-          <div class="big">24 <small>goals from 17.9 xG</small></div>
-          <p>Six goals more than the chances were worth. At the other end it runs the other way: 24 conceded from 20.1 xG against. The finishing is papering over a defence that is worse than its numbers.</p>
-          <p class="muted">Source: match xG as used in Direction of travel (CrunchClash, Opta-based; Leeds from the Premier League, Forest and Palace from FotMob), to 2 Dec 2026.</p>
+          <p class="sub" id="lbm-sub">Premier League goals vs expected goals</p>
+          <div class="big" id="lbm-big"></div>
+          <p id="lbm-p"></p>
+          <p class="muted" id="lbm-src">Source: match xG as used in Direction of travel (CrunchClash, Opta-based; Leeds from the Premier League match centre, later games from FotMob).</p>
         </div>
         <div class="panel">
           <h3>We said it in March</h3>
@@ -1715,6 +1715,7 @@ footer a{color:var(--paper)}
      5. Change LAST_UPDATED.
    The day he goes: set SACKED to true and fill SACKED_DATE.
    ================================================================= */
+function NUMW(n){const a='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');const t={20:'twenty',30:'thirty',40:'forty'};if(n<=20)return a[n];const T=Math.floor(n/10)*10;return t[T]+(n%10?'-'+a[n%10]:'');}
 const SITE = {
   MANAGER: 'Xabi Alonso',
   START: '2026-07-01',             // first day in the job
@@ -1722,16 +1723,16 @@ const SITE = {
   VARSENAL: true,                  // shows every "Arsenal" as "Varsenal"; set false to turn off
   SACKED: false,
   SACKED_DATE: '',
-  LAST_UPDATED: '14 Dec 2026, after Manchester City (A)',
+  LAST_UPDATED: '21 Dec 2026, half-time v Aston Villa (H)',
   /* LIVE: shown as a red strip at the top while a game is on. Set to null after the final whistle. */
-  LIVE: { text:'Full time: Manchester City 3–3 Chelsea', note:'It cancels out', ft:true },
+  LIVE: { text:'Half time: Chelsea 0–2 Aston Villa', note:'Same script', ft:false },
   /* HERO_X: a red X over the hero picture. */
   HERO_X: false,
-  PL_POSITION: '7th',
+  PL_POSITION: '8th',
   PL_POINTS: 23,
   GAP_TO_TOP: 11,
 
-  VERDICT: '<b>It cancels out.</b> Three goals at the Etihad, three conceded. The same XI as against Liverpool, and the better side in the first half. Then Emegha went off with a hamstring injury on 26 minutes, leaving Welbeck, 36, as the only fit senior striker. Ahead 1–0, behind 2–1, ahead 3–2, and then Colwill’s own goal on 84 after a long VAR check for a push by Guéhi. Alonso: a “clear push”, and “VAR has to make the protection.” City had <b>3.12 xG</b> to 1.51. <b>A good point, and two dropped.</b> Villa next, at home.',
+  VERDICT: '<b>Not yet.</b> Half time at Stamford Bridge: Chelsea 0–2 Aston Villa. Alysson twice, both made by Manzambi, the second on the counter from Chelsea’s own corner. Behind by the 9th minute, again. <b>Comfortably beaten at home by Villa in a first half. That is a sackable offence.</b>',
 
   /* MATCHDAY: the latest game, right under the sack odds. live:true shows the LIVE pill. Set MATCHDAY to null to hide it.
      Pitch positions: x 0–100 left to right, y 0–100 top (attack) to bottom (goal). c:'x' = red, c:'g' = green. */
@@ -1797,6 +1798,9 @@ const SITE = {
 
   /* on:false = switched off: ready to count, or an old incident that has faded. Flip to on:true to count it. */
   PRESSURE: [
+    { dir:'up',   pts:10, what:'Two down at home to Villa',          ev:'21 Dec · Alysson 9′ and 37′, both set up by Manzambi · half-time, live' },
+    { dir:'up',   pts:5,  what:'Behind by the 9th minute again',     ev:'A ball to the back post, Chavarría beaten, through Martínez’s glove. Same pattern as the Etihad' },
+    { dir:'up',   pts:5,  what:'Caught from his own corner',         ev:'Villa clear a Chelsea corner, Jackson to Manzambi, Alysson scores on the counter' },
     { dir:'down', pts:5,  what:'Three goals at the Etihad',          ev:'12 Dec · Colwill, Rogers, Palmer · Neto two assists' },
     { dir:'up',   pts:5,  what:'Led twice, still drew',              ev:'Ahead at half-time, ahead again on 78. City had 3.12 xG to 1.51' },
     { dir:'down', pts:15, what:'Beat Liverpool 3–0',                 ev:'5 Dec · Caicedo, Emegha, Estêvão · Liverpool held to 0.05 xG, down to ten from the 60th minute' },
@@ -1869,18 +1873,18 @@ const SITE = {
 
   /* gd is optional: leave it out and the column hides */
   TABLE: [
-    { pos:1,  team:'Varsenal',        p:15, gd:'+13', pts:34 },
-    { pos:2,  team:'Manchester City', p:15, gd:'+10', pts:28 },
-    { pos:3,  team:'Brighton',        p:15, gd:'+17', pts:27 },
-    { pos:4,  team:'Liverpool',       p:15, gd:'+6',  pts:26 },
-    { pos:5,  team:'Brentford',       p:15, gd:'+15', pts:25 },
-    { pos:6,  team:'Leeds',           p:15, gd:'+7',  pts:24 },
-    { pos:7,  team:'Chelsea',         p:15, gd:'+3',  pts:23 },
-    { pos:8,  team:'Aston Villa',     p:15, gd:'+4',  pts:22 },
-    { pos:9,  team:'Newcastle',       p:15, gd:'+1',  pts:22 },
-    { pos:10, team:'Bournemouth',     p:15, gd:'0',   pts:22 },
+    { pos:1,  team:'Varsenal',        p:15, pts:34 },
+    { pos:2,  team:'Manchester City', p:15, pts:28 },
+    { pos:3,  team:'Brighton',        p:15, pts:27 },
+    { pos:4,  team:'Liverpool',       p:15, pts:26 },
+    { pos:5,  team:'Brentford',       p:15, pts:25 },
+    { pos:6,  team:'Leeds',           p:15, pts:24 },
+    { pos:7,  team:'Hull City',       p:15, pts:24 },
+    { pos:8,  team:'Chelsea',         p:15, pts:23 },
+    { pos:9,  team:'Aston Villa',     p:15, pts:22 },
+    { pos:10, team:'Newcastle',       p:15, pts:22 },
   ],
-  TABLE_NOTE: 'After gameweek 15 (Hull v Tottenham still to play on 14 Dec). Chelsea 7th, 11 points behind Varsenal and one point off 5th · the line marks 5th, a Champions League place if England keep their extra spot',
+  TABLE_NOTE: 'After gameweek 15. Hull beat Tottenham on Monday night and went past Chelsea. Chelsea 8th, 11 points behind Varsenal and two off 5th · the line marks 5th, a Champions League place if England keep their extra spot',
 
   FIXTURES: [
     { date:'2026-12-21', opp:'Aston Villa',       venue:'H', comp:'Premier League' },
@@ -2111,7 +2115,7 @@ const SITE = {
     rows:[
       { c:'No identity', both:true,
         m:'No consistent attacking patterns. Leaned on individual quality to bail the team out.', md:'r/realmadrid, 11 Jan 2026',
-        ch:'Five systems in thirteen games. Possession anywhere from 26% to 73%.', chd:'See “The chameleon”' },
+        ch:'Five systems in fifteen league games. Possession anywhere from 26% to 73%.', chd:'See “The chameleon”' },
       { c:'Formation roulette', both:true,
         m:'A dull 3-5-2 that made almost no chances.', md:'r/realmadrid, 24 Oct 2026',
         ch:'A 3-4-3 for five games, then 4-4-2, a hybrid, a strikerless 4-4-2 and a 4-3-3.', chd:'Last Word on Sports, FourFourTwo' },
@@ -2431,7 +2435,8 @@ Season ↓	Team	After 15	Points then	Finished	Final points
     { t:'CITY’S THIRD: VAR CHECKS A PUSH BY GUÉHI. IT STANDS', c:'bad' },
     { t:'CITY xG 3.12, CHELSEA 1.51', c:'bad' },
     { t:'UNBEATEN IN THREE LEAGUE GAMES', c:'' },
-    { t:'7TH, 11 POINTS OFF THE TOP, ONE OFF 5TH', c:'' },
+    { t:'8TH, 11 POINTS OFF THE TOP, TWO OFF 5TH', c:'' },
+    { t:'PROMOTED HULL NOW ABOVE CHELSEA', c:'bad' },
     { t:'SACK ODDS: OUT TO 8/1, JOINT FOURTH (BETVICTOR)', c:'' },
     { t:'NEXT: ASTON VILLA AT HOME, 21 DECEMBER', c:'' },
     { t:'27 CONCEDED IN 15 GAMES', c:'bad' },
@@ -3227,7 +3232,7 @@ Season ↓	Team	After 15	Points then	Finished	Final points
   /* Madrid warned us */
   if (SITE.DEJA && $('deja-list')) {
     const D = SITE.DEJA, both = D.rows.filter(r => r.both).length;
-    $('deja-score').innerHTML = `<b>${both}/${D.rows.length}</b><span>of the complaints Madrid fans made about Alonso are already being made at Chelsea. <strong>After thirteen games.</strong></span>`;
+    $('deja-score').innerHTML = `<b>${both}/${D.rows.length}</b><span>of the complaints Madrid fans made about Alonso are already being made at Chelsea. <strong>After ${NUMW(SITE.XG.matches.length)} games.</strong></span>`;
     $('deja-list').innerHTML = D.rows.map(r => `<li class="${r.both ? 'both' : 'notyet'}">
       <span class="c"><i>${r.both ? 'Both' : 'Not yet'}</i>${esc(r.c)}</span>
       <span class="m">${esc(r.m)}${r.md ? `<small>${esc(r.md)}</small>` : ''}</span>
@@ -4078,6 +4083,36 @@ Season ↓	Team	After 15	Points then	Finished	Final points
     [150, 600, 1200, 2500].forEach(t => setTimeout(go, t));
     addEventListener('load', () => { setTimeout(go, 50); setTimeout(go, 700); });
   }
+})();
+</script>
+
+<script>
+/* Live counts: words that used to be typed by hand ("thirteen games") now follow the data. */
+function NUMW(n){const a='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');const t={20:'twenty',30:'thirty',40:'forty'};if(n<=20)return a[n];const T=Math.floor(n/10)*10;return t[T]+(n%10?'-'+a[n%10]:'');}
+(function(){
+  try{
+    const cap=w=>w[0].toUpperCase()+w.slice(1), $=id=>document.getElementById(id);
+    const M=SITE.XG.matches, n=M.length, N=NUMW(n);
+    let gf=0,ga=0,xg=0,xa=0,pts=0;
+    M.forEach(m=>{const [a,b]=m.score.split('–').map(Number);gf+=a;ga+=b;xg+=m.xg;xa+=m.xga;pts+=m.res==='W'?3:m.res==='D'?1:0;});
+    const f=k=>k<2?1:k*f(k-1), pois=(l,k)=>Math.exp(-l)*l**k/f(k);
+    const xp=(a,b)=>{let w=0,d=0;for(let i=0;i<10;i++)for(let j=0;j<10;j++){const p=pois(a,i)*pois(b,j);if(i>j)w+=p;else if(i===j)d+=p;}return 3*w+d;};
+    const xpts=M.reduce((s,m)=>s+xp(m.xg,m.xga),0);
+    const shapes=new Set(M.map(m=>m.shape.replace(/^→\s*/,''))).size;
+    const poss=M.map(m=>m.poss);
+    const K=SITE.KEEPERS.starts, kg=Object.keys(K).length, kn=new Set(Object.values(K)).size;
+    if($('gk-lede')) $('gk-lede').textContent=`${cap(NUMW(kn))} goalkeepers in ${NUMW(kg)} league games.`;
+    if($('cham-lede')) $('cham-lede').textContent=`${cap(N)} games, ${NUMW(shapes)} systems. For most of the autumn, no plan you could recognise from one week to the next.`;
+    if($('cham-count')) $('cham-count').textContent=`${cap(N)} games, ${NUMW(shapes)} systems`;
+    if($('xg-lede')) $('xg-lede').textContent=`${cap(NUMW(pts))} points from ${N} games. ${cap(NUMW(ga))} goals conceded. The chances Chelsea create and give away say it should be about ${Math.round(xpts)} points.`;
+    const d=gf-xg, da=ga-xa;
+    if($('lbm-sub')) $('lbm-sub').textContent=`Premier League goals vs expected goals, ${n} games`;
+    if($('lbm-big')) $('lbm-big').innerHTML=`${gf} <small>goals from ${xg.toFixed(1)} xG</small>`;
+    if($('lbm-p')) $('lbm-p').textContent=`${d>=0?cap(NUMW(Math.round(d)))+' goals more':cap(NUMW(Math.round(-d)))+' goals fewer'} than the chances were worth. At the other end: ${ga} conceded from ${xa.toFixed(1)} xG against. ${da>0?'The finishing is papering over a defence that is worse than its numbers.':'The defence is doing no worse than its numbers.'}`;
+    if($('lbm-src')) $('lbm-src').textContent+=` To ${SITE.LAST_UPDATED.split(',')[0]}.`;
+    // "The case" row that quotes the systems count
+    document.querySelectorAll('*').forEach(el=>{ if(el.children.length===0 && /Five systems in thirteen games/.test(el.textContent)) el.textContent=`${cap(NUMW(shapes))} systems in ${N} games. Possession anywhere from ${Math.min(...poss)}% to ${Math.max(...poss)}%.`; });
+  }catch(e){ console.error(e); }
 })();
 </script>
 <script src="tactics.js"></script>
