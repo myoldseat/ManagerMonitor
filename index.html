@@ -310,6 +310,37 @@ section{padding:56px 0;border-top:1px solid var(--line)}
 .f10-list li.me{border-top-color:transparent}
 .f10-list li.me + li{border-top-color:transparent}
 .f10-src{margin-top:12px;font-size:12px}
+/* same N games, four seasons */
+.sd-main{position:relative}
+.sd-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+.sd-head .f10-tabs{margin:0}
+.sd-wrap{position:relative;margin-top:8px;touch-action:pan-y}
+.sd-svg{width:100%;height:auto;display:block;overflow:visible;cursor:crosshair}
+.sd-svg text{font-family:var(--body);font-size:13px;fill:var(--sky)}
+.sd-svg .lab{font-family:var(--display);font-weight:800;font-size:17px}
+.sd-tip{position:absolute;top:0;pointer-events:none;background:rgba(6,20,77,.96);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:190px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px;z-index:3}
+.sd-tip h4{margin:0 0 6px;font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.02em;color:var(--paper)}
+.sd-tip .r{display:grid;grid-template-columns:10px auto 1fr;gap:4px 8px;align-items:baseline;padding:3px 0}
+.sd-tip .r i{width:10px;height:10px;border-radius:50%;align-self:center}
+.sd-tip .r b{font-family:var(--display);font-weight:900;font-size:19px;color:var(--paper)}
+.sd-tip .r span{color:var(--sky);font-size:12px;text-align:right;white-space:nowrap}
+.sd-tip .r.me b{color:var(--red)}
+.sd-tip .r .W{color:var(--green)}.sd-tip .r .D{color:var(--amber)}.sd-tip .r .L{color:var(--red)}
+@media (max-width:519px){.sd-tip{position:static;margin-top:10px;min-width:0}}
+.sd-keys{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13px;color:var(--sky)}
+.sd-keys i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.sd-keys .me{color:var(--paper);font-weight:700}
+.sd-below{display:grid;gap:16px;margin-top:16px}
+@media (min-width:860px){.sd-below{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}}
+.sd-facts{display:grid;gap:12px}
+@media (min-width:560px) and (max-width:859px){.sd-facts{grid-template-columns:1fr 1fr 1fr}}
+.sd-facts .num.hot .v{color:var(--red)}
+.sd-facts .num .k b{color:var(--paper)}
+.sd-tbl{width:100%;border-collapse:separate;border-spacing:4px;margin-top:6px;font-variant-numeric:tabular-nums}
+.sd-tbl th{font-size:12px;font-weight:600;color:var(--sky);text-align:center;padding:2px 4px;border:0}
+.sd-tbl th.me{color:var(--red)}
+.sd-tbl td{text-align:center;font-family:var(--display);font-weight:800;font-size:20px;border-radius:8px;padding:6px 4px;border:0}
+.sd-tbl td.m{text-align:left;font-family:var(--body);color:var(--sky);font-size:13px;font-weight:600;background:none}
 .f10-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--blue-ink);border:1px solid var(--line);margin-bottom:14px}
 .f10-tabs button{font:inherit;font-size:13px;font-weight:600;color:var(--sky);background:transparent;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
 .f10-tabs button[aria-selected="true"]{background:var(--paper);color:var(--blue-ink)}
@@ -488,11 +519,13 @@ section{padding:56px 0;border-top:1px solid var(--line)}
 .xg-src{font-size:12px;margin-top:8px}
 .xg-bang{font-family:var(--display);font-weight:900;font-size:28px;line-height:1;height:28px;color:var(--red)}
 .xg-col.bat{background:linear-gradient(180deg,rgba(255,75,62,.16),rgba(255,75,62,.04));border-radius:10px;box-shadow:inset 0 0 0 1.5px rgba(255,75,62,.55)}
-.xg-col.bat .xg-d{background:var(--red);color:#fff;border-radius:6px;padding:1px 6px}
+.xg-col.bat .xg-d{background:var(--red);color:#fff;border-radius:6px;padding:0 6px}
 .xg-col.bat .xg-bang{animation:bang 1.6s ease-in-out infinite}
 @keyframes bang{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
 @media (prefers-reduced-motion:reduce){.xg-col.bat .xg-bang{animation:none}}
-.xg-d{font-family:var(--display);font-weight:900;font-size:15px;margin-top:6px;font-variant-numeric:tabular-nums}
+.xg-d{font-family:var(--display);font-weight:900;font-size:15px;margin-top:6px;font-variant-numeric:tabular-nums;height:20px;line-height:20px;display:inline-block;white-space:nowrap}
+.xg-d.zero{color:var(--sky)}
+.xg-opp,.xg-score,.xg-poss{white-space:nowrap}
 .xg-d.pos{color:var(--green)}.xg-d.neg{color:var(--red)}
 .xg-mgr{margin-top:16px}
 .xg-bad{margin-top:16px}
@@ -540,7 +573,8 @@ section{padding:56px 0;border-top:1px solid var(--line)}
 .mgr-row.me .nm{color:var(--red)}
 .mgr-row.me .l i,.mgr-row.me .r i{opacity:1}
 @media (max-width:620px){.mgr-axis,.mgr-row{grid-template-columns:96px 1fr 1fr 44px;gap:0 6px}.mgr-row .nm{font-size:12.5px}.mgr-row .l b,.mgr-row .r b{font-size:14px;padding:0 4px}.mgr-row .ppg b{font-size:15px}}
-@media (max-width:520px){.xg-d{font-size:11px;letter-spacing:-.02em}.xg-col.bat .xg-d{padding:1px 2px}.xg-bang{font-size:20px;height:20px}.xg-plot{gap:3px}.xg-score{font-size:13px}.xg-up,.xg-dn{height:80px}.xg-v{font-size:10px}.xg-opp{font-size:10px}.xg-poss{font-size:10px;padding:1px 2px}}
+.xg-swipe{display:none;font-size:12px;color:var(--sky);margin:10px 0 0;text-align:right}
+@media (max-width:520px){.xg-d{font-size:13px;height:18px;line-height:18px}.xg-col.bat .xg-d{padding:0 4px}.xg-bang{font-size:20px;height:20px}.xg-plot{gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:thin}.xg-col{flex:0 0 40px;min-width:40px}.xg-score{font-size:14px}.xg-up,.xg-dn{height:80px}.xg-v{font-size:11px}.xg-opp{font-size:11px}.xg-poss{font-size:10px;padding:1px 3px}.xg-swipe{display:block}}
 
 /* Direction of travel */
 .dir-grid{display:grid;gap:16px}
@@ -1176,7 +1210,7 @@ footer a{color:var(--paper)}
       <div class="shot-foot"><span id="md-src"></span><span class="url">hasxabialonsobeensackedyet.com</span></div>
     </div>
     <section class="tac" id="tactics" data-tactics="liverpool-home"></section>
-    <p class="md-more"><a href="/matches/villa-home">Villa match report →</a> · <a href="/matches/liverpool-home">Liverpool report</a> · <a href="/matches/">All match reports</a></p>
+    <p class="md-more"><a href="/matches/">All match reports →</a> · <a href="/matches/liverpool-home">Liverpool report</a></p>
   </div>
 </section>
 
@@ -1184,7 +1218,7 @@ footer a{color:var(--paper)}
     <div class="wrap">
       <div class="sec-head">
         <h2>Where this is heading</h2>
-        <p>Sixteen games down, 22 to go, on 23 points. One of the 33 teams on 22–24 points after sixteen games finished in the top four. Pick a path, or drag the slider. Based on what 200 Premier League teams did after a start like this.</p>
+        <p>Seventeen games down, 21 to go, on 26 points. Four of the 21 teams on 25–27 points after seventeen games finished in the top four. Pick a path, or drag the slider. Based on what 200 Premier League teams did after a start like this.</p>
       </div>
       <div class="path">
         <div class="panel path-chart">
@@ -1424,6 +1458,7 @@ footer a{color:var(--paper)}
             </div>
           </div>
           <div class="xg-plot" id="xg-plot"></div>
+          <p class="xg-swipe" aria-hidden="true">← Swipe for all games. Latest on the right.</p>
           <p class="xg-call" id="xg-call"></p>
         </div>
       </div>
@@ -1513,7 +1548,7 @@ footer a{color:var(--paper)}
     <div class="wrap">
       <div class="sec-head">
         <h2>Thirteen games in</h2>
-        <p>Every Chelsea manager's first thirteen Premier League games since 2004. Nineteen starts. Alonso's is one of the worst. Thirteen is the fair window: Rosenior and Hiddink (2009) never managed more than that. Since game thirteen, Alonso has beaten Liverpool, drawn at City and lost at home to Villa.</p>
+        <p>Every Chelsea manager's first thirteen Premier League games since 2004. Nineteen starts. Alonso's is one of the worst. Thirteen is the fair window: Rosenior and Hiddink (2009) never managed more than that. Since game thirteen, Alonso has beaten Liverpool, drawn at City, lost at home to Villa and won at Coventry.</p>
       </div>
       <div class="f10">
         <div class="f10-facts" id="f10-facts"></div>
@@ -1531,11 +1566,43 @@ footer a{color:var(--paper)}
     </div>
   </section>
 
+  <section id="same-date">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Seventeen games, four seasons</h2>
+        <p>Chelsea’s first 17 league games in each of the last four seasons. Same number of games for everyone. Maresca tightened the defence from one season to the next. Under Alonso it has come apart.</p>
+      </div>
+      <div class="panel sd-main">
+        <div class="sd-head">
+          <div>
+            <h3 id="sd-h">Goals conceded, game by game</h3>
+            <p class="sub">Running total after each of the first 17 league games. Point at the chart for every game.</p>
+          </div>
+          <div class="f10-tabs" role="tablist" id="sd-tabs">
+            <button type="button" role="tab" data-m="ga" aria-selected="true">Conceded</button>
+            <button type="button" role="tab" data-m="pts" aria-selected="false">Points</button>
+            <button type="button" role="tab" data-m="gf" aria-selected="false">Scored</button>
+          </div>
+        </div>
+        <div class="sd-wrap" id="sd-wrap"><div id="sd-chart"></div><div class="sd-tip" id="sd-tip" hidden></div></div>
+        <div class="sd-keys" id="sd-keys"></div>
+      </div>
+      <div class="sd-below">
+        <div class="sd-facts" id="sd-facts"></div>
+        <div class="panel">
+          <h3>Points by month</h3>
+          <table class="sd-tbl" id="sd-tbl"></table>
+          <p class="muted" style="font-size:12px;margin-top:10px">Premier League only. First 17 league games of each season: Pochettino 2023/24 (to 16 Dec 2023), Maresca 2024/25 (to 22 Dec 2024), Maresca 2025/26 (to 20 Dec 2025), Alonso 2026/27 (to 27 Dec 2026). *December: games up to the 17th only. Results: Premier League match records.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="five-days">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Saved in stoppage time</h2>
-        <p>Three league defeats in a row, then 45 minutes behind at home to the bottom club. Two goals in stoppage time, both made by the bench.</p>
+        <h2>The last three</h2>
+        <p>A 3–3 at City, beaten at home by ten-man Villa, then a João Pedro hat-trick at Coventry. Four points from nine.</p>
       </div>
       <div class="matches" id="matches"></div>
     </div>
@@ -1606,7 +1673,7 @@ footer a{color:var(--paper)}
           <p class="sub" id="lbm-sub">Premier League goals vs expected goals</p>
           <div class="big" id="lbm-big"></div>
           <p id="lbm-p"></p>
-          <p class="muted" id="lbm-src">Source: match xG as used in Direction of travel (CrunchClash, Opta-based; Leeds from the Premier League match centre, later games from FotMob).</p>
+          <p class="muted" id="lbm-src">Source: match xG as used in Direction of travel (Opta, via FotMob and Sky Sports).</p>
         </div>
         <div class="panel">
           <h3>We said it in March</h3>
@@ -1723,51 +1790,52 @@ const SITE = {
   VARSENAL: true,                  // shows every "Arsenal" as "Varsenal"; set false to turn off
   SACKED: false,
   SACKED_DATE: '',
-  LAST_UPDATED: '21 Dec 2026, after Aston Villa (H)',
+  LAST_UPDATED: '28 Dec 2026, after Coventry (A)',
   /* LIVE: shown as a red strip at the top while a game is on. Set to null after the final whistle. */
-  LIVE: { text:'Full time: Chelsea 0–2 Aston Villa', note:'Same script', ft:true },
+  LIVE: { text:'Full time: Coventry 1–3 Chelsea', note:'João Pedro is back', ft:true },
   /* HERO_X: a red X over the hero picture. */
   HERO_X: false,
-  PL_POSITION: '10th',
-  PL_POINTS: 23,
-  GAP_TO_TOP: 14,
+  PL_POSITION: '8th',
+  PL_POINTS: 26,
+  GAP_TO_TOP: 12,
 
-  VERDICT: '<b>Not yet. He should be.</b> Chelsea 0–2 Aston Villa, at home, against ten men for the last 35 minutes. Alysson scored after nine minutes, again, and then on the counter from Chelsea’s own corner. Chelsea had 68% of the ball, 19 shots and 44 touches in Villa’s box, and still lost the xG, 1.28 to 1.61. Tottenham, Leeds and now Villa have all won at Stamford Bridge this season. Villa did it last Christmas too. Chelsea are 10th on 23 points, below the BlueCo average. <b>Beaten at home by ten-man Villa. That is a sackable offence. He has overstayed his welcome.</b>',
+  VERDICT: '<b>Not yet.</b> Coventry 1–3 Chelsea. A must-win game, and Alonso won it. He set it up well: João Pedro back up front, Palmer and Rogers behind him, Gusto free to push on down the right. João Pedro scored a hat-trick in 62 minutes on his first start since October, and Chelsea had 1.99 xG to Coventry’s 1.35. A first away league win since 17 October. Coventry are a side Chelsea are expected to beat, but after Villa this one had to be won. Chelsea are 8th on 26 points, 12 off the top and two off 5th. <b>Make or break, and he made it. Next: Ipswich away.</b>',
 
   /* MATCHDAY: the latest game, right under the sack odds. live:true shows the LIVE pill. Set MATCHDAY to null to hide it.
      Pitch positions: x 0–100 left to right, y 0–100 top (attack) to bottom (goal). c:'x' = red, c:'g' = green. */
   MATCHDAY: {
     live: false,
-    title: 'Same script',
-    lede: '<b>Full time: Chelsea 0–2 Aston Villa.</b> Palmer started on the bench after a cold, Estêvão started instead. Alysson headed in Manzambi’s cross after nine minutes and scored again on the counter from a Chelsea corner on 37. João Gomes was sent off for a second yellow on 55. Palmer and João Pedro came on together on 62. Chelsea had 68% of the ball and 19 shots, had João Pedro’s goal ruled out for offside, and lost the xG 1.28 to 1.61.',
-    heads: { his:['His XI','green = stood out · red = cost us'], ours:['The obvious XI','Palestra back, Palmer in if fit'] },
+    pitches: false,   // His XI / The obvious XI: only when the line-up is mad. true = show the two pitches below
+    title: 'João Pedro’s day',
+    lede: '<b>Full time: Coventry 1–3 Chelsea.</b> João Pedro started for the first time since October and scored after seven minutes, from Gusto’s low cross after Palmer’s pass. Palmer made the second on 56, after a move with Neto. Rogers played him through for the third on 62. He went off injured four minutes later. Mason-Clark, a substitute, scored on the break on 76, a minute after Alonso’s double change. First away league win since Everton on 17 October.',
+    heads: { his:['His XI','green = stood out · red = cost us'], ours:['The obvious XI','Same again, if João Pedro is fit'] },
     his: [
-      { x:50, y:9,  n:'18', name:'Welbeck' },
-      { x:18, y:29, n:'7',  name:'Neto', note:'7.5, best of ours', c:'g' }, { x:50, y:31, n:'17', name:'Rogers' }, { x:82, y:29, n:'41', name:'Estêvão', note:'beaten for the 2nd' },
-      { x:32, y:52, n:'45', name:'Lavia', note:'off 62′' }, { x:68, y:52, n:'25', name:'Caicedo', note:'7.3', c:'g' },
-      { x:12, y:73, n:'29', name:'Chavarría', note:'beaten for the 1st', c:'r' }, { x:37, y:76, n:'6', name:'Colwill' },
-      { x:63, y:76, n:'34', name:'Acheampong' }, { x:88, y:73, n:'27', name:'Gusto', note:'off 62′' },
-      { x:50, y:92, n:'1', name:'Martínez', note:'1st through his glove', c:'r' },
+      { x:50, y:9,  n:'9',  name:'João Pedro', note:'hat-trick · 9.6', c:'g' },
+      { x:18, y:29, n:'7',  name:'Neto', note:'in the move for the 2nd' }, { x:50, y:31, n:'17', name:'Rogers', note:'made the 3rd · 8.0', c:'g' }, { x:82, y:29, n:'10', name:'Palmer', note:'made the 2nd · 8.1', c:'g' },
+      { x:32, y:52, n:'14', name:'Henderson', note:'off 90+3′' }, { x:68, y:52, n:'25', name:'Caicedo', note:'off 75′' },
+      { x:12, y:73, n:'29', name:'Chavarría' }, { x:37, y:76, n:'5', name:'Lacroix' },
+      { x:63, y:76, n:'34', name:'Acheampong' }, { x:88, y:73, n:'27', name:'Gusto', note:'made the 1st · 7.9', c:'g' },
+      { x:50, y:92, n:'1', name:'Martínez', note:'4 saves' },
     ],
     ours: [
-      { x:50, y:9,  n:'18', name:'Welbeck' },
-      { x:18, y:29, n:'7',  name:'Neto' }, { x:50, y:31, n:'17', name:'Rogers' }, { x:82, y:29, n:'10', name:'Palmer', note:'if fit', c:'g' },
-      { x:32, y:52, n:'45', name:'Lavia' }, { x:68, y:52, n:'25', name:'Caicedo' },
-      { x:12, y:73, n:'29', name:'Chavarría' }, { x:37, y:76, n:'6', name:'Colwill' },
-      { x:63, y:76, n:'34', name:'Acheampong' }, { x:88, y:73, n:'2', name:'Palestra', c:'g' },
+      { x:50, y:9,  n:'9',  name:'João Pedro', note:'if fit', c:'g' },
+      { x:18, y:29, n:'7',  name:'Neto' }, { x:50, y:31, n:'17', name:'Rogers' }, { x:82, y:29, n:'10', name:'Palmer' },
+      { x:32, y:52, n:'14', name:'Henderson' }, { x:68, y:52, n:'25', name:'Caicedo' },
+      { x:12, y:73, n:'29', name:'Chavarría' }, { x:37, y:76, n:'5', name:'Lacroix' },
+      { x:63, y:76, n:'34', name:'Acheampong' }, { x:88, y:73, n:'27', name:'Gusto' },
       { x:50, y:92, n:'1', name:'Martínez' },
     ],
-    duel: { label:'At home to ten men',
-      a:{ name:'Chelsea', note:'68% of the ball · 19 shots · 1.28 xG', goals:0 },
-      b:{ name:'Villa', note:'8 shots · 1.61 xG · ten men from 55′', goals:2, win:true } },
-    bench: '<b>Off the bench:</b> Palmer (62′, for Gusto) and João Pedro (62′, for Lavia), back after eight weeks out. Barco later. João Pedro had a goal ruled out for offside.',
+    duel: { label:'Away at 16th-placed Coventry',
+      a:{ name:'Chelsea', note:'72% of the ball · 13 shots · 1.99 xG', goals:3, win:true },
+      b:{ name:'Coventry', note:'11 shots · 1.35 xG · 27 touches in our box', goals:1 } },
+    bench: '<b>Off the bench:</b> Welbeck (66′, for João Pedro, who went off injured), Fofana (75′, for Gusto), Lavia (75′, for Caicedo), Barco and Quenda (90+3′). Coventry scored a minute after the double change. Estêvão did not get on.',
     facts: [
-      { v:'68%', k:'of the ball. <b>19 shots, 44 touches in Villa’s box</b>, five on target' },
-      { v:'1.28', k:'xG for Chelsea. <b>1.61 for Villa</b>, with 32% of the ball' },
-      { v:'8.4', k:'FotMob rating for <b>Zion Suzuki</b>: five saves' },
-      { v:'3', k:'home defeats this season: <b>Tottenham, Leeds, Villa</b>', hot:true },
+      { v:'3', k:'goals for <b>João Pedro</b> in his first start since October. 9.6 from FotMob' },
+      { v:'1.99', k:'xG for Chelsea. <b>1.35 for Coventry</b>' },
+      { v:'27', k:'touches in Chelsea’s box for Coventry. <b>Chelsea had 18 in theirs</b>', hot:true },
+      { v:'30', k:'league goals conceded. <b>Only four teams have let in more</b>', hot:true },
     ],
-    source: 'Line-up, ratings and stats: FotMob. Goals, cards and VAR: Sky Sports, TNT Sports, NBC Sports, Chelsea FC.',
+    source: 'Line-up, ratings and stats: FotMob. Goals and substitutions: Sky Sports, Chelsea FC, SI, tufutbolero.',
   },
 
 
@@ -1775,14 +1843,14 @@ const SITE = {
 
   /* Sack odds: next Premier League manager to leave. Add a line after each match, newest last. ev = short event label shown on the chart. */
   ODDS_MARKET: 'Next Premier League manager to leave',
-  ODDS_NOTE: 'William Hill on 26 Oct, 28 Nov and 1 Dec, best available price in between. 4 Dec: bookies.com comparison (Betano for Alonso). 6 Dec, 12 Dec and favourites: BetVictor, after the City game (Alonso joint 4th with Arbeloa, 8/1). Sky Bet had him 7/1 on 13 Dec. 21 Dec and favourites: Sky Bet, the day Ipswich sacked Gary O’Neil (Squawka). Shorter odds = closer to the sack.',
+  ODDS_NOTE: 'William Hill on 26 Oct, 28 Nov and 1 Dec, best available price in between. 4 Dec: bookies.com comparison (Betano for Alonso). 6 Dec, 12 Dec and favourites: BetVictor, after the City game (Alonso joint 4th with Arbeloa, 8/1). Sky Bet had him 7/1 on 13 Dec. 21 Dec and favourites: Sky Bet, the day Ipswich sacked Gary O’Neil (Squawka). 27 Dec and favourites: William Hill, before the Coventry game (Squawka). Shorter odds = closer to the sack.',
   /* Who's next: the top of the market today. me:true = Alonso. Set to [] to hide. */
-  ODDS_RACE_DATE: '21 Dec',
+  ODDS_RACE_DATE: '27 Dec',
   ODDS_RACE: [
-    { name:'Régis Le Bris', club:'Sunderland', odds:'13/8' },
-    { name:'Álvaro Arbeloa', club:'Fulham', odds:'5/2' },
-    { name:'Frank Lampard', club:'Coventry', odds:'9/2' },
-    { name:'Xabi Alonso', club:'Chelsea', odds:'13/2', me:true },
+    { name:'Álvaro Arbeloa', club:'Fulham', odds:'1/2' },
+    { name:'Régis Le Bris', club:'Sunderland', odds:'6/1' },
+    { name:'Xabi Alonso', club:'Chelsea', odds:'7/1', me:true },
+    { name:'Frank Lampard', club:'Coventry', odds:'7/1' },
   ],
   ODDS: [
     { date:'2026-10-26', odds:'50/1', label:'After Spurs', ev:'Spurs 0–2' },
@@ -1796,16 +1864,20 @@ const SITE = {
     { date:'2026-12-06', odds:'4/1', label:'After Liverpool', ev:'Liverpool 3–0' },
     { date:'2026-12-12', odds:'8/1', label:'After City', ev:'City 3–3' },
     { date:'2026-12-21', odds:'13/2', label:'Villa day', ev:'O’Neil sacked' },
+    { date:'2026-12-27', odds:'7/1', label:'Before Coventry', ev:'Arbeloa 1/2' },
   ],
 
   /* on:false = switched off: ready to count, or an old incident that has faded. Flip to on:true to count it. */
   PRESSURE: [
+    { dir:'down', pts:10, what:'Won at Coventry',                    ev:'27 Dec · 3–1 · first away league win since 17 October' },
+    { dir:'down', pts:5,  what:'João Pedro back, with a hat-trick',   ev:'7′, 56′, 62′ on his first start since October. Off injured four minutes later' },
+    { dir:'up',   pts:5,  what:'Out-touched in our own box',          ev:'Coventry, 16th, had 27 touches in Chelsea’s box. Chelsea had 18 in theirs' },
     { dir:'up',   pts:10, what:'Lost at home to ten-man Villa',      ev:'21 Dec · 0–2 · Alysson 9′ and 37′ · Villa down to ten from the 55th minute' },
     { dir:'up',   pts:5,  what:'Behind by the 9th minute again',     ev:'A ball to the back post, Chavarría beaten, through Martínez’s glove. The second came on the counter from Chelsea’s own corner' },
-    { dir:'up',   pts:5,  what:'Below the BlueCo average',           ev:'23 points from 16 games: 1.44 a game. BlueCo’s four full seasons: 1.50' },
+    { on:false, dir:'up',   pts:5,  what:'Below the BlueCo average',           ev:'23 points from 16 games: 1.44 a game. Back to 1.53 after Coventry, against 1.50 for BlueCo’s four full seasons' },
     { dir:'down', pts:5,  what:'Three goals at the Etihad',          ev:'12 Dec · Colwill, Rogers, Palmer · Neto two assists' },
     { dir:'up',   pts:5,  what:'Led twice, still drew',              ev:'Ahead at half-time, ahead again on 78. City had 3.12 xG to 1.51' },
-    { dir:'down', pts:15, what:'Beat Liverpool 3–0',                 ev:'5 Dec · Caicedo, Emegha, Estêvão · Liverpool held to 0.05 xG, down to ten from the 60th minute' },
+    { dir:'down', pts:15, what:'Beat Liverpool 3–0',                 ev:'5 Dec · Caicedo, Emegha, Estêvão · Liverpool held to 0.65 xG, down to ten from the 60th minute' },
     { dir:'down', pts:5,  what:'Caicedo back in midfield',           ev:'The fix we asked for. A goal, an assist and 9.2 from FotMob' },
     { on:false, dir:'down', pts:5,  what:'Two league wins in a row',  ev:'Palace, then Liverpool. Six points in four days' },
     { dir:'down', pts:15, what:'Beat Palace at home',                ev:'2–1, 2 Dec · both goals in stoppage time' },
@@ -1862,35 +1934,42 @@ const SITE = {
     { date:'2026-12-05', comp:'PL',  opp:'Liverpool', venue:'H', score:'3–0', result:'W' },
     { date:'2026-12-12', comp:'PL',  opp:'Manchester City', venue:'A', score:'3–3', result:'D' },
     { date:'2026-12-21', comp:'PL',  opp:'Aston Villa', venue:'H', score:'0–2', result:'L' },
+    { date:'2026-12-27', comp:'PL',  opp:'Coventry City', venue:'A', score:'3–1', result:'W' },
   ],
 
   /* Featured match cards (newest first) */
   FEATURED: [
+    { when:'Sunday 27 December · Premier League · Coventry Building Society Arena', home:'Coventry', away:'Chelsea', score:'1–3',
+      events:[ ['7′','Palmer through to Gusto, low cross, João Pedro. 0–1'], ['56′','Palmer and Neto work it, Palmer’s cross, João Pedro again. 0–2'], ['62′','Rogers plays him through after a Coventry mistake. Hat-trick. 0–3'], ['66′','João Pedro off injured. Welbeck on'], ['75′','Fofana and Lavia on for Gusto and Caicedo'], ['76′','Mason-Clark, a substitute, scores on the break. 1–3'] ] },
     { when:'Monday 21 December · Premier League · Stamford Bridge', home:'Chelsea', away:'Villa', score:'0–2',
       events:[ ['9′','Alysson heads in Manzambi’s cross. 0–1'], ['37′','Chelsea corner cleared, Jackson to Manzambi, Alysson on the counter. 0–2'], ['55′','João Gomes sent off for a second yellow, a foul on Caicedo'], ['62′','Palmer and João Pedro on for Gusto and Lavia'], ['64′','Alysson shown a straight red for tripping Chavarría. VAR sends the referee to the monitor: yellow instead'], ['73′','Alysson off for Mbaye'], ['2nd half','João Pedro has a goal ruled out for offside'] ] },
     { when:'Saturday 12 December · Premier League · Etihad Stadium', home:'Man City', away:'Chelsea', score:'3–3',
       events:[ ['20′','Rogers’ free-kick down the right, Neto’s low ball, Colwill scores'], ['26′','Emegha off with a hamstring injury. Welbeck on'], ['52′','Haaland, from Doku’s cross'], ['62′','Ndiaye, from Anderson. City lead 2–1'], ['64′','Henderson on for Welbeck'], ['74′','Rogers heads in Neto’s corner. 2–2'], ['78′','Palmer scores. Flagged offside, given after a VAR check'], ['84′','Martínez claims Gvardiol’s cross and collides with Colwill, under pressure from Guéhi. Own goal. VAR checks offside and a foul, and it stands'] ] },
-    { when:'Saturday 5 December · Premier League · Stamford Bridge', home:'Chelsea', away:'Liverpool', score:'3–0',
-      events:[ ['3′','Van Dijk catches Welbeck in the box. No penalty: VAR says the contact was minimal'], ['17′','Caicedo heads in Neto’s corner'], ['1st half','Kerkez handball claim. VAR: no conclusive evidence'], ['60′','Barcola sent off, a second yellow for a foul on Chavarría'], ['61′','Emegha on for Welbeck'], ['82′','Palmer hits the bar. Emegha scores the rebound'], ['83′','Estêvão on for Palmer'], ['87′','Caicedo wins the ball. Estêvão makes it 3–0'] ] },
   ],
 
   /* gd is optional: leave it out and the column hides */
   TABLE: [
-    { pos:1,  team:'Varsenal',        p:16, gd:'+14', pts:37 },
-    { pos:2,  team:'Manchester City', p:16, gd:'+11', pts:31 },
-    { pos:3,  team:'Brighton',        p:16, gd:'+21', pts:30 },
-    { pos:4,  team:'Liverpool',       p:16, gd:'+7',  pts:29 },
-    { pos:5,  team:'Leeds',           p:16, gd:'+10', pts:27 },
-    { pos:6,  team:'Brentford',       p:16, gd:'+12', pts:25 },
-    { pos:7,  team:'Aston Villa',     p:16, gd:'+6',  pts:25 },
-    { pos:8,  team:'Newcastle',       p:16, gd:'+4',  pts:25 },
-    { pos:9,  team:'Hull City',       p:16, gd:'+6',  pts:24 },
-    { pos:10, team:'Chelsea',         p:16, gd:'+1',  pts:23 },
+    { pos:1,  team:'Varsenal',        p:17, gd:'+14', pts:38 },
+    { pos:2,  team:'Manchester City', p:17, gd:'+12', pts:34 },
+    { pos:3,  team:'Brighton',        p:17, gd:'+25', pts:33 },
+    { pos:4,  team:'Liverpool',       p:17, gd:'+7',  pts:30 },
+    { pos:5,  team:'Aston Villa',     p:17, gd:'+8',  pts:28 },
+    { pos:6,  team:'Leeds',           p:17, gd:'+8',  pts:27 },
+    { pos:7,  team:'Brentford',       p:17, gd:'+12', pts:26 },
+    { pos:8,  team:'Chelsea',         p:17, gd:'+3',  pts:26 },
+    { pos:9,  team:'Hull City',       p:17, gd:'+6',  pts:25 },
+    { pos:10, team:'Newcastle',       p:17, gd:'+3',  pts:25 },
   ],
-  TABLE_NOTE: 'After gameweek 16. Chelsea 10th, 14 points behind Varsenal and four off 5th · the line marks 5th, a Champions League place if England keep their extra spot',
+  TABLE_NOTE: 'After gameweek 17. Chelsea 8th, 12 points behind Varsenal and two off 5th · the line marks 5th, a Champions League place if England keep their extra spot',
 
   FIXTURES: [
-    { date:'2026-12-27', opp:'Coventry City',     venue:'A', comp:'Premier League' },
+    { date:'2026-12-30', opp:'Ipswich Town',      venue:'A', comp:'Premier League' },
+    { date:'2027-01-03', opp:'Newcastle United',  venue:'H', comp:'Premier League' },
+    { date:'2027-01-06', opp:'Crystal Palace',    venue:'A', comp:'Premier League' },
+    { date:'2027-01-10', opp:'Manchester United', venue:'H', comp:'FA Cup' },
+    { date:'2027-01-16', opp:'Sunderland',        venue:'H', comp:'Premier League' },
+    { date:'2027-01-25', opp:'Leeds United',      venue:'A', comp:'Premier League' },
+    { date:'2027-01-30', opp:'Nottingham Forest', venue:'H', comp:'Premier League' },
   ],
 
   /* First thirteen Premier League games of every Chelsea spell since 2004 (data key keeps its old name). me:true = highlighted */
@@ -1934,7 +2013,7 @@ const SITE = {
   },
   KEEPERS: {
     // Who started in goal, by XG.matches code. Add one line per new league game.
-    starts: { FUL:'Sánchez', BHA:'Martínez', VAR:'Martínez', HUL:'Martínez', BRE:'Martínez', BOU:'Martínez', EVE:'Martínez', TOT:'Penders', MUN:'Penders', SUN:'Penders', LEE:'Martínez', NFO:'Martínez', CRY:'Martínez', LIV:'Martínez', MCI:'Martínez', AVL:'Martínez' },
+    starts: { FUL:'Sánchez', BHA:'Martínez', VAR:'Martínez', HUL:'Martínez', BRE:'Martínez', BOU:'Martínez', EVE:'Martínez', TOT:'Penders', MUN:'Penders', SUN:'Penders', LEE:'Martínez', NFO:'Martínez', CRY:'Martínez', LIV:'Martínez', MCI:'Martínez', AVL:'Martínez', COV:'Martínez' },
     who: {
       'Martínez': { full:'Emiliano Martínez', bio:'34 · signed from Villa on 30 Aug, started the same day', c:'#ff8a3d' },
       'Penders':  { full:'Mike Penders', bio:'21 · signed from Genk, back from a loan at Strasbourg', c:'#a9bdff' },
@@ -1946,7 +2025,8 @@ const SITE = {
       TOT:'One of the two goals: Penders punched a cross into his own net.',
       LEE:'Martínez back after his injury. Penders on the bench.',
       CRY:'Spilled Pino’s shot into Mateta’s path for Palace’s goal.',
-      LIV:'Clean sheet. Two saves, Liverpool had 0.05 xG.',
+      LIV:'Clean sheet. Two saves, Liverpool had 0.65 xG.',
+      COV:'Four saves. Beaten by Mason-Clark on the break: 0.41 xG on target.',
       AVL:'Two goals from 1.87 xG on target. Alysson’s header went through his left glove.',
       MCI:'Four saves. Claimed Gvardiol’s cross on 84 and collided with Colwill, who bundled it in. VAR checked for a foul by Guéhi and let it stand.',
     },
@@ -1969,6 +2049,7 @@ const SITE = {
       LEE:{ subs:['22i','64','64','73','73'] },
       NFO:{ subs:['46','56','85','85'], bg:2, note:'Emegha, on for Welbeck at half-time, scored both. He should have started.' },
       CRY:{ subs:['62','62','76','84'], bg:1, ba:2, note:'Estêvão scored the winner. Barco was in both goals: the pass to Acheampong for the equaliser, then the assist for the winner (FotMob). All three came off the bench.' },
+      COV:{ subs:['66i','75','75','90+3','90+3'], note:'João Pedro off injured on 66, Welbeck on. Coventry scored a minute after Fofana and Lavia came on.' },
       AVL:{ subs:['62','62'], note:'Palmer and João Pedro on together on 62, Barco later. João Pedro’s goal ruled out for offside.' },
       MCI:{ subs:['26i','64','76','76'], note:'Emegha off injured on 26. Welbeck, on for him, made way for Henderson on 64. Estêvão’s run led to Palmer’s goal.' },
       LIV:{ subs:['61','73','83','83'], bg:2, note:'Emegha, on for Welbeck, scored the second. Estêvão, on for Palmer, scored the third four minutes later.' },
@@ -2004,11 +2085,12 @@ const SITE = {
         LIV:{ m:83, st:1, g:[], a:0, sh:null, xg:.56, y:1, note:'Hit the woodwork twice' },
         MCI:{ m:90, st:1, g:['78'], a:0, xg:.25, note:'Flagged offside, given after a VAR check' },
         AVL:{ m:28, g:[], a:0, xg:.19, note:'On the bench after a cold. On for Gusto on 62' },
+        COV:{ m:90, st:1, g:[], a:1, note:'Set up the second and started the move for the first. 8.1 from FotMob' },
       } },
     { id:'joao', name:'João Pedro', title:'Chelsea without João Pedro',
       lede:'<b>{G} goals, {A} assists</b> in {apps} games. Chelsea scored {wg} with him in the side, {wo} in the {won} games without him.',
       cards:['g','a','withPG','withoutPG'],
-      source:'FBref, Chelsea FC match reports, FotMob. Muscle injury since 24 October (FotMob).',
+      source:'FBref, Chelsea FC match reports, FotMob. Muscle injury from 24 October (FotMob), back on 21 December. Off injured at Coventry.',
       games:{
         FUL:{ m:90, st:1, g:['1'], a:1 },
         BHA:{ m:90, st:1, g:['32'], a:1, note:'Also an own goal at 63′' },
@@ -2018,6 +2100,7 @@ const SITE = {
         BOU:{ m:72, st:1, g:['46','67'], a:0 },
         EVE:{ m:89, st:1, g:[], a:0 },
         TOT:{ s:'inj' }, MUN:{ s:'inj' }, SUN:{ s:'inj' }, LEE:{ s:'inj' }, NFO:{ s:'inj' }, CRY:{ s:'inj' }, LIV:{ s:'inj' }, MCI:{ s:'inj' }, AVL:{ m:28, g:[], a:0, note:'First game since 17 Oct. Goal ruled out for offside' },
+        COV:{ m:66, st:1, g:['7','56','62'], a:0, note:'Hat-trick on his first start since October. Off injured on 66. 9.6 from FotMob' },
       } },
     { id:'rogers', name:'Rogers', title:'Rogers keeps turning up',
       lede:'<b>{G} goals, {A} assists</b>. Every league game, {mins} of {possible} minutes.',
@@ -2040,6 +2123,7 @@ const SITE = {
         LIV:{ m:90, st:1, g:[], a:0 },
         MCI:{ m:90, st:1, g:['74'], a:0, note:'Headed in Neto’s corner. Also took the free-kick for Colwill’s goal' },
         AVL:{ m:90, st:1, g:[], a:0, xg:.10 },
+        COV:{ m:90, st:1, g:[], a:1, note:'Played João Pedro in for the third. 8.0 from FotMob' },
       } },
     { id:'neto', name:'Neto', title:'Neto, centre-forward?',
       lede:'<b>{G} goals, {A} assist</b> in {apps} games. With no striker fit, Alonso put a winger up front.',
@@ -2062,6 +2146,7 @@ const SITE = {
         LIV:{ m:83, st:1, g:[], a:1, note:'Took the corner for Caicedo’s header' },
         MCI:{ m:90, st:1, g:[], a:2, note:'Assists for Colwill and Rogers. 8.6 from FotMob, best on the pitch' },
         AVL:{ m:90, st:1, g:[], a:0, xg:.25, note:'7.5 from FotMob, Chelsea’s best' },
+        COV:{ m:90, st:1, g:[], a:0, note:'In the move for the second' },
       } },
     { id:'estevao', name:'Estêvão', title:'Where is Estêvão?',
       lede:'<b>{mins} minutes</b> in {n} league games. {starts} starts.',
@@ -2084,6 +2169,7 @@ const SITE = {
         LIV:{ m:7, g:['87'], a:0, note:'On for Palmer on 83 minutes. Scored four minutes later' },
         MCI:{ m:14, g:[], a:0, note:'On for Caicedo on 76. His run inside led to Palmer’s goal' },
         AVL:{ m:90, st:1, g:[], a:0, xg:.17, note:'Started for Palmer. Five shots. Lost Manzambi before the second goal' },
+        COV:{ s:'unused' },
       } },
   ],
   GOALS: {
@@ -2106,8 +2192,9 @@ const SITE = {
       LIV:{ f:['17','82','87'], a:[] },
       MCI:{ f:['20','74','78'], a:['52','62','84og'] },
       AVL:{ f:[], a:['9','37'] },
+      COV:{ f:['7','56','62'], a:['76'] },
     },
-    source:'Goal minutes: FBref match reports; Leeds, Forest, Palace, Liverpool, City and Villa from FotMob.',
+    source:'Goal minutes: FBref match reports; Leeds, Forest, Palace, Liverpool, City, Villa and Coventry from FotMob.',
   },
   ERA: {
     window:10,
@@ -2115,8 +2202,8 @@ const SITE = {
     managers:['Potter','Lampard','Pochettino','Maresca','Rosenior','Alonso'],
     me:'Alonso',
     seasonEnd:{ '2022-23':'12th' },
-    source:'xG: RShiri/XEPL Premier League database, 168 games, 6 Aug 2022 to 21 Dec 2026 (mostly model-estimated, the latest games provider xG; Leeds from the Premier League match centre, Forest, Palace, Liverpool, City and Villa from FotMob). Expected points: our own calculation from each game’s xG. Big seven: Varsenal, Man City, Liverpool, Man United, Tottenham, Newcastle, Villa.',
-    games:[["2022-08-06","Tuchel","Everton","A","1–0",1.81,0.35],["2022-08-14","Tuchel","Tottenham","H","2–2",1.62,1.26],["2022-08-21","Tuchel","Leeds","A","0–3",0.76,2.02],["2022-08-27","Tuchel","Leicester","H","2–1",1.7,1.77],["2022-08-30","Tuchel","Southampton","A","1–2",1.28,1.31],["2022-09-03","Tuchel","West Ham","H","2–1",0.83,1.21],["2022-10-01","Potter","Palace","A","2–1",1.02,0.62],["2022-10-08","Potter","Wolves","H","3–0",2.1,0.72],["2022-10-16","Potter","Villa","A","2–0",1.19,1.97],["2022-10-19","Potter","Brentford","A","0–0",0.62,1.15],["2022-10-22","Potter","Man United","H","1–1",1.15,0.81],["2022-10-29","Potter","Brighton","A","1–4",1.08,2.03],["2022-11-06","Potter","Varsenal","H","0–1",0.21,2.05],["2022-11-12","Potter","Newcastle","A","0–1",0.32,1.21],["2022-12-27","Potter","Bournemouth","H","2–0",1.52,0.39],["2023-01-01","Potter","Forest","A","1–1",0.93,0.83],["2023-01-05","Potter","Man City","H","0–1",0.41,1.6],["2023-01-12","Potter","Fulham","A","1–2",2.36,0.56],["2023-01-15","Potter","Palace","H","1–0",1.66,0.51],["2023-01-21","Potter","Liverpool","A","0–0",1.21,0.79],["2023-02-03","Potter","Fulham","H","0–0",1.07,0.36],["2023-02-11","Potter","West Ham","A","1–1",0.97,0.83],["2023-02-18","Potter","Southampton","H","0–1",1.44,0.48],["2023-02-26","Potter","Tottenham","A","0–2",0.38,0.77],["2023-03-04","Potter","Leeds","H","1–0",1.45,0.58],["2023-03-11","Potter","Leicester","A","3–1",1.28,2.27],["2023-03-18","Potter","Everton","H","2–2",1.74,1.25],["2023-04-01","Potter","Villa","H","0–2",2.22,0.92],["2023-04-04","Saltor","Liverpool","H","0–0",2.1,0.21],["2023-04-08","Lampard","Wolves","A","0–1",0.78,0.39],["2023-04-15","Lampard","Brighton","H","1–2",0.39,2.47],["2023-04-26","Lampard","Brentford","H","0–2",1.1,0.33],["2023-05-02","Lampard","Varsenal","A","1–3",0.93,1.94],["2023-05-06","Lampard","Bournemouth","A","3–1",1.12,1.19],["2023-05-13","Lampard","Forest","H","2–2",1.19,1.4],["2023-05-21","Lampard","Man City","A","0–1",0.97,1.05],["2023-05-25","Lampard","Man United","A","1–4",1.52,4.81],["2023-05-28","Lampard","Newcastle","H","1–1",1.75,1.44],["2023-08-13","Pochettino","Liverpool","H","1–1",1.97,1.24],["2023-08-20","Pochettino","West Ham","A","1–3",1.58,1.73],["2023-08-25","Pochettino","Luton","H","3–0",2.42,0.44],["2023-09-02","Pochettino","Forest","H","0–1",2.57,0.97],["2023-09-17","Pochettino","Bournemouth","A","0–0",1.22,0.97],["2023-09-24","Pochettino","Villa","H","0–1",1.09,0.95],["2023-10-02","Pochettino","Fulham","A","2–0",1.68,0.9],["2023-10-07","Pochettino","Burnley","A","4–1",1.97,0.82],["2023-10-21","Pochettino","Varsenal","H","2–2",1.66,0.71],["2023-10-28","Pochettino","Brentford","H","0–2",1.46,1.88],["2023-11-06","Pochettino","Tottenham","A","4–1",3.87,0.71],["2023-11-12","Pochettino","Man City","H","4–4",3.21,2.92],["2023-11-25","Pochettino","Newcastle","A","1–4",1.01,2.13],["2023-12-03","Pochettino","Brighton","H","3–2",1.91,0.88],["2023-12-06","Pochettino","Man United","A","1–2",1.94,3.91],["2023-12-10","Pochettino","Everton","A","0–2",0.94,1.1],["2023-12-16","Pochettino","Sheffield Utd","H","2–0",2.76,0.35],["2023-12-24","Pochettino","Wolves","A","1–2",1.76,1.31],["2023-12-27","Pochettino","Palace","H","2–1",2.59,0.96],["2023-12-30","Pochettino","Luton","A","3–2",1.28,2.34],["2024-01-13","Pochettino","Fulham","H","1–0",1.94,0.63],["2024-01-31","Pochettino","Liverpool","A","1–4",0.53,3.35],["2024-02-04","Pochettino","Wolves","H","2–4",2.37,2.19],["2024-02-12","Pochettino","Palace","A","3–1",1.44,0.62],["2024-02-17","Pochettino","Man City","A","1–1",1.72,2.24],["2024-03-02","Pochettino","Brentford","A","2–2",1.36,1.67],["2024-03-11","Pochettino","Newcastle","H","3–2",1.41,0.52],["2024-03-30","Pochettino","Burnley","H","2–2",4.08,2.04],["2024-04-04","Pochettino","Man United","H","4–3",3.15,1.57],["2024-04-07","Pochettino","Sheffield Utd","A","2–2",0.61,1.43],["2024-04-15","Pochettino","Everton","H","6–0",3.28,1.26],["2024-04-23","Pochettino","Varsenal","A","0–5",1.32,2.82],["2024-04-27","Pochettino","Villa","A","2–2",1.62,0.53],["2024-05-02","Pochettino","Tottenham","H","2–0",1.92,1.46],["2024-05-05","Pochettino","West Ham","H","5–0",3.43,1.09],["2024-05-11","Pochettino","Forest","A","3–2",1.93,2.3],["2024-05-15","Pochettino","Brighton","A","2–1",1.39,1.17],["2024-05-19","Pochettino","Bournemouth","H","2–1",1.18,2.02],["2024-08-18","Maresca","Man City","H","0–2",0.94,1.14],["2024-08-25","Maresca","Wolves","A","6–2",2.12,2.06],["2024-09-01","Maresca","Palace","H","1–1",2.33,0.51],["2024-09-14","Maresca","Bournemouth","A","1–0",0.92,1.64],["2024-09-21","Maresca","West Ham","A","3–0",2.2,0.77],["2024-09-28","Maresca","Brighton","H","4–2",3.51,1.57],["2024-10-06","Maresca","Forest","H","1–1",2.09,1.46],["2024-10-20","Maresca","Liverpool","A","1–2",1.42,2.23],["2024-10-27","Maresca","Newcastle","H","2–1",1.31,1.62],["2024-11-03","Maresca","Man United","A","1–1",0.92,1.96],["2024-11-10","Maresca","Varsenal","H","1–1",1.14,1.65],["2024-11-23","Maresca","Leicester","A","2–1",2.09,0.98],["2024-12-01","Maresca","Villa","H","3–0",1.47,0.98],["2024-12-04","Maresca","Southampton","A","5–1",5.28,1.63],["2024-12-08","Maresca","Tottenham","A","4–3",2.48,3],["2024-12-15","Maresca","Brentford","H","2–1",2.21,1.63],["2024-12-22","Maresca","Everton","A","0–0",1.31,0.98],["2024-12-26","Maresca","Fulham","H","1–2",1.22,1.59],["2024-12-30","Maresca","Ipswich","A","0–2",1.71,1.59],["2025-01-04","Maresca","Palace","A","1–1",1.29,1.23],["2025-01-14","Maresca","Bournemouth","H","2–2",2.52,1.09],["2025-01-20","Maresca","Wolves","H","3–1",2.79,1.12],["2025-01-25","Maresca","Man City","A","1–3",1.41,2.64],["2025-02-03","Maresca","West Ham","H","2–1",1.33,0.79],["2025-02-14","Maresca","Brighton","A","0–3",0.56,2.19],["2025-02-22","Maresca","Villa","A","1–2",2.1,2.05],["2025-02-25","Maresca","Southampton","H","4–0",2.4,0.67],["2025-03-09","Maresca","Leicester","H","1–0",1.44,0.11],["2025-03-16","Maresca","Varsenal","A","0–1",0.33,0.55],["2025-04-03","Maresca","Tottenham","H","1–0",1.15,1.03],["2025-04-06","Maresca","Brentford","A","0–0",1.16,1.08],["2025-04-13","Maresca","Ipswich","H","2–2",2.45,1.19],["2025-04-20","Maresca","Fulham","A","2–1",0.63,0.28],["2025-04-26","Maresca","Everton","H","1–0",0.78,0.66],["2025-05-04","Maresca","Liverpool","H","3–1",3.3,1.16],["2025-05-11","Maresca","Newcastle","A","0–2",0.63,1.19],["2025-05-16","Maresca","Man United","H","1–0",1.16,0.29],["2025-05-25","Maresca","Forest","A","1–0",1.14,1.26],["2025-08-17","Maresca","Palace","H","0–0",1.5,0.67],["2025-08-22","Maresca","West Ham","A","5–1",3.26,0.82],["2025-08-30","Maresca","Fulham","H","2–0",1.99,1.03],["2025-09-13","Maresca","Brentford","A","2–2",1.44,1.05],["2025-09-20","Maresca","Man United","A","1–2",0.47,1.52],["2025-09-27","Maresca","Brighton","H","1–3",1.71,1.83],["2025-10-04","Maresca","Liverpool","H","2–1",1.1,2.05],["2025-10-18","Maresca","Forest","A","3–0",1.93,1.81],["2025-10-25","Maresca","Sunderland","H","1–2",1.02,1.39],["2025-11-01","Maresca","Tottenham","A","1–0",2.84,0.17],["2025-11-08","Maresca","Wolves","H","3–0",3.33,0.14],["2025-11-22","Maresca","Burnley","A","2–0",1.31,0.5],["2025-11-30","Maresca","Varsenal","H","1–1",0.63,0.86],["2025-12-03","Maresca","Leeds","A","1–3",0.88,1.95],["2025-12-06","Maresca","Bournemouth","A","0–0",0.58,1.33],["2025-12-13","Maresca","Everton","H","2–0",2.06,1.06],["2025-12-20","Maresca","Newcastle","A","2–2",0.92,2.14],["2025-12-27","Maresca","Villa","H","1–2",1.84,2.2],["2025-12-30","Maresca","Bournemouth","H","2–2",2.1,3.42],["2026-01-04","McFarlane","Man City","A","1–1",2.28,0.91],["2026-01-07","McFarlane","Fulham","A","1–2",2.36,0.91],["2026-01-17","Rosenior","Brentford","H","2–0",1.5,1.44],["2026-01-25","Rosenior","Palace","A","3–1",2.53,2.27],["2026-01-31","Rosenior","West Ham","H","3–2",2.8,1.23],["2026-02-07","Rosenior","Wolves","A","3–1",3.36,1.19],["2026-02-10","Rosenior","Leeds","H","2–2",3.54,1.31],["2026-02-21","Rosenior","Burnley","H","1–1",2.11,0.81],["2026-03-01","Rosenior","Varsenal","A","1–2",1.3,1.54],["2026-03-04","Rosenior","Villa","A","4–1",3.12,1.18],["2026-03-14","Rosenior","Newcastle","H","0–1",1.65,0.81],["2026-03-21","Rosenior","Everton","A","0–3",1.05,1.27],["2026-04-12","Rosenior","Man City","H","0–3",0.84,2.1],["2026-04-18","Rosenior","Man United","H","0–1",1.35,0.46],["2026-04-21","Rosenior","Brighton","A","0–3",0.39,2.24],["2026-05-04","McFarlane","Forest","H","1–3",2.21,2.08],["2026-05-09","McFarlane","Liverpool","A","1–1",0.57,0.55],["2026-05-19","McFarlane","Tottenham","H","2–1",0.89,1.51],["2026-05-24","McFarlane","Sunderland","A","1–2",0.97,1.61],["2026-08-24","Alonso","Fulham","A","3–2",2.17,1.24],["2026-08-30","Alonso","Brighton","H","4–3",3.22,1.56],["2026-09-06","Alonso","Varsenal","A","1–2",0.41,1.91],["2026-09-12","Alonso","Hull","H","2–2",1.02,1.81],["2026-09-18","Alonso","Brentford","A","0–3",0.79,2.18],["2026-10-10","Alonso","Bournemouth","H","5–1",1.1,1.38],["2026-10-17","Alonso","Everton","A","2–0",1.47,0.43],["2026-10-24","Alonso","Tottenham","H","0–2",0.47,0.74],["2026-10-31","Alonso","Man United","H","2–0",3.01,1.24],["2026-11-08","Alonso","Sunderland","A","0–1",0.66,2.38],["2026-11-21","Alonso","Leeds","H","1–4",0.56,2.51],["2026-11-27","Alonso","Forest","A","2–3",1.22,1.45],["2026-12-02","Alonso","Palace","H","2–1",1.76,1.27],["2026-12-05","Alonso","Liverpool","H","3–0",2.73,0.05],["2026-12-12","Alonso","Man City","A","3–3",1.51,3.12],["2026-12-21","Alonso","Aston Villa","H","0–2",1.28,1.61]],
+    source:'xG: 169 games, 6 Aug 2022 to 27 Dec 2026. Alonso’s 17 from Opta (FotMob, Sky Sports); the 152 before him from an older database that is being re-checked against Opta, so read the comparison as a guide. Expected points: our own calculation from each game’s xG. Big seven: Varsenal, Man City, Liverpool, Man United, Tottenham, Newcastle, Villa.',
+    games:[["2022-08-06","Tuchel","Everton","A","1–0",1.81,0.35],["2022-08-14","Tuchel","Tottenham","H","2–2",1.62,1.26],["2022-08-21","Tuchel","Leeds","A","0–3",0.76,2.02],["2022-08-27","Tuchel","Leicester","H","2–1",1.7,1.77],["2022-08-30","Tuchel","Southampton","A","1–2",1.28,1.31],["2022-09-03","Tuchel","West Ham","H","2–1",0.83,1.21],["2022-10-01","Potter","Palace","A","2–1",1.02,0.62],["2022-10-08","Potter","Wolves","H","3–0",2.1,0.72],["2022-10-16","Potter","Villa","A","2–0",1.19,1.97],["2022-10-19","Potter","Brentford","A","0–0",0.62,1.15],["2022-10-22","Potter","Man United","H","1–1",1.15,0.81],["2022-10-29","Potter","Brighton","A","1–4",1.08,2.03],["2022-11-06","Potter","Varsenal","H","0–1",0.21,2.05],["2022-11-12","Potter","Newcastle","A","0–1",0.32,1.21],["2022-12-27","Potter","Bournemouth","H","2–0",1.52,0.39],["2023-01-01","Potter","Forest","A","1–1",0.93,0.83],["2023-01-05","Potter","Man City","H","0–1",0.41,1.6],["2023-01-12","Potter","Fulham","A","1–2",2.36,0.56],["2023-01-15","Potter","Palace","H","1–0",1.66,0.51],["2023-01-21","Potter","Liverpool","A","0–0",1.21,0.79],["2023-02-03","Potter","Fulham","H","0–0",1.07,0.36],["2023-02-11","Potter","West Ham","A","1–1",0.97,0.83],["2023-02-18","Potter","Southampton","H","0–1",1.44,0.48],["2023-02-26","Potter","Tottenham","A","0–2",0.38,0.77],["2023-03-04","Potter","Leeds","H","1–0",1.45,0.58],["2023-03-11","Potter","Leicester","A","3–1",1.28,2.27],["2023-03-18","Potter","Everton","H","2–2",1.74,1.25],["2023-04-01","Potter","Villa","H","0–2",2.22,0.92],["2023-04-04","Saltor","Liverpool","H","0–0",2.1,0.21],["2023-04-08","Lampard","Wolves","A","0–1",0.78,0.39],["2023-04-15","Lampard","Brighton","H","1–2",0.39,2.47],["2023-04-26","Lampard","Brentford","H","0–2",1.1,0.33],["2023-05-02","Lampard","Varsenal","A","1–3",0.93,1.94],["2023-05-06","Lampard","Bournemouth","A","3–1",1.12,1.19],["2023-05-13","Lampard","Forest","H","2–2",1.19,1.4],["2023-05-21","Lampard","Man City","A","0–1",0.97,1.05],["2023-05-25","Lampard","Man United","A","1–4",1.52,4.81],["2023-05-28","Lampard","Newcastle","H","1–1",1.75,1.44],["2023-08-13","Pochettino","Liverpool","H","1–1",1.97,1.24],["2023-08-20","Pochettino","West Ham","A","1–3",1.58,1.73],["2023-08-25","Pochettino","Luton","H","3–0",2.42,0.44],["2023-09-02","Pochettino","Forest","H","0–1",2.57,0.97],["2023-09-17","Pochettino","Bournemouth","A","0–0",1.22,0.97],["2023-09-24","Pochettino","Villa","H","0–1",1.09,0.95],["2023-10-02","Pochettino","Fulham","A","2–0",1.68,0.9],["2023-10-07","Pochettino","Burnley","A","4–1",1.97,0.82],["2023-10-21","Pochettino","Varsenal","H","2–2",1.66,0.71],["2023-10-28","Pochettino","Brentford","H","0–2",1.46,1.88],["2023-11-06","Pochettino","Tottenham","A","4–1",3.87,0.71],["2023-11-12","Pochettino","Man City","H","4–4",3.21,2.92],["2023-11-25","Pochettino","Newcastle","A","1–4",1.01,2.13],["2023-12-03","Pochettino","Brighton","H","3–2",1.91,0.88],["2023-12-06","Pochettino","Man United","A","1–2",1.94,3.91],["2023-12-10","Pochettino","Everton","A","0–2",0.94,1.1],["2023-12-16","Pochettino","Sheffield Utd","H","2–0",2.76,0.35],["2023-12-24","Pochettino","Wolves","A","1–2",1.76,1.31],["2023-12-27","Pochettino","Palace","H","2–1",2.59,0.96],["2023-12-30","Pochettino","Luton","A","3–2",1.28,2.34],["2024-01-13","Pochettino","Fulham","H","1–0",1.94,0.63],["2024-01-31","Pochettino","Liverpool","A","1–4",0.53,3.35],["2024-02-04","Pochettino","Wolves","H","2–4",2.37,2.19],["2024-02-12","Pochettino","Palace","A","3–1",1.44,0.62],["2024-02-17","Pochettino","Man City","A","1–1",1.72,2.24],["2024-03-02","Pochettino","Brentford","A","2–2",1.36,1.67],["2024-03-11","Pochettino","Newcastle","H","3–2",1.41,0.52],["2024-03-30","Pochettino","Burnley","H","2–2",4.08,2.04],["2024-04-04","Pochettino","Man United","H","4–3",3.15,1.57],["2024-04-07","Pochettino","Sheffield Utd","A","2–2",0.61,1.43],["2024-04-15","Pochettino","Everton","H","6–0",3.28,1.26],["2024-04-23","Pochettino","Varsenal","A","0–5",1.32,2.82],["2024-04-27","Pochettino","Villa","A","2–2",1.62,0.53],["2024-05-02","Pochettino","Tottenham","H","2–0",1.92,1.46],["2024-05-05","Pochettino","West Ham","H","5–0",3.43,1.09],["2024-05-11","Pochettino","Forest","A","3–2",1.93,2.3],["2024-05-15","Pochettino","Brighton","A","2–1",1.39,1.17],["2024-05-19","Pochettino","Bournemouth","H","2–1",1.18,2.02],["2024-08-18","Maresca","Man City","H","0–2",0.94,1.14],["2024-08-25","Maresca","Wolves","A","6–2",2.12,2.06],["2024-09-01","Maresca","Palace","H","1–1",2.33,0.51],["2024-09-14","Maresca","Bournemouth","A","1–0",0.92,1.64],["2024-09-21","Maresca","West Ham","A","3–0",2.2,0.77],["2024-09-28","Maresca","Brighton","H","4–2",3.51,1.57],["2024-10-06","Maresca","Forest","H","1–1",2.09,1.46],["2024-10-20","Maresca","Liverpool","A","1–2",1.42,2.23],["2024-10-27","Maresca","Newcastle","H","2–1",1.31,1.62],["2024-11-03","Maresca","Man United","A","1–1",0.92,1.96],["2024-11-10","Maresca","Varsenal","H","1–1",1.14,1.65],["2024-11-23","Maresca","Leicester","A","2–1",2.09,0.98],["2024-12-01","Maresca","Villa","H","3–0",1.47,0.98],["2024-12-04","Maresca","Southampton","A","5–1",5.28,1.63],["2024-12-08","Maresca","Tottenham","A","4–3",2.48,3],["2024-12-15","Maresca","Brentford","H","2–1",2.21,1.63],["2024-12-22","Maresca","Everton","A","0–0",1.31,0.98],["2024-12-26","Maresca","Fulham","H","1–2",1.22,1.59],["2024-12-30","Maresca","Ipswich","A","0–2",1.71,1.59],["2025-01-04","Maresca","Palace","A","1–1",1.29,1.23],["2025-01-14","Maresca","Bournemouth","H","2–2",2.52,1.09],["2025-01-20","Maresca","Wolves","H","3–1",2.79,1.12],["2025-01-25","Maresca","Man City","A","1–3",1.41,2.64],["2025-02-03","Maresca","West Ham","H","2–1",1.33,0.79],["2025-02-14","Maresca","Brighton","A","0–3",0.56,2.19],["2025-02-22","Maresca","Villa","A","1–2",2.1,2.05],["2025-02-25","Maresca","Southampton","H","4–0",2.4,0.67],["2025-03-09","Maresca","Leicester","H","1–0",1.44,0.11],["2025-03-16","Maresca","Varsenal","A","0–1",0.33,0.55],["2025-04-03","Maresca","Tottenham","H","1–0",1.15,1.03],["2025-04-06","Maresca","Brentford","A","0–0",1.16,1.08],["2025-04-13","Maresca","Ipswich","H","2–2",2.45,1.19],["2025-04-20","Maresca","Fulham","A","2–1",0.63,0.28],["2025-04-26","Maresca","Everton","H","1–0",0.78,0.66],["2025-05-04","Maresca","Liverpool","H","3–1",3.3,1.16],["2025-05-11","Maresca","Newcastle","A","0–2",0.63,1.19],["2025-05-16","Maresca","Man United","H","1–0",1.16,0.29],["2025-05-25","Maresca","Forest","A","1–0",1.14,1.26],["2025-08-17","Maresca","Palace","H","0–0",1.5,0.67],["2025-08-22","Maresca","West Ham","A","5–1",3.26,0.82],["2025-08-30","Maresca","Fulham","H","2–0",1.99,1.03],["2025-09-13","Maresca","Brentford","A","2–2",1.44,1.05],["2025-09-20","Maresca","Man United","A","1–2",0.47,1.52],["2025-09-27","Maresca","Brighton","H","1–3",1.71,1.83],["2025-10-04","Maresca","Liverpool","H","2–1",1.1,2.05],["2025-10-18","Maresca","Forest","A","3–0",1.93,1.81],["2025-10-25","Maresca","Sunderland","H","1–2",1.02,1.39],["2025-11-01","Maresca","Tottenham","A","1–0",2.84,0.17],["2025-11-08","Maresca","Wolves","H","3–0",3.33,0.14],["2025-11-22","Maresca","Burnley","A","2–0",1.31,0.5],["2025-11-30","Maresca","Varsenal","H","1–1",0.63,0.86],["2025-12-03","Maresca","Leeds","A","1–3",0.88,1.95],["2025-12-06","Maresca","Bournemouth","A","0–0",0.58,1.33],["2025-12-13","Maresca","Everton","H","2–0",2.06,1.06],["2025-12-20","Maresca","Newcastle","A","2–2",0.92,2.14],["2025-12-27","Maresca","Villa","H","1–2",1.84,2.2],["2025-12-30","Maresca","Bournemouth","H","2–2",2.1,3.42],["2026-01-04","McFarlane","Man City","A","1–1",2.28,0.91],["2026-01-07","McFarlane","Fulham","A","1–2",2.36,0.91],["2026-01-17","Rosenior","Brentford","H","2–0",1.5,1.44],["2026-01-25","Rosenior","Palace","A","3–1",2.53,2.27],["2026-01-31","Rosenior","West Ham","H","3–2",2.8,1.23],["2026-02-07","Rosenior","Wolves","A","3–1",3.36,1.19],["2026-02-10","Rosenior","Leeds","H","2–2",3.54,1.31],["2026-02-21","Rosenior","Burnley","H","1–1",2.11,0.81],["2026-03-01","Rosenior","Varsenal","A","1–2",1.3,1.54],["2026-03-04","Rosenior","Villa","A","4–1",3.12,1.18],["2026-03-14","Rosenior","Newcastle","H","0–1",1.65,0.81],["2026-03-21","Rosenior","Everton","A","0–3",1.05,1.27],["2026-04-12","Rosenior","Man City","H","0–3",0.84,2.1],["2026-04-18","Rosenior","Man United","H","0–1",1.35,0.46],["2026-04-21","Rosenior","Brighton","A","0–3",0.39,2.24],["2026-05-04","McFarlane","Forest","H","1–3",2.21,2.08],["2026-05-09","McFarlane","Liverpool","A","1–1",0.57,0.55],["2026-05-19","McFarlane","Tottenham","H","2–1",0.89,1.51],["2026-05-24","McFarlane","Sunderland","A","1–2",0.97,1.61],["2026-08-24","Alonso","Fulham","A","3–2",1.7,1.34],["2026-08-30","Alonso","Brighton","H","4–3",2.93,1.41],["2026-09-06","Alonso","Varsenal","A","1–2",0.39,2.05],["2026-09-12","Alonso","Hull","H","2–2",0.91,1.38],["2026-09-18","Alonso","Brentford","A","0–3",0.83,2.65],["2026-10-10","Alonso","Bournemouth","H","5–1",1.08,1.46],["2026-10-17","Alonso","Everton","A","2–0",1.47,0.43],["2026-10-24","Alonso","Tottenham","H","0–2",0.47,0.74],["2026-10-31","Alonso","Man United","H","2–0",3.01,1.24],["2026-11-08","Alonso","Sunderland","A","0–1",0.66,2.38],["2026-11-21","Alonso","Leeds","H","1–4",0.56,2.51],["2026-11-27","Alonso","Forest","A","2–3",1.19,1.36],["2026-12-02","Alonso","Palace","H","2–1",1.83,1.18],["2026-12-05","Alonso","Liverpool","H","3–0",2.76,0.65],["2026-12-12","Alonso","Man City","A","3–3",1.51,3.12],["2026-12-21","Alonso","Aston Villa","H","0–2",1.4,1.42],["2026-12-27","Alonso","Coventry","A","3–1",1.99,1.35]],
   },
 
   /* Madrid warned us. both:true = heard at Madrid AND at Chelsea. Fan views are paraphrased, not quoted */
@@ -2124,7 +2211,7 @@ const SITE = {
     rows:[
       { c:'No identity', both:true,
         m:'No consistent attacking patterns. Leaned on individual quality to bail the team out.', md:'r/realmadrid, 11 Jan 2026',
-        ch:'Five systems in sixteen league games. Possession anywhere from 26% to 73%.', chd:'See “The chameleon”' },
+        ch:'Five systems in seventeen league games. Possession anywhere from 26% to 73%.', chd:'See “The chameleon”' },
       { c:'Formation roulette', both:true,
         m:'A dull 3-5-2 that made almost no chances.', md:'r/realmadrid, 24 Oct 2026',
         ch:'A 3-4-3 for five games, then 4-4-2, a hybrid, a strikerless 4-4-2 and a 4-3-3.', chd:'Last Word on Sports, FourFourTwo' },
@@ -2167,6 +2254,7 @@ const SITE = {
       ['Game 11','Back to a back four and a 4-2-3-1 against Leeds. Caicedo off injured after 22 minutes. 1–4.'],
       ['Game 12','Caicedo at centre-back, Henderson and Welbeck, both 36, in the spine. Fixed at half-time with Emegha and Colwill. 2–3.'],
       ['Game 13','Caicedo at centre-back again, Henderson in midfield. Behind to the bottom club until the bench scored twice in stoppage time. 2–1.'],
+      ['Games 14–17','The same 4-2-3-1 four games running, with Caicedo back in midfield. Liverpool 3–0, City 3–3, Villa 0–2, Coventry 3–1.'],
     ],
     // Starting XI changes after 10 league games (BBC Sport, 8 Nov). rest = the most any other club has made
     xiChanges:{ rows:[ ['Tottenham',28], ['Chelsea',24,true] ], rest:23, gaps:9 },
@@ -2177,7 +2265,7 @@ const SITE = {
     ],
     setPieces:'Eight goals conceded from set pieces by 24 October, double any other side.',
     distance:{ km:102.71, rank:15, sprintRank:7 },
-    source:'Possession: CrunchClash. Shapes: Last Word on Sports (21 Oct), Extra Time Talk (23 Sep), FourFourTwo (Spurs; 2 Nov), The Pride of London (Sunderland); Man United changed to 4-2-3-1 at half-time. Line-up changes: BBC Sport (8 Nov). Set pieces: Opta / The Analyst. Running: Premier League. Quote: The Chelsea News via Yahoo Sports (8 Aug).',
+    source:'Possession: FotMob. Shapes: Last Word on Sports (21 Oct), Extra Time Talk (23 Sep), FourFourTwo (Spurs; 2 Nov), The Pride of London (Sunderland); Man United changed to 4-2-3-1 at half-time. Line-up changes: BBC Sport (8 Nov). Set pieces: Opta / The Analyst. Running: Premier League. Quote: The Chelsea News via Yahoo Sports (8 Aug).',
   },
 
   /* Luckier than they look. xG per game, Chelsea first. Possession in %. code = 3-letter label
@@ -2186,28 +2274,29 @@ const SITE = {
      These two feed "Direction of travel". */
   XG: {
     matches: [
-      { code:'FUL', opp_elo:1807.5, hfa:38, opp:'Fulham', venue:'A', score:'3–2', res:'W', poss:38, xg:2.17, xga:1.24, shape:'3-4-3', back:'3' },
-      { code:'BHA', opp_elo:1868.0, hfa:36, opp:'Brighton', venue:'H', score:'4–3', res:'W', poss:26, xg:3.22, xga:1.56, shape:'3-4-3', back:'3' },
-      { code:'VAR', opp_elo:2040.0, hfa:39, opp:'Varsenal', venue:'A', score:'1–2', res:'L', poss:45, xg:0.41, xga:1.91, shape:'3-4-3', back:'3' },
-      { code:'HUL', opp_elo:1630.0, hfa:40, opp:'Hull City', venue:'H', score:'2–2', res:'D', poss:68, xg:1.02, xga:1.81, shape:'3-4-3', back:'3' },
-      { code:'BRE', opp_elo:1851.0, hfa:39, opp:'Brentford', venue:'A', score:'0–3', res:'L', poss:60, xg:0.79, xga:2.18, shape:'3-4-3', back:'3' },
-      { code:'BOU', opp_elo:1860.0, hfa:42, opp:'Bournemouth', venue:'H', score:'5–1', res:'W', poss:50, xg:1.10, xga:1.38, shape:'4-4-2', back:'4' },
+      { code:'FUL', opp_elo:1807.5, hfa:38, opp:'Fulham', venue:'A', score:'3–2', res:'W', poss:39, xg:1.70, xga:1.34, shape:'3-4-3', back:'3' },
+      { code:'BHA', opp_elo:1868.0, hfa:36, opp:'Brighton', venue:'H', score:'4–3', res:'W', poss:26, xg:2.93, xga:1.41, shape:'3-4-3', back:'3' },
+      { code:'VAR', opp_elo:2040.0, hfa:39, opp:'Varsenal', venue:'A', score:'1–2', res:'L', poss:45, xg:0.39, xga:2.05, shape:'3-4-3', back:'3' },
+      { code:'HUL', opp_elo:1630.0, hfa:40, opp:'Hull City', venue:'H', score:'2–2', res:'D', poss:68, xg:0.91, xga:1.38, shape:'3-4-3', back:'3' },
+      { code:'BRE', opp_elo:1851.0, hfa:39, opp:'Brentford', venue:'A', score:'0–3', res:'L', poss:60, xg:0.83, xga:2.65, shape:'3-4-3', back:'3' },
+      { code:'BOU', opp_elo:1860.0, hfa:42, opp:'Bournemouth', venue:'H', score:'5–1', res:'W', poss:50, xg:1.08, xga:1.46, shape:'4-4-2', back:'4' },
       { code:'EVE', opp_elo:1823.0, hfa:38, opp:'Everton', venue:'A', score:'2–0', res:'W', poss:53, xg:1.47, xga:0.43, shape:'Hybrid', back:'3/4' },
       { code:'TOT', opp_elo:1803.0, hfa:41, opp:'Tottenham', venue:'H', score:'0–2', res:'L', poss:31, xg:0.47, xga:0.74, shape:'4-4-2', back:'4' },
       { code:'MUN', opp_elo:1852.0, hfa:45, opp:'Manchester United', venue:'H', score:'2–0', res:'W', poss:58, xg:3.01, xga:1.24, shape:'→ 4-2-3-1', back:'?', note:'United down to ten men from the 59th minute' },
       { code:'SUN', opp_elo:1719.0, hfa:49, opp:'Sunderland', venue:'A', score:'0–1', res:'L', poss:69, xg:0.66, xga:2.38, shape:'4-3-3', back:'4' },
       { code:'LEE', opp_elo:1812.0, hfa:50, opp:'Leeds', venue:'H', score:'1–4', res:'L', poss:57, xg:0.56, xga:2.51, shape:'4-2-3-1', back:'4' },
-      { code:'NFO', opp_elo:1798.0, hfa:50, opp:'Forest', venue:'A', score:'2–3', res:'L', poss:65, xg:1.22, xga:1.45, shape:'4-2-3-1', back:'4' },
-      { code:'CRY', opp_elo:1791.0, hfa:47, opp:'Palace', venue:'H', score:'2–1', res:'W', poss:73, xg:1.76, xga:1.27, shape:'4-2-3-1', back:'4' },
-      { code:'LIV', opp_elo:1950.0, hfa:47, opp:'Liverpool', venue:'H', score:'3–0', res:'W', poss:54, xg:2.73, xga:0.05, shape:'4-2-3-1', back:'4', note:'Liverpool down to ten men from the 60th minute' },
+      { code:'NFO', opp_elo:1798.0, hfa:50, opp:'Forest', venue:'A', score:'2–3', res:'L', poss:65, xg:1.19, xga:1.36, shape:'4-2-3-1', back:'4' },
+      { code:'CRY', opp_elo:1791.0, hfa:47, opp:'Palace', venue:'H', score:'2–1', res:'W', poss:73, xg:1.83, xga:1.18, shape:'4-2-3-1', back:'4' },
+      { code:'LIV', opp_elo:1950.0, hfa:47, opp:'Liverpool', venue:'H', score:'3–0', res:'W', poss:54, xg:2.76, xga:0.65, shape:'4-2-3-1', back:'4', note:'Liverpool down to ten men from the 60th minute' },
       { code:'MCI', opp_elo:1994.0, hfa:49, opp:'Manchester City', venue:'A', score:'3–3', res:'D', poss:32, xg:1.51, xga:3.12, shape:'4-2-3-1', back:'4', note:'Emegha off injured on 26 minutes' },
-      { code:'AVL', opp_elo:1891.0, hfa:51, opp:'Aston Villa', venue:'H', score:'0–2', res:'L', poss:68, xg:1.28, xga:1.61, shape:'4-2-3-1', back:'4', note:'Villa down to ten from the 55th minute' },
+      { code:'AVL', opp_elo:1891.0, hfa:51, opp:'Aston Villa', venue:'H', score:'0–2', res:'L', poss:68, xg:1.40, xga:1.42, shape:'4-2-3-1', back:'4', note:'Villa down to ten from the 55th minute' },
+      { code:'COV', opp_elo:1702.0, hfa:49, opp:'Coventry City', venue:'A', score:'3–1', res:'W', poss:72, xg:1.99, xga:1.35, shape:'4-2-3-1', back:'4', note:'João Pedro hat-trick on his first start since October' },
     ],
     // expected points are worked out from each game's xG (see the engine)
     // Goals conceded, league only, and the clubs that have conceded more (Opta / The Analyst, 21 Nov)
-    conceded:{ ga:29, worse:['Crystal Palace (38)','Ipswich Town (35)','Manchester United (35)','Coventry City (34)'] },   // after gameweek 16, 21 Dec
+    conceded:{ ga:30, worse:['Crystal Palace (39)','Coventry City (37)','Ipswich Town (35)','Manchester United (35)'] },   // after gameweek 17, 27 Dec
     possHigh: 55,
-    source:'xG: RShiri/XEPL Premier League database (first five games model-estimated, last five provider xG), so every manager is measured the same way. Possession: CrunchClash. Expected points: OddAlerts, Kepler, The Fishy.',
+    source:'xG per game: Opta, as shown on FotMob (Sky Sports match stats for Varsenal, Hull and Palace; Bournemouth from Opta Analyst). Leeds still to be checked against FotMob. Earlier managers in the comparison: an older database being re-checked against Opta. Possession: FotMob. Expected points: our own calculation from each game’s xG.',
     // Every BlueCo manager with 9+ league games. xgd = xG difference per game, ppg = points per game
     managers:[
       { name:'Graham Potter', yrs:'2022–23', all:{ neg:8, bad:1, n:22, xgd:0.17, ppg:1.27 }, f10:{ n:13, xgd:0.01, ppg:1.38 } },
@@ -2215,9 +2304,9 @@ const SITE = {
       { name:'Mauricio Pochettino', yrs:'2023–24', all:{ neg:13, bad:3, n:38, xgd:0.46, ppg:1.66 }, f10:{ n:13, xgd:0.72, ppg:1.23 } },
       { name:'Enzo Maresca', yrs:'2024–26', all:{ neg:23, bad:1, n:57, xgd:0.36, ppg:1.74 }, f10:{ n:13, xgd:0.30, ppg:1.92 } },
       { name:'Liam Rosenior', yrs:'2026', all:{ neg:4, bad:1, n:13, xgd:0.59, ppg:1.31 }, f10:{ n:13, xgd:0.59, ppg:1.31 } },
-      { name:'Xabi Alonso', yrs:'2026–', me:true, all:{ neg:10, bad:4, n:16, xgd:-0.09, ppg:1.44 }, f10:{ n:13, xgd:-0.17, ppg:1.46 } },
+      { name:'Xabi Alonso', yrs:'2026–', me:true, all:{ neg:10, bad:5, n:17, xgd:-0.12, ppg:1.53 }, f10:{ n:13, xgd:-0.24, ppg:1.46 } },
     ],
-    managersNote:'Premier League only, August 2022 to 21 December 2026. First-13 columns compare every manager over his first 13 games. Tuchel (6 games under BlueCo) and caretakers Saltor and McFarlane left out.',
+    managersNote:'Premier League only, August 2022 to 27 December 2026. First-13 columns compare every manager over his first 13 games. Tuchel (6 games under BlueCo) and caretakers Saltor and McFarlane left out.',
     // Every league game since August 2022 with an xG difference of −1.00 or worse
     badDays:[
       ['2022-11-06','Graham Potter','Varsenal','H','0–1',0.21,2.05],
@@ -2239,15 +2328,14 @@ const SITE = {
       ['2025-12-30','Enzo Maresca','Bournemouth','H','2–2',2.10,3.42],
       ['2026-04-12','Liam Rosenior','Manchester City','H','0–3',0.84,2.10],
       ['2026-04-21','Liam Rosenior','Brighton','A','0–3',0.39,2.24],
-      ['2026-09-06','Xabi Alonso','Varsenal','A','1–2',0.41,1.91],
-      ['2026-09-18','Xabi Alonso','Brentford','A','0–3',0.79,2.18],
+      ['2026-09-06','Xabi Alonso','Varsenal','A','1–2',0.39,2.05],
+      ['2026-09-18','Xabi Alonso','Brentford','A','0–3',0.83,2.65],
       ['2026-11-08','Xabi Alonso','Sunderland','A','0–1',0.66,2.38],
       ['2026-11-21','Xabi Alonso','Leeds','H','1–4',0.56,2.51],
       ['2026-12-12','Xabi Alonso','Manchester City','A','3–3',1.51,3.12],
-      ['2026-12-21','Xabi Alonso','Aston Villa','H','0–2',1.28,1.61],
     ],
     // xG difference in every league game, per manager, oldest first
-    games:{"Graham Potter": [0.4, 1.38, -0.78, -0.53, 0.34, -0.95, -1.84, -0.89, 1.13, 0.1, -1.19, 1.8, 1.15, 0.42, 0.71, 0.14, 0.96, -0.39, 0.87, -0.99, 0.49, 1.3], "Frank Lampard": [0.39, -2.08, 0.77, -1.01, -0.07, -0.21, -0.08, -3.29, 0.31], "Mauricio Pochettino": [0.73, -0.15, 1.98, 1.6, 0.25, 0.14, 0.78, 1.15, 0.95, -0.42, 3.16, 0.29, -1.12, 1.03, -1.97, -0.16, 2.41, 0.45, 1.63, -1.06, 1.31, -2.82, 0.18, 0.82, -0.52, -0.31, 0.89, 2.04, 1.58, -0.82, 2.02, -1.5, 1.09, 0.46, 2.34, -0.37, 0.22, -0.84], "Enzo Maresca": [-0.2, 0.06, 1.82, -0.72, 1.43, 1.94, 0.63, -0.81, -0.31, -1.04, -0.51, 1.11, 0.49, 3.65, -0.52, 0.58, 0.33, -0.37, 0.12, 0.06, 1.43, 1.67, -1.23, 0.54, -1.63, 0.05, 1.73, 1.33, -0.22, 0.12, 0.08, 1.26, 0.35, 0.12, 2.14, -0.56, 0.87, -0.12, 0.83, 2.44, 0.96, 0.39, -1.05, -0.12, -0.95, 0.12, -0.37, 2.67, 3.19, 0.81, -0.23, -1.07, -0.75, 1.0, -1.22, -0.36, -1.32], "Liam Rosenior": [0.06, 0.26, 1.57, 2.17, 2.23, 1.3, -0.24, 1.94, 0.84, -0.22, -1.26, 0.89, -1.85], "Xabi Alonso": [0.93, 1.66, -1.5, -0.79, -1.39, -0.28, 1.04, -0.27, 1.77, -1.72, -1.95, -0.23, 0.49, 2.68, -1.61, -0.33]},
+    games:{"Graham Potter": [0.4, 1.38, -0.78, -0.53, 0.34, -0.95, -1.84, -0.89, 1.13, 0.1, -1.19, 1.8, 1.15, 0.42, 0.71, 0.14, 0.96, -0.39, 0.87, -0.99, 0.49, 1.3], "Frank Lampard": [0.39, -2.08, 0.77, -1.01, -0.07, -0.21, -0.08, -3.29, 0.31], "Mauricio Pochettino": [0.73, -0.15, 1.98, 1.6, 0.25, 0.14, 0.78, 1.15, 0.95, -0.42, 3.16, 0.29, -1.12, 1.03, -1.97, -0.16, 2.41, 0.45, 1.63, -1.06, 1.31, -2.82, 0.18, 0.82, -0.52, -0.31, 0.89, 2.04, 1.58, -0.82, 2.02, -1.5, 1.09, 0.46, 2.34, -0.37, 0.22, -0.84], "Enzo Maresca": [-0.2, 0.06, 1.82, -0.72, 1.43, 1.94, 0.63, -0.81, -0.31, -1.04, -0.51, 1.11, 0.49, 3.65, -0.52, 0.58, 0.33, -0.37, 0.12, 0.06, 1.43, 1.67, -1.23, 0.54, -1.63, 0.05, 1.73, 1.33, -0.22, 0.12, 0.08, 1.26, 0.35, 0.12, 2.14, -0.56, 0.87, -0.12, 0.83, 2.44, 0.96, 0.39, -1.05, -0.12, -0.95, 0.12, -0.37, 2.67, 3.19, 0.81, -0.23, -1.07, -0.75, 1.0, -1.22, -0.36, -1.32], "Liam Rosenior": [0.06, 0.26, 1.57, 2.17, 2.23, 1.3, -0.24, 1.94, 0.84, -0.22, -1.26, 0.89, -1.85], "Xabi Alonso": [0.36, 1.52, -1.66, -0.47, -1.82, -0.38, 1.04, -0.27, 1.77, -1.72, -1.95, -0.17, 0.65, 2.11, -1.61, -0.02, 0.64]},
     thresholds:[1.0,1.2,1.3,1.5], threshold:1.3,
   },
 
@@ -2256,7 +2344,7 @@ const SITE = {
     R0: 1876.5,                    // Chelsea's ClubElo rating when Alonso started, 1 July 2026
     BLEND: 0.3,                    // performance = 30% points + 70% xPts
     HALF_LIFE: { level:8, short:5, long:15 },
-    source:'Ratings: ClubElo, matchday ratings from the clubelo.com/Chelsea calculation table. xG: CrunchClash (Opta-based). xPts: Poisson model from match xG. Expected points: 3 × win expectancy − 0.13.',
+    source:'Ratings: ClubElo, matchday ratings from the clubelo.com/Chelsea calculation table. xG: Opta (FotMob, Sky Sports). xPts: Poisson model from match xG. Expected points: 3 × win expectancy − 0.13.',
   },
 
   /* Since the takeover. One line per league season, as copied:
@@ -2276,7 +2364,7 @@ const SITE = {
       '2025/26': [['Maresca',19],['McFarlane',2,'c'],['Rosenior',13],['McFarlane',4,'c']],
       '2026/27': [['Alonso',16]],
     },
-    RAW: `2026/27 (so far)	E0	10/20	16	7	2	7	30	29	+1	3	23	1.44
+    RAW: `2026/27 (so far)	E0	8/20	17	8	2	7	33	30	+3	3	26	1.53
 2025/26	E0	10/20	38	14	10	14	58	52	+6	9	52	1.37
 2024/25	E0	4/20	38	20	9	9	64	43	+21	11	69	1.82
 2023/24	E0	6/20	38	18	9	11	77	63	+14	8	63	1.66
@@ -2292,28 +2380,28 @@ const SITE = {
      backticks below, replacing what is there. Everything else is read from the text. */
   NEXT: {
     source:'https://fixtureshark.com/football/history/what-happened-next?league=E0',
-    NOW: { team:'Chelsea', pts:23 },   // used when the paste is by points, not by position
+    NOW: { team:'Chelsea', pts:26 },   // used when the paste is by points, not by position
     RAW: `What happened next?
 League
 Premier League
 After matches
-16
+17
 By
 Points
 Points (e.g. 20-22)
-23
-Premier League teams on 23 points after 16 matches: 0 of 33 (0%) won the league, 0 of 33 (0%) were relegated.
+26
+Premier League teams on 26 points after 17 matches: 0 of 22 (0%) won the league, 0 of 22 (0%) were relegated.
 
 Won the league
-0 of 33 (0%)
+0 of 22 (0%)
 Top four
-0 of 33 (0%)
+3 of 22 (14%)
 Top six
-5 of 33 (15%)
+8 of 22 (36%)
 Relegated
-0 of 33 (0%)
+0 of 22 (0%)
 Average finish
-10.6 (median 10)
+8.9 (median 8)
 Where they finished
 1
 2
@@ -2335,43 +2423,32 @@ Where they finished
 18
 19
 20
-Final position. 33 team-seasons, 1996/97–2025/26.
+Final position. 22 team-seasons, 1997/98–2025/26.
 
 Every team-season
-Season ↓	Team	After 16	Points then	Finished	Final points
-2025/26	Brighton	10th	23	8th	53
-2024/25	Tottenham	10th	23	17th	38
-2024/25	Brentford	11th	23	10th	56
-2024/25	Newcastle	12th	23	5th	66
-2023/24	Everton	10th	23	15th	40
-2020/21	West Ham	10th	23	6th	65
-2020/21	Leeds	11th	23	9th	59
-2019/20	Tottenham	7th	23	6th	59
-2018/19	Bournemouth	8th	23	14th	45
-2017/18	Leicester	8th	23	9th	47
-2016/17	West Brom	7th	23	10th	45
-2016/17	Everton	8th	23	7th	61
-2015/16	Everton	10th	23	11th	47
-2015/16	Stoke	11th	23	9th	51
-2014/15	Newcastle	8th	23	15th	39
-2012/13	Swansea	8th	23	9th	46
-2012/13	Stoke	9th	23	13th	42
-2010/11	Bolton	6th	23	14th	46
-2010/11	Sunderland	7th	23	10th	47
-2009/10	Fulham	9th	23	12th	46
-2008/09	Portsmouth	7th	23	14th	41
-2004/05	Bolton	8th	23	6th	58
-2003/04	Southampton	6th	23	12th	47
-2003/04	Charlton	7th	23	7th	53
-2003/04	Birmingham	8th	23	10th	50
-2002/03	Blackburn	9th	23	6th	60
-2002/03	Southampton	10th	23	8th	52
-2001/02	Fulham	9th	23	13th	44
-2001/02	Everton	10th	23	15th	43
-2000/01	Tottenham	10th	23	12th	49
-1999/00	Middlesbrough	10th	23	12th	52
-1998/99	Wimbledon	8th	23	16th	42
-1996/97	Tottenham	10th	23	10th	46`,
+Season ↓	Team	After 17	Points then	Finished	Final points
+2025/26	Manchester United	7th	26	3rd	71
+2025/26	Crystal Palace	8th	26	15th	45
+2024/25	Newcastle	8th	26	5th	66
+2023/24	Brighton	9th	26	11th	48
+2023/24	Everton	10th	26	15th	40
+2020/21	Chelsea	9th	26	4th	67
+2020/21	West Ham	10th	26	6th	65
+2019/20	Tottenham	5th	26	6th	59
+2018/19	Manchester United	6th	26	6th	66
+2017/18	Leicester	8th	26	9th	47
+2010/11	Bolton	6th	26	14th	46
+2009/10	Fulham	9th	26	12th	46
+2007/08	Blackburn	9th	26	7th	58
+2006/07	Reading	7th	26	8th	55
+2003/04	Southampton	4th	26	12th	47
+2003/04	Birmingham	5th	26	10th	50
+2002/03	Southampton	8th	26	8th	52
+2000/01	Aston Villa	7th	26	8th	54
+1998/99	Arsenal	6th	26	2nd	78
+1998/99	West Ham	7th	26	5th	57
+1998/99	Wimbledon	8th	26	16th	42
+1997/98	Newcastle	9th	26	13th	44`,
   },
 
   /* Where this is heading. ppg = points per game for the rest of the season.
@@ -2381,17 +2458,18 @@ Season ↓	Team	After 16	Points then	Finished	Final points
       { id:'down', name:'Downturn', ppg:1.0, color:'#ff4b3e', verdict:'The slide. Mid-table, no Europe, and Alonso does not see the spring.' },
       { id:'same', name:'More of the same', ppg:1.6, color:'#ffb547', verdict:'Scrapping for Europe, again. Is this what Clearlake paid for?' },
       { id:'up', name:'Upturn', ppg:2.0, color:'#4fe39a', verdict:'The miracle. It does happen. Just not often to teams that start like this.' },
-      { id:'hist', name:'History says', color:'#a9bdff', verdict:'What teams that started like this actually went on to do. Worse than now.' },
+      { id:'hist', name:'History says', color:'#a9bdff', verdict:'What teams that started like this actually went on to do. About the same as now: a fight for 6th.' },
     ],
     // hist = average points per game in the last 28 games for that group
     samples: [
-      { id:'all', name:'All 200', n:200, count:{ down:46, same:110, up:44 }, hist:1.385 },
-      { id:'near', name:'22–24 pts', n:33, count:{ down:12, same:18, up:3 }, hist:1.340 },
-      { id:'exact', name:'23 pts', n:12, count:{ down:5, same:5, up:2 }, hist:1.386,
-        teams:[ ['Newcastle 2024/25',66,'5th'], ['West Ham 2020/21',65,'6th'], ['Everton 2016/17',61,'7th'], ['Tottenham 2019/20',59,'6th'], ['Leeds 2020/21',59,'9th'], ['Brentford 2024/25',56,'10th'], ['Brighton 2025/26',53,'8th'], ['Leicester 2017/18',47,'9th'], ['West Brom 2016/17',45,'10th'], ['Bournemouth 2018/19',45,'14th'], ['Everton 2023/24',40,'15th'], ['Tottenham 2024/25',38,'17th'] ] },
+      { id:'all', name:'All 200', n:200, count:{ down:45, same:107, up:48 }, hist:1.385 },
+      { id:'near', name:'25–27 pts', n:21, count:{ down:7, same:7, up:7 }, hist:1.510 },
+      { id:'exact', name:'26 pts', n:10, count:{ down:4, same:1, up:5 }, hist:1.533,
+        teams:[ ['Man United 2025/26',71,'3rd'], ['Chelsea 2020/21',67,'4th'], ['Man United 2018/19',66,'6th'], ['Newcastle 2024/25',66,'5th'], ['West Ham 2020/21',65,'6th'], ['Tottenham 2019/20',59,'6th'], ['Brighton 2023/24',48,'11th'], ['Leicester 2017/18',47,'9th'], ['Crystal Palace 2025/26',45,'15th'], ['Everton 2023/24',40,'15th'] ] },
     ],
+
     defaultSample:'near', defaultScenario:'hist',
-    note:'Every Premier League team-season 2016/17 to 2025/26: 200 teams, 3,800 games. First 16 games against the last 22. One of the 33 teams on 22–24 points after 16 finished in the top four. “Same” = within ±0.30 points a game. Everton 2023/24 shown after their points deduction. Data: OpenFootball. History, not a forecast.',
+    note:'Every Premier League team-season 2016/17 to 2025/26: 200 teams, 3,800 games. First 17 games against the last 21. Four of the 21 teams on 25–27 points after 17 finished in the top four. “Same” = within ±0.30 points a game. Everton 2023/24 shown after their points deduction. Data: OpenFootball. History, not a forecast.',
     // rough PL points by finishing position, recent seasons
     typical:[91,84,75,70,67,63,60,57,54,51,49,47,45,43,41,38,35,32,27,20],
   },
@@ -2439,20 +2517,17 @@ Season ↓	Team	After 16	Points then	Finished	Final points
   ],
 
   TICKER: [
-    { t:'FULL TIME: CHELSEA 0–2 ASTON VILLA', c:'bad' },
-    { t:'BEATEN AT HOME BY TEN MEN', c:'bad' },
-    { t:'TOTTENHAM, LEEDS, VILLA: THREE HOME DEFEATS', c:'bad' },
-    { t:'VILLA WON AT THE BRIDGE LAST CHRISTMAS TOO', c:'bad' },
-    { t:'68% OF THE BALL, 19 SHOTS, NO GOALS', c:'bad' },
-    { t:'ALYSSON TWICE, BOTH FROM MANZAMBI', c:'bad' },
-    { t:'JOÃO PEDRO BACK. GOAL RULED OUT FOR OFFSIDE', c:'' },
-    { t:'10TH, 14 POINTS OFF THE TOP', c:'bad' },
-    { t:'1.44 A GAME: BELOW THE BLUECO AVERAGE', c:'bad' },
-    { t:'23 PTS AFTER 16: NONE OF 33 MADE THE TOP FOUR', c:'bad' },
-    { t:'SACK PRESSURE: 80', c:'bad' },
-    { t:'SACK ODDS: 13/2, FOURTH IN LINE (SKY BET)', c:'bad' },
-    { t:'O’NEIL SACKED BY IPSWICH. THIRD MANAGER OUT THIS SEASON', c:'' },
-    { t:'NEXT: COVENTRY AWAY, 27 DECEMBER', c:'' },
+    { t:'FULL TIME: COVENTRY 1–3 CHELSEA', c:'' },
+    { t:'JOÃO PEDRO HAT-TRICK: 7′, 56′, 62′', c:'' },
+    { t:'FIRST AWAY LEAGUE WIN SINCE 17 OCTOBER', c:'' },
+    { t:'JOÃO PEDRO OFF INJURED FOUR MINUTES LATER', c:'bad' },
+    { t:'COVENTRY: 27 TOUCHES IN OUR BOX. US: 18 IN THEIRS', c:'bad' },
+    { t:'30 CONCEDED: ONLY FOUR TEAMS WORSE', c:'bad' },
+    { t:'8TH, 12 POINTS OFF THE TOP', c:'bad' },
+    { t:'26 PTS AFTER 17: 3 OF 22 MADE THE TOP FOUR', c:'bad' },
+    { t:'SACK ODDS: 7/1, JOINT THIRD (WILLIAM HILL)', c:'bad' },
+    { t:'ARBELOA 1/2 FAVOURITE AFTER FULHAM LOSE 4–0', c:'' },
+    { t:'NEXT: IPSWICH AWAY, 30 DECEMBER', c:'' },
   ],
 
   /* Referee watch. Facts only: the jokes are the reader's job. */
@@ -2607,8 +2682,9 @@ Season ↓	Team	After 16	Points then	Finished	Final points
     $('md-title').textContent = MD.title;
     $('md-lede').innerHTML = MD.lede;
     const pitch = list => '<span class="bx"></span>' + list.map(p => `<div class="md-p ${p.c || ''}" style="left:${Math.min(87, Math.max(13, p.x))}%;top:${p.y}%"><i>${esc(p.n)}</i><b>${esc(p.name)}</b>${p.note ? `<small>${esc(p.note)}</small>` : ''}</div>`).join('');
-    $('md-his').innerHTML = pitch(MD.his); $('md-ours').innerHTML = pitch(MD.ours);
-    if (MD.heads) { $('md-his-h').innerHTML = `${esc(MD.heads.his[0])}<small>${esc(MD.heads.his[1])}</small>`; $('md-ours-h').innerHTML = `${esc(MD.heads.ours[0])}<small>${esc(MD.heads.ours[1])}</small>`; }
+    if (MD.pitches === false || !MD.his) { const pw = document.querySelector('#matchday .md-pitches'); if (pw) pw.remove(); }
+    else { $('md-his').innerHTML = pitch(MD.his); $('md-ours').innerHTML = pitch(MD.ours); }
+    if (MD.heads && $('md-his-h')) { $('md-his-h').innerHTML = `${esc(MD.heads.his[0])}<small>${esc(MD.heads.his[1])}</small>`; $('md-ours-h').innerHTML = `${esc(MD.heads.ours[0])}<small>${esc(MD.heads.ours[1])}</small>`; }
     $('md-bench').innerHTML = MD.bench || '';
     if (MD.duel) {
       const side = p => `<div class="side${p.win ? ' win' : ''}"><div class="nm">${esc(p.name)}</div><div class="nt">${esc(p.note)}</div><div class="g">${p.goals}</div><div class="gl">goal${p.goals === 1 ? '' : 's'}</div><div class="balls">${p.goals ? '<i></i>'.repeat(p.goals) : '<em>—</em>'}</div></div>`;
@@ -2877,7 +2953,7 @@ Season ↓	Team	After 16	Points then	Finished	Final points
       { v:f2(A.ppg), k:`points per home game · ${ppgRank}${ppgRank === 1 ? 'st' : ppgRank === 2 ? 'nd' : ppgRank === 3 ? 'rd' : 'th'} of ${n}` },
     ];
     $('home-facts').innerHTML = facts.map(f => `<div class="num${f.hot ? ' hot' : ''}"><div class="v">${esc(f.v)}</div><div class="k">${f.k}</div></div>`).join('');
-    $('home-src').textContent = 'Premier League home games, ' + (SITE.ERA.source.match(/\d+ \w+ \d{4} to \d+ \w+ \d{4}/) || ['Aug 2022 to now'])[0] + `. Min. ${H.minGames || 4} home games. xG: RShiri/XEPL, provider xG.`;
+    $('home-src').textContent = 'Premier League home games, ' + (SITE.ERA.source.match(/\d+ \w+ \d{4} to \d+ \w+ \d{4}/) || ['Aug 2022 to now'])[0] + `. Min. ${H.minGames || 4} home games. xG: Opta for Alonso’s games, an older database before him.`;
     function grow() { shown = true; document.querySelectorAll('#home-list .bar i').forEach((b, i) => { b.style.transitionDelay = reduce ? '0s' : (i * .05) + 's'; b.style.width = b.dataset.w + '%'; }); }
     if (reduce || !('IntersectionObserver' in window)) grow();
     else new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); grow(); } }, { threshold:.25 }).observe($('home-list'));
@@ -2910,7 +2986,7 @@ Season ↓	Team	After 16	Points then	Finished	Final points
       box('bench', 'In-game', 'No effect', `${bga}`, `goals or assists from <b>${subs} substitutes</b>. After 75′: ${lateF} scored, ${lateA} conceded`),
       `<div class="vd-favwrap" style="display:contents"><a class="fav" href="#fives"><span class="cat">In his favour</span><span class="word">To be fair</span><ul>
         <li><b>Games 6–10:</b> ${b2pts} points, ${b2gf}–${b2ga}. Then Leeds.</li>
-        <li><b>João Pedro</b> injured since October.</li>
+        <li><b>João Pedro:</b> missed eight league games, then a hat-trick on his first start back.</li>
         ${rog ? `<li><b>Rogers:</b> ${rogG} goals, ${rogA} assists.</li>` : ''}
       </ul></a></div>`,
     ].join('');
@@ -2952,7 +3028,7 @@ Season ↓	Team	After 16	Points then	Finished	Final points
       });
     });
     $('fv').innerHTML = html;
-    $('fv-src').textContent = 'Premier League. xG: RShiri/XEPL, provider xG. Faded: block not finished, no colour until it is.';
+    $('fv-src').textContent = 'Premier League. xG: Opta for Alonso’s games, an older database before him. Faded: block not finished, no colour until it is.';
   }
 
   /* Changes nothing (the bench) */
@@ -3182,7 +3258,7 @@ Season ↓	Team	After 16	Points then	Finished	Final points
       ${rankList('luck')}`;
     const smallBetter = MS.filter(r => r !== me && r.small > me.small).length;
     $('era-small').innerHTML = `<h3>Can't out-create the small teams</h3>
-      <p class="k">xG difference against everyone outside the big seven. <b>${sg(me.small)}</b> for Alonso. ${smallBetter >= MS.length - 2 ? 'Only Lampard’s interim spell was worse.' : ''} Sunderland, Brentford and Hull have made as many chances as Chelsea.</p>
+      <p class="k">xG difference against everyone outside the big seven. <b>${sg(me.small)}</b> for Alonso. ${smallBetter >= MS.length - 2 ? 'Only Lampard’s interim spell was worse.' : ''} Sunderland, Brentford and Hull all made more chances than Chelsea.</p>
       ${rankList('small')}`;
     // seasons
     const seasonOf = d => { const y = +d.slice(0,4), mo = +d.slice(5,7); const s0 = mo >= 7 ? y : y - 1; return `${s0}-${String((s0+1)%100).padStart(2,'0')}`; };
@@ -3362,9 +3438,10 @@ Season ↓	Team	After 16	Points then	Finished	Final points
         <div class="xg-up"><i data-h="${(m.xg/max*100).toFixed(1)}"></i></div>
         <div class="xg-dn"><i data-h="${(m.xga/max*100).toFixed(1)}"></i></div>
         <span class="xg-v">${m.xga.toFixed(1)}</span>
-        <span class="xg-d ${m.xg >= m.xga ? 'pos' : 'neg'}">${m.xg >= m.xga ? '+' : '−'}${Math.abs(m.xg - m.xga).toFixed(1)}</span>
+        <span class="xg-d ${Math.abs(m.xg - m.xga) < .05 ? 'zero' : m.xg >= m.xga ? 'pos' : 'neg'}">${Math.abs(m.xg - m.xga) < .05 ? '0.0' : (m.xg >= m.xga ? '+' : '−') + Math.abs(m.xg - m.xga).toFixed(1)}</span>
         <span class="xg-opp">${esc(m.code)}</span>
         <span class="xg-poss">${m.poss}%</span></div>`).join('');
+    requestAnimationFrame(() => { if (plot.scrollWidth > plot.clientWidth + 4) plot.scrollLeft = plot.scrollWidth; });
     const late = M.slice(-7).filter(m => m.xg < m.xga).length;
     $('xg-facts').innerHTML = $('xg-facts').innerHTML.replace('five of the last seven', `${['none','one','two','three','four','five','six','seven'][late]} of the last seven`);
     const hiXg = hiM.reduce((a,m) => a + m.xg, 0), hiXga = hiM.reduce((a,m) => a + m.xga, 0);
@@ -3887,7 +3964,7 @@ Season ↓	Team	After 16	Points then	Finished	Final points
         { v:`${cnt(r => r.fin >= 18)}<small>/ ${n}</small>`, k:`<b>Relegated.</b> Nobody won the league.`, cls:'' },
       ].map(f => `<div class="num ${f.cls}"><div class="v">${f.v}</div><div class="k">${f.k}</div></div>`).join('');
       $('wn-call').innerHTML = `${esc(NW.team)} are on <b>${NW.pts} points after ${after}</b>. Of the ${n} teams who were there before, <b>${t4.length === 1 ? 'one' : t4.length}</b> made the top four.` +
-        (own.length ? ` Chelsea have been here ${own.length === 1 ? 'once' : own.length === 2 ? 'twice' : own.length + ' times'} before: ${own.map(r => `${esc(r.season)} ${ord(r.fin)}`).join(', ')}. <b>None of them made the top four.</b>` : '');
+        (own.length ? ` Chelsea have been here ${own.length === 1 ? 'once' : own.length === 2 ? 'twice' : own.length + ' times'} before: ${own.map(r => `${esc(r.season)} ${ord(r.fin)}`).join(', ')}. <b>${(k => k === 0 ? (own.length === 1 ? 'It did not make the top four.' : 'None of them made the top four.') : k === own.length ? (own.length === 1 ? 'That season ended in the top four.' : 'All of them made the top four.') : k + ' of them made the top four.')(own.filter(r => r.fin <= 4).length)}</b>` : '');
       $('wn-src').innerHTML = `${n} team-seasons, ${esc(R[n-1].season)}–${esc(R[0].season)}. Source: <a href="${esc(SITE.NEXT.source)}" target="_blank" rel="noopener">FixtureShark, What happened next?</a>`;
       wnTicker = { t:`${PTS} PTS AFTER ${after}: ${t4.length} OF ${n} MADE THE TOP FOUR`, c:'bad' };
       const colour = f => f === 1 ? 'var(--amber)' : f <= 4 ? 'var(--green)' : f <= 6 ? 'var(--sky)' : f >= 18 ? 'var(--red)' : '#4a5db8';
@@ -4131,5 +4208,86 @@ function NUMW(n){const a='zero one two three four five six seven eight nine ten 
 </script>
 <script src="tactics.js"></script>
 <script src="matches/tactics-liverpool-home.js"></script>
+<script>
+(function(){
+  const S=[{"n":"Pochettino 23/24","sh":"Poch","c":"#9aa3c7","g":[["2023-08-13",1,1,"Liverpool","H"],["2023-08-20",1,3,"West Ham","A"],["2023-08-25",3,0,"Luton","H"],["2023-09-02",0,1,"Forest","H"],["2023-09-17",0,0,"Bournemouth","A"],["2023-09-24",0,1,"Villa","H"],["2023-10-02",2,0,"Fulham","A"],["2023-10-07",4,1,"Burnley","A"],["2023-10-21",2,2,"Varsenal","H"],["2023-10-28",0,2,"Brentford","H"],["2023-11-06",4,1,"Tottenham","A"],["2023-11-12",4,4,"Man City","H"],["2023-11-25",1,4,"Newcastle","A"],["2023-12-03",3,2,"Brighton","H"],["2023-12-06",1,2,"Man United","A"],["2023-12-10",0,2,"Everton","A"],["2023-12-16",2,0,"Sheffield Utd","H"]],"me":false},{"n":"Maresca 24/25","sh":"Mar I","c":"#7d9dff","g":[["2024-08-18",0,2,"Man City","H"],["2024-08-25",6,2,"Wolves","A"],["2024-09-01",1,1,"Palace","H"],["2024-09-14",1,0,"Bournemouth","A"],["2024-09-21",3,0,"West Ham","A"],["2024-09-28",4,2,"Brighton","H"],["2024-10-06",1,1,"Forest","H"],["2024-10-20",1,2,"Liverpool","A"],["2024-10-27",2,1,"Newcastle","H"],["2024-11-03",1,1,"Man United","A"],["2024-11-10",1,1,"Varsenal","H"],["2024-11-23",2,1,"Leicester","A"],["2024-12-01",3,0,"Villa","H"],["2024-12-04",5,1,"Southampton","A"],["2024-12-08",4,3,"Tottenham","A"],["2024-12-15",2,1,"Brentford","H"],["2024-12-22",0,0,"Everton","A"]],"me":false},{"n":"Maresca 25/26","sh":"Mar II","c":"#ffc23d","g":[["2025-08-17",0,0,"Palace","H"],["2025-08-22",5,1,"West Ham","A"],["2025-08-30",2,0,"Fulham","H"],["2025-09-13",2,2,"Brentford","A"],["2025-09-20",1,2,"Man United","A"],["2025-09-27",1,3,"Brighton","H"],["2025-10-04",2,1,"Liverpool","H"],["2025-10-18",3,0,"Forest","A"],["2025-10-25",1,2,"Sunderland","H"],["2025-11-01",1,0,"Tottenham","A"],["2025-11-08",3,0,"Wolves","H"],["2025-11-22",2,0,"Burnley","A"],["2025-11-30",1,1,"Varsenal","H"],["2025-12-03",1,3,"Leeds","A"],["2025-12-06",0,0,"Bournemouth","A"],["2025-12-13",2,0,"Everton","H"],["2025-12-20",2,2,"Newcastle","A"]],"me":false},{"n":"Alonso 26/27","sh":"Alonso","c":"#ff4b3e","g":[["2026-08-24",3,2,"Fulham","A"],["2026-08-30",4,3,"Brighton","H"],["2026-09-06",1,2,"Varsenal","A"],["2026-09-12",2,2,"Hull","H"],["2026-09-18",0,3,"Brentford","A"],["2026-10-10",5,1,"Bournemouth","H"],["2026-10-17",2,0,"Everton","A"],["2026-10-24",0,2,"Tottenham","H"],["2026-10-31",2,0,"Man United","H"],["2026-11-08",0,1,"Sunderland","A"],["2026-11-21",1,4,"Leeds","H"],["2026-11-27",2,3,"Forest","A"],["2026-12-02",2,1,"Palace","H"],["2026-12-05",3,0,"Liverpool","H"],["2026-12-12",3,3,"Man City","A"],["2026-12-21",0,2,"Villa","H"],["2026-12-27",3,1,"Coventry","A"]],"me":true}];
+  const el=id=>document.getElementById(id);
+  if(!el('sd-chart')) return;
+  const N=17; S.forEach(s=>{s.g=s.g.slice(0,N);});
+  const pts=g=>g[1]>g[2]?3:g[1]===g[2]?1:0;
+  const res=g=>g[1]>g[2]?'W':g[1]===g[2]?'D':'L';
+  S.forEach(s=>{let p=0,f=0,a=0;s.cum={pts:[0],gf:[0],ga:[0]};s.g.forEach(g=>{p+=pts(g);f+=g[1];a+=g[2];s.cum.pts.push(p);s.cum.gf.push(f);s.cum.ga.push(a);});s.n_=s.g.length;s.tot={pts:p,gf:f,ga:a};});
+  const me=S.find(s=>s.me), last=S[2];
+  const ga1=me.tot.ga/me.n_, ga0=last.tot.ga/last.n_;
+  const mon=(s,k)=>s.g.filter(g=>g[0].slice(5,7)===k).reduce((t,g)=>t+pts(g),0);
+  const novMin=Math.min(...S.filter(s=>!s.me).map(s=>mon(s,'11')));
+  el('sd-facts').innerHTML=[
+    {v:ga1.toFixed(2),k:`goals conceded a game. <b>Maresca after ${N} games last season: ${ga0.toFixed(2)}.</b>`},
+    {v:'+'+Math.round((ga1/ga0-1)*100)+'%',k:`more goals conceded than after ${N} games a year ago.`},
+    {v:String(mon(me,'11')),k:`points in November. <b>Every other season here got at least ${novMin}.</b>`}
+  ].map(f=>`<div class="num hot"><div class="v">${f.v}</div><div class="k">${f.k}</div></div>`).join('');
+  const T={ga:'Goals conceded, game by game',pts:'Points, game by game',gf:'Goals scored, game by game'};
+  const U={ga:'conceded',pts:'pts',gf:'scored'};
+  let cur='ga', G=null;
+  function draw(m){
+    const cw=el('sd-chart').clientWidth||900, nar=cw<520;
+    const W=Math.max(300,cw), H=nar?300:Math.round(Math.min(480,Math.max(360,cw*.45))), L=34, R=nar?76:150, Tp=14, B=30;
+    const n=Math.max(...S.map(s=>s.n_));
+    const top=Math.ceil(Math.max(...S.map(s=>s.tot[m]))/8)*8;
+    const x=i=>L+(W-L-R)*i/n, y=v=>Tp+(H-Tp-B)*(1-v/top);
+    G={W,H,L,R,Tp,B,n,x,y,m,nar};
+    let o=`<svg class="sd-svg" id="sd-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${T[m]}">`;
+    for(let v=0;v<=top;v+=top/4){o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(169,189,255,.15)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;}
+    for(let i=1;i<=n;i++){ if(nar && i%5 && i!==1) continue; o+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${i===1?'Game 1':i}</text>`;}
+    const ord=[...S].sort((a,b)=>a.me-b.me);
+    const ends=S.map(s=>({s,yv:y(s.tot[m])})).sort((a,b)=>a.yv-b.yv);
+    for(let i=1;i<ends.length;i++) if(ends[i].yv-ends[i-1].yv<19) ends[i].yv=ends[i-1].yv+19;
+    ord.forEach(s=>{const c=s.cum[m];o+=`<polyline fill="none" stroke="${s.c}" stroke-width="${s.me?4.5:2.75}" stroke-linejoin="round" stroke-linecap="round" opacity="${s.me?1:.85}" points="${c.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+      o+=`<circle cx="${x(c.length-1)}" cy="${y(c[c.length-1])}" r="${s.me?5.5:4}" fill="${s.c}"/>`;});
+    ends.forEach(({s,yv})=>{o+=`<text class="lab" x="${W-R+12}" y="${yv+6}" style="fill:${s.c}">${s.tot[m]} <tspan style="font-family:var(--body);font-weight:600;font-size:12px;fill:var(--sky)">${nar?s.sh:s.n}</tspan></text>`;});
+    o+=`<g id="sd-cross" style="display:none"><line id="sd-vl" y1="${Tp}" y2="${H-B}" stroke="rgba(245,247,255,.55)" stroke-width="1" stroke-dasharray="4 4"/><line id="sd-hl" x1="${L}" x2="${W-R}" stroke="rgba(255,75,62,.45)" stroke-width="1" stroke-dasharray="4 4"/>${S.map((s,k)=>`<circle id="sd-d${k}" r="${s.me?6.5:5}" fill="${s.c}" stroke="#06144d" stroke-width="2"/>`).join('')}</g>`;
+    o+=`<rect id="sd-hit" x="${L}" y="${Tp}" width="${W-L-R}" height="${H-Tp-B}" fill="transparent"/>`;
+    el('sd-chart').innerHTML=o+'</svg>';
+    el('sd-h').textContent=T[m];
+    bind();
+  }
+  function show(i){
+    const {x,y,m,W,nar}=G, tip=el('sd-tip');
+    el('sd-cross').style.display='';
+    el('sd-vl').setAttribute('x1',x(i)); el('sd-vl').setAttribute('x2',x(i));
+    S.forEach((s,k)=>{const d=el('sd-d'+k); const v=s.cum[m][i]; if(v===undefined){d.style.display='none';return;} d.style.display=''; d.setAttribute('cx',x(i)); d.setAttribute('cy',y(v)); if(s.me){el('sd-hl').setAttribute('y1',y(v));el('sd-hl').setAttribute('y2',y(v));}});
+    if(me.cum[m][i]===undefined){el('sd-hl').setAttribute('y1',-99);el('sd-hl').setAttribute('y2',-99);}
+    const rows=[...S].sort((a,b)=>(b.cum[m][i]??-1)-(a.cum[m][i]??-1)).map(s=>{const v=s.cum[m][i]; const g=s.g[i-1];
+      if(v===undefined) return `<div class="r"><i style="background:${s.c}"></i><b style="color:var(--sky)">–</b><span>${s.sh} · no game ${i}</span></div>`;
+      return `<div class="r${s.me?' me':''}"><i style="background:${s.c}"></i><b>${v}</b><span>${s.sh} · ${g?`${g[3]} (${g[4]}) <em class="${res(g)}" style="font-style:normal;font-weight:700">${g[1]}–${g[2]}</em>`:''}</span></div>`;}).join('');
+    tip.innerHTML=`<h4>After game ${i} · ${U[m]}</h4>`+rows;
+    tip.hidden=false;
+    if(nar){tip.style.left='';tip.style.top='';return;}
+    const wrap=el('sd-wrap').getBoundingClientRect(), svg=el('sd-svg').getBoundingClientRect(), sc=svg.width/W;
+    const px=x(i)*sc, tw=tip.offsetWidth;
+    let left = px+16+tw > wrap.width ? px-16-tw : px+16; left=Math.max(0,Math.min(left,wrap.width-tw));
+    tip.style.left=left+'px'; tip.style.top='14px';
+  }
+  function hide(){ el('sd-tip').hidden=true; const c=el('sd-cross'); if(c) c.style.display='none'; }
+  function bind(){
+    const svg=el('sd-svg');
+    const at=e=>{const r=svg.getBoundingClientRect(); const sx=(e.clientX-r.left)*G.W/r.width; const i=Math.round((sx-G.L)/((G.W-G.L-G.R)/G.n)); return Math.max(1,Math.min(G.n,i));};
+    svg.addEventListener('pointermove',e=>show(at(e)));
+    svg.addEventListener('pointerdown',e=>show(at(e)));
+    svg.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') hide(); });
+  }
+  document.addEventListener('pointerdown',e=>{ if(!e.target.closest('#sd-wrap')) hide(); });
+  el('sd-keys').innerHTML=S.map(s=>`<span class="${s.me?'me':''}"><i style="background:${s.c}"></i>${s.n} · ${s.n_} games</span>`).join('');
+  document.querySelectorAll('#sd-tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#sd-tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));cur=b.dataset.m;hide();draw(cur);}));
+  draw(cur);
+  let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{hide();draw(cur);},150);});
+  const M=[['08','August'],['09','September'],['10','October'],['11','November'],['12','December*']];
+  const col=v=>v===0?'background:var(--red);color:#fff':v>=10?'background:rgba(79,227,154,.85);color:var(--blue-ink)':v>=7?'background:rgba(79,227,154,.35)':v<=2?'background:rgba(255,75,62,.45)':'background:rgba(169,189,255,.12)';
+  let t='<tr><th></th>'+S.map(s=>`<th class="${s.me?'me':''}">${s.n.replace(' ','<br>')}</th>`).join('')+'</tr>';
+  M.forEach(([k,lab])=>{t+=`<tr><td class="m">${lab}</td>`+S.map(s=>{const v=mon(s,k);return `<td style="${col(v)}">${v}</td>`;}).join('')+'</tr>';});
+  t+='<tr><td class="m">Total</td>'+S.map(s=>`<td style="background:rgba(6,20,77,.9);font-size:22px;${s.me?'color:var(--red)':''}">${s.tot.pts}</td>`).join('')+'</tr>';
+  el('sd-tbl').innerHTML=t;
+})();
+</script>
 </body>
 </html>
