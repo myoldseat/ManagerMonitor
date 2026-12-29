@@ -13,7 +13,8 @@
   $('md-title').textContent = MD.title;
   $('md-lede').innerHTML = MD.lede;
   const pitch = list => '<span class="bx"></span>' + list.map(p => `<div class="md-p ${p.c || ''}" style="left:${Math.min(87, Math.max(13, p.x))}%;top:${p.y}%"><i>${esc(p.n)}</i><b>${esc(p.name)}</b>${p.note ? `<small>${esc(p.note)}</small>` : ''}</div>`).join('');
-  $('md-his').innerHTML = pitch(MD.his); $('md-ours').innerHTML = pitch(MD.ours);
+  if (MD.pitches === false || !MD.his) { const pw = document.querySelector('.md-pitches'); if (pw) pw.remove(); }
+  else { $('md-his').innerHTML = pitch(MD.his); $('md-ours').innerHTML = pitch(MD.ours); }
   $('md-bench').innerHTML = MD.bench || '';
   if (MD.duel) {
     const side = p => `<div class="side${p.win ? ' win' : ''}"><div class="nm">${esc(p.name)}</div><div class="nt">${esc(p.note)}</div><div class="g">${p.goals}</div><div class="gl">goal${p.goals === 1 ? '' : 's'}</div><div class="balls">${p.goals ? '<i></i>'.repeat(p.goals) : '<em>—</em>'}</div></div>`;
