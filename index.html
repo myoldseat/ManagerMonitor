@@ -1799,7 +1799,7 @@ const SITE = {
   PL_POINTS: 29,
   GAP_TO_TOP: 12,
 
-  VERDICT: '<b>Not yet.</b> Ipswich 0–4 Chelsea. Two away wins in four days: seven goals scored, one conceded. Caicedo scored twice from corners, then Rogers and João Pedro added two late. Ipswich, bottom of the table and without a permanent manager, had one shot on target and 0.15 xG. Chelsea are 7th on 29 points, 12 off the top and one off 5th. A good week against two teams Chelsea should beat. <b>Next: Newcastle at home on Sunday.</b>',
+  VERDICT: '<b>Not yet.</b> Ipswich 0–4 Chelsea. Alonso got this one right. With João Pedro on the bench after his injury at Coventry, he started Chizaram Ezenwata, an 18-year-old academy striker, instead of moving a winger up front. The rest worked too: Caicedo scored twice from corners, Rogers and João Pedro added two late, and Ipswich managed one shot on target. Well done, genuinely. Six points in four days should feel like a corner turned. It is just that the corner was the relegation zone: Ipswich are bottom with a caretaker in charge, Coventry are fighting to stay up. Beating them both was the minimum, and he did the minimum very well. Chelsea are 7th on 29 points, 12 off the top and one off 5th. <b>Next: Newcastle at home on Sunday.</b>',
 
   /* MATCHDAY: the latest game, right under the sack odds. live:true shows the LIVE pill. Set MATCHDAY to null to hide it.
      Pitch positions: x 0–100 left to right, y 0–100 top (attack) to bottom (goal). c:'x' = red, c:'g' = green. */
@@ -1871,8 +1871,9 @@ const SITE = {
   /* on:false = switched off: ready to count, or an old incident that has faded. Flip to on:true to count it. */
   PRESSURE: [
     { dir:'down', pts:10, what:'Won 4–0 at Ipswich',                 ev:'30 Dec · Caicedo 37′ and 50′, Rogers 78′, João Pedro 83′' },
-    { dir:'down', pts:5,  what:'Two league wins in a row, again',     ev:'Coventry 3–1, Ipswich 4–0. Seven scored, one conceded' },
+    { dir:'down', pts:5,  what:'Started the academy striker',         ev:'Ezenwata, 18, up front on his debut, instead of a winger out of position. The right call' },
     { dir:'down', pts:5,  what:'A clean sheet at last',              ev:'Ipswich had 0.15 xG and one shot on target. First clean sheet since Liverpool on 5 December' },
+    { dir:'up',   pts:10, what:'Six points. From the relegation zone', ev:'Six points should bring the meter right down. Then you look at who they came against: Ipswich, bottom with a caretaker, and Coventry, fighting to stay up. Well done, genuinely. Next: Newcastle. Then Palace and United, so the bottom-half tour goes on' },
     { dir:'down', pts:10, what:'Won at Coventry',                    ev:'27 Dec · 3–1 · first away league win since 17 October' },
     { dir:'down', pts:5,  what:'João Pedro back, with a hat-trick',   ev:'7′, 56′, 62′ on his first start since October. Off injured four minutes later' },
     { dir:'up',   pts:5,  what:'Out-touched in our own box',          ev:'Coventry, 16th, had 27 touches in Chelsea’s box. Chelsea had 18 in theirs' },
@@ -2532,9 +2533,10 @@ Season ↓	Team	After 18	Points then	Finished	Final points
     { t:'FULL TIME: IPSWICH 0–4 CHELSEA', c:'' },
     { t:'CAICEDO TWICE FROM CORNERS: 37′, 50′', c:'' },
     { t:'ROGERS 78′, JOÃO PEDRO 83′', c:'' },
-    { t:'EZENWATA, 18, DEBUT UP FRONT', c:'' },
     { t:'IPSWICH: 0.15 xG, ONE SHOT ON TARGET', c:'' },
+    { t:'EZENWATA STARTED, NOT A WINGER UP FRONT: RIGHT CALL', c:'' },
     { t:'TWO AWAY WINS IN FOUR DAYS: 7–1', c:'' },
+    { t:'SIX POINTS FROM THE RELEGATION ZONE. WELL DONE. REALLY', c:'bad' },
     { t:'7TH, 12 POINTS OFF THE TOP, ONE OFF 5TH', c:'' },
     { t:'30 CONCEDED: STILL ONLY FOUR TEAMS WORSE', c:'bad' },
     { t:'29 PTS AFTER 18: 4 OF 20 MADE THE TOP FOUR', c:'bad' },
